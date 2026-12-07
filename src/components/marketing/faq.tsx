@@ -17,8 +17,8 @@ const faqItems = [
         answer: "Sim. A plataforma foi feita para qualquer negócio de serviço automotivo recorrente: estética, lavação, detalhamento, martelinho de ouro e similares. Se você agenda serviço, o Forbion organiza."
     },
     {
-        question: "Preciso de cartão de crédito para começar?",
-        answer: "Não. Os 7 dias de teste são totalmente gratuitos, sem precisar de cartão de crédito. Você acessa a plataforma e começa a configurar sua loja."
+        question: "Como eu assino?",
+        answer: "Pelo botão Assinar, nos planos aqui do site. O pagamento é feito na Cakto e não tem fidelidade: você cancela quando quiser."
     },
     {
         question: "Qual a diferença entre os planos Essencial, Pro e Premium?",

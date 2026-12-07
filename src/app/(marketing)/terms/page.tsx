@@ -5,18 +5,7 @@ export const metadata: Metadata = {
     description: "Termos de Serviço da plataforma Forbion para gestão de estéticas automotivas.",
 };
 
-// ============================================================================
-// IMPORTANTE — PLACEHOLDERS A SUBSTITUIR ANTES DE PUBLICAR
-//   [RAZÃO SOCIAL]   → Nome completo da empresa
-//   [CNPJ]           → Número do CNPJ (formato XX.XXX.XXX/XXXX-XX)
-//   [ENDEREÇO]       → Endereço completo
-//   [EMAIL_SUPORTE]  → Email geral de suporte
-//   [PRECO_PRO]      → Valor mensal do plano PRO (ex.: R$ 89,00)
-//   [TRIAL_DIAS]     → Dias de trial (atual: 7)
-//   [COMARCA]        → Comarca para foro (ex.: São Paulo/SP)
-// ============================================================================
-
-const LAST_UPDATED = "12 de maio de 2026";
+const LAST_UPDATED = "7 de dezembro de 2026";
 
 export default function TermsPage() {
     return (
@@ -32,8 +21,8 @@ export default function TermsPage() {
                 <section>
                     <p>
                         Estes Termos de Serviço (&ldquo;Termos&rdquo;) regem o uso da plataforma{" "}
-                        <strong>Forbion</strong>, operada por <strong>[RAZÃO SOCIAL]</strong>, inscrita no
-                        CNPJ sob o nº <strong>[CNPJ]</strong>, com sede em <strong>[ENDEREÇO]</strong>
+                        <strong>Forbion</strong>, operada por <strong>FORTUNA COMPANY LTDA</strong>, inscrita no
+                        CNPJ sob o nº <strong>54.367.635/0001-50</strong>, com sede em <strong>Av. Paulista, 777, 15º andar, conj. 15, sala 1084, Bela Vista, São Paulo/SP, CEP 01311-914</strong>
                         (&ldquo;Forbion&rdquo;, &ldquo;nós&rdquo; ou &ldquo;nosso&rdquo;).
                     </p>
                     <p>
@@ -79,21 +68,20 @@ export default function TermsPage() {
                 </section>
 
                 <section>
-                    <h2 className="text-2xl font-semibold mt-10 mb-4">4. Período de avaliação (trial)</h2>
+                    <h2 className="text-2xl font-semibold mt-10 mb-4">4. Período de avaliação</h2>
                     <p>
-                        Ao criar a conta via Google, o Dono recebe <strong>[TRIAL_DIAS] dias</strong> de
-                        acesso gratuito a todas as funcionalidades. Findo este prazo, o acesso é
-                        bloqueado até que o Dono contrate um plano pago, sem prejuízo dos dados, que
-                        permanecem preservados.
+                        Quando a Forbion libera um período de avaliação, o prazo aparece no app no
+                        momento da liberação. Depois dele, o acesso fica bloqueado até a contratação de
+                        um plano, e os dados continuam guardados.
                     </p>
                 </section>
 
                 <section>
                     <h2 className="text-2xl font-semibold mt-10 mb-4">5. Planos e cobrança</h2>
                     <ul className="list-disc list-inside ml-4 space-y-2">
-                        <li>O Plano PRO custa <strong>[PRECO_PRO]</strong> por mês, cobrado de forma
+                        <li>O Plano PRO custa <strong>R$ 129</strong> por mês, cobrado de forma
                             recorrente.</li>
-                        <li>Os pagamentos são processados pela <strong>CactoPay</strong>, parceira
+                        <li>Os pagamentos são processados pela <strong>Cakto</strong>, parceira
                             independente. A Forbion não armazena dados de cartão de crédito.</li>
                         <li>A cobrança ocorre automaticamente no início de cada ciclo (mensal).</li>
                         <li>Em caso de falha no pagamento, o sistema tentará novamente até 3 vezes.
@@ -168,7 +156,7 @@ export default function TermsPage() {
                         <li>A Forbion buscará manter a Plataforma disponível 24/7, mas não garante
                             disponibilidade ininterrupta. Manutenções programadas serão comunicadas com
                             antecedência sempre que possível.</li>
-                        <li>O suporte é prestado via WhatsApp e e-mail (<strong>[EMAIL_SUPORTE]</strong>),
+                        <li>O suporte é prestado via WhatsApp e e-mail (<strong>contato@forbion.digital</strong>),
                             em dias úteis, com tempo de resposta usualmente em até 48 horas úteis.</li>
                         <li>Não há SLA contratual com penalidades, salvo se firmado em contrato
                             específico de serviços corporativos.</li>
@@ -193,7 +181,7 @@ export default function TermsPage() {
                     <h2 className="text-2xl font-semibold mt-10 mb-4">12. Exclusão de conta e dados</h2>
                     <ul className="list-disc list-inside ml-4 space-y-1">
                         <li>O Dono pode solicitar exclusão da conta a qualquer momento via
-                            <strong> [EMAIL_SUPORTE]</strong>.</li>
+                            <strong> contato@forbion.digital</strong>.</li>
                         <li>Dados serão anonimizados ou excluídos em até 30 dias, salvo retenção
                             obrigatória por lei (ex.: 5 anos para registros fiscais).</li>
                         <li>A Forbion pode suspender ou encerrar a conta em caso de violação grave
@@ -228,7 +216,7 @@ export default function TermsPage() {
                     <h2 className="text-2xl font-semibold mt-10 mb-4">15. Lei aplicável e foro</h2>
                     <p>
                         Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica
-                        eleito o foro da comarca de <strong>[COMARCA]</strong> para dirimir quaisquer
+                        eleito o foro da comarca de <strong>São Paulo/SP</strong> para dirimir quaisquer
                         controvérsias, renunciando-se a qualquer outro, por mais privilegiado que seja.
                     </p>
                 </section>
@@ -239,8 +227,8 @@ export default function TermsPage() {
                         Para dúvidas sobre estes Termos:
                     </p>
                     <ul className="list-disc list-inside ml-4 space-y-1">
-                        <li><strong>E-mail:</strong> [EMAIL_SUPORTE]</li>
-                        <li><strong>Endereço:</strong> [ENDEREÇO]</li>
+                        <li><strong>E-mail:</strong> contato@forbion.digital</li>
+                        <li><strong>Endereço:</strong> Av. Paulista, 777, 15º andar, conj. 15, sala 1084, Bela Vista, São Paulo/SP, CEP 01311-914</li>
                     </ul>
                 </section>
             </article>

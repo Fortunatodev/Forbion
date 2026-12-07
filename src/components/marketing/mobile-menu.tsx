@@ -58,18 +58,14 @@ const MobileMenu = ({ isOpen, setIsOpen }: Props) => {
                         }}
                         className="flex flex-col gap-3 pt-4"
                     >
-                        <Link
-                            href={Routes.AppLogin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
+                        <Link href="#planos">
                             <Button
                                 size="lg"
                                 variant="white"
                                 className="w-full"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Começar 7 dias grátis
+                                Assinar
                             </Button>
                         </Link>
                         <Link

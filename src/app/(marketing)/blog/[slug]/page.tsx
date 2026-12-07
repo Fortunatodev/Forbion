@@ -131,8 +131,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
                 <div className="mt-12 rounded-2xl bg-cardbox p-7 text-center">
                     <h3 className="text-xl font-semibold">Organize sua estética com o Forbion</h3>
-                    <p className="text-sm text-muted-foreground mt-2">Agenda, loja online, recorrência e relatórios num só lugar. 7 dias grátis, sem cartão.</p>
-                    <Link href="/#planos"><Button className="mt-4">Começar agora</Button></Link>
+                    <p className="text-sm text-muted-foreground mt-2">Agenda, loja online, recorrência e relatórios num só lugar, sem fidelidade.</p>
+                    <Link href="/#planos"><Button className="mt-4">Assinar</Button></Link>
                 </div>
 
                 {related.length > 0 && (

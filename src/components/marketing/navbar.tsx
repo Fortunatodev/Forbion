@@ -69,13 +69,9 @@ const Navbar = () => {
                                     Entrar
                                 </Button>
                             </Link>
-                            <Link
-                                href={Routes.AppLogin}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
+                            <Link href="#planos">
                                 <Button variant="white" className="hidden lg:flex">
-                                    Começar 7 dias grátis
+                                    Assinar
                                 </Button>
                             </Link>
                             <Button

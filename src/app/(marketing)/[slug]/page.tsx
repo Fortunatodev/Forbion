@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { generateMetadata as baseMeta, cn } from "@/utils";
-import { Routes } from "@/constants";
 import Wrapper from "@/components/global/wrapper";
 import { Button } from "@/components/ui/button";
 import { SEO_PAGES, SEO_SLUGS, getSeoPage } from "@/constants/seo-pages";
@@ -98,13 +97,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 {/* CTA */}
                 <div className="mt-14 rounded-2xl border border-foreground/10 bg-foreground/5 p-8 text-center">
                     <p className="text-xl font-semibold font-heading">Pronto pra organizar sua estética?</p>
-                    <p className="text-foreground/70 mt-2">Teste o Forbion 7 dias grátis. Planos a partir de R$79/mês.</p>
+                    <p className="text-foreground/70 mt-2">Planos a partir de R$79/mês, sem fidelidade.</p>
                     <div className="flex items-center justify-center gap-4 flex-wrap mt-6">
-                        <Link href={Routes.AppLogin} target="_blank" rel="noopener noreferrer">
-                            <Button size="lg">Começar 7 dias grátis</Button>
-                        </Link>
                         <Link href="/#planos">
-                            <Button size="lg" variant="outline">Ver planos</Button>
+                            <Button size="lg">Assinar</Button>
                         </Link>
                     </div>
                 </div>

@@ -113,7 +113,7 @@ const Footer = () => {
 
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t border-foreground/5">
                     <p className="text-sm text-muted-foreground">
-                        © {new Date().getFullYear()} Forbion. Todos os direitos reservados.
+                        © {new Date().getFullYear()} Forbion · FORTUNA COMPANY LTDA · CNPJ 54.367.635/0001-50. Todos os direitos reservados.
                     </p>
 
                     <div className="flex items-center gap-4">
