@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Política de Privacidade · Forbion",
     description: "Política de Privacidade da plataforma Forbion para gestão de estéticas automotivas.",
+    alternates: { canonical: "/privacy" },
 };
 
 const LAST_UPDATED = "24 de outubro de 2026";
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
     return (
         <div className="pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
             <header className="mb-12">
-                <h1 className="text-3xl md:text-5xl font-semibold tracking-tight font-heading mb-3">
+                <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading mb-3">
                     Política de Privacidade
                 </h1>
                 <p className="text-sm text-foreground/60">Última atualização: {LAST_UPDATED}</p>

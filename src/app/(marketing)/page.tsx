@@ -1,5 +1,6 @@
-import "@/styles/marca.css";
 import { archivo, archivoTitulo } from "@/constants/fonts";
+import { TEXTO } from "@/constants/texto";
+import { generateMetadata } from "@/utils";
 import BarraFixa from "@/components/home/BarraFixa";
 import Depois from "@/components/home/Depois";
 import Dia from "@/components/home/Dia";
@@ -12,6 +13,13 @@ import Placa from "@/components/home/Placa";
 import Planos from "@/components/home/Planos";
 import Quem from "@/components/home/Quem";
 import Topo from "@/components/home/Topo";
+
+export const metadata = generateMetadata({
+    title: TEXTO.metadados.title,
+    description: TEXTO.metadados.description,
+    image: "/og-home-v1.png",
+    path: "/",
+});
 
 // Home nova. A ordem das nove seções é a do ADR-008 e o teste tests/estrutura.spec.ts a confere contra texto.ts.
 const HomePage = () => {
