@@ -38,3 +38,22 @@ test("a barra fixa do celular não passa de 72 px e só aparece depois do topo",
   await page.locator("#planos [data-plano]").first().scrollIntoViewIfNeeded();
   await expect(barra).not.toBeInViewport();          // perto dos planos ela sai: os botões de assinar já estão na tela
 });
+
+test("em larguras de tablete o cartão de plano não corta o nome nem o botão", async ({ page }, info) => {
+  test.skip(info.project.name !== "computador", "medida feita uma vez, mudando a janela");
+  for (const largura of [768, 800, 820, 1024]) {
+    await page.setViewportSize({ width: largura, height: 1024 });
+    await abre(page);
+    const sobras = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("#planos [data-plano]")].map((c) => {
+      const cr = c.getBoundingClientRect(), pad = parseFloat(getComputedStyle(c).paddingRight);
+      const limite = cr.right - pad + 0.5;
+      const nome = c.querySelector(".m-nome-plano span")!.getBoundingClientRect().right;
+      const seta = c.querySelector(".m-assinar .m-seta")!.getBoundingClientRect().right;
+      return { plano: c.dataset.plano, nome: Math.round(nome - limite), seta: Math.round(seta - limite) };
+    }));
+    for (const s of sobras) {
+      expect(s.nome, `${largura}px: nome do ${s.plano} passa do miolo do cartão`).toBeLessThanOrEqual(0);
+      expect(s.seta, `${largura}px: seta do ${s.plano} passa do miolo do cartão`).toBeLessThanOrEqual(0);
+    }
+  }
+});

@@ -18,6 +18,8 @@ type Props = {
     className?: string;
     /** vídeos da mesma fila tocam um de cada vez, na ordem da página; quem termina passa a vez */
     fila?: string;
+    /** onde o aparelho aparece cortado embaixo: o botão sai da moldura e vira irmão dela, para o corte não o esconder */
+    botaoFora?: boolean;
 };
 
 /**
@@ -25,7 +27,7 @@ type Props = {
  * Sem `autoPlay` no HTML de propósito. Recusado o toque automático, ficam o pôster e o botão.
  * Com «reduzir movimento» não toca sozinho; o botão toca.
  */
-export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos, urgente, tamanhos, className = "", fila }: Props) {
+export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos, urgente, tamanhos, className = "", fila, botaoFora }: Props) {
     const ref = useRef<HTMLVideoElement>(null);
     const pausadoPelaPessoa = useRef(false);
     const [tocando, setTocando] = useState(false);
@@ -49,7 +51,8 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
         const todos = osDaFila(), i = todos.indexOf(v);
         for (let k = 1; k <= todos.length; k++) {
             const c = todos[(i + k) % todos.length];
-            if (c.dataset.naTela === "1") { c.dispatchEvent(new Event("m-toca")); return; }
+            // quem a pessoa pausou não recebe a vez (senão a fila parava nele)
+            if (c.dataset.naTela === "1" && c.dataset.pausado !== "1") { c.dispatchEvent(new Event("m-toca")); return; }
         }
     }
 
@@ -65,8 +68,9 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
     useEffect(() => {
         const v = ref.current;
         if (!v) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const aoReceberAVez = () => { if (!pausadoPelaPessoa.current) { v.currentTime = 0; tocar(); } };
+        // Com «reduzir movimento» nada toca sozinho, mas o observador existe: vídeo tocado pelo botão pausa ao sair da tela.
+        const sozinho = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const aoReceberAVez = () => { if (sozinho && !pausadoPelaPessoa.current) { v.currentTime = 0; tocar(); } };
         v.addEventListener("m-toca", aoReceberAVez);
         const io = new IntersectionObserver(
             ([e]) => {
@@ -79,7 +83,7 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
                 }
                 v.dataset.naTela = "1";
                 const outroTocando = osDaFila().some((o) => o !== v && !o.paused && !o.ended);
-                if (!pausadoPelaPessoa.current && !outroTocando) tocar();
+                if (sozinho && !pausadoPelaPessoa.current && !outroTocando) tocar();
             },
             { threshold: 0.35 },
         );
@@ -88,7 +92,28 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [src]);
 
-    return (
+    const botao = (
+        <button
+            type="button"
+            className={botaoFora ? "m-video-botao m-video-botao-fora" : "m-video-botao"}
+            aria-label={`${tocando ? rotuloPausar : rotuloTocar}: ${alt}`}
+            data-video-botao
+            onClick={() => {
+                const v = ref.current;
+                if (tocando) { pausadoPelaPessoa.current = true; if (v) v.dataset.pausado = "1"; v?.pause(); }
+                else {
+                    pausadoPelaPessoa.current = false;
+                    if (v) delete v.dataset.pausado;
+                    osDaFila().forEach((o) => { if (o !== v) o.pause(); });
+                    tocar(); // dentro do gesto
+                }
+            }}
+        >
+            <span className={tocando ? "m-ico-pausa" : "m-ico-toca"} aria-hidden="true" />
+            {tocando ? rotuloPausar : rotuloTocar}
+        </button>
+    );
+    const aparelho = (
         <div className={`m-aparelho ${className}`}>
             <div className="m-aparelho-tela">
                 <Image src={poster} alt={alt} fill sizes={tamanhos ?? "(max-width: 767px) 70vw, 300px"}
@@ -109,22 +134,8 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
                     className={visivel ? "m-video-aceso" : undefined}
                 />
             </div>
-            <button
-                type="button"
-                className="m-video-botao"
-                aria-pressed={tocando}
-                onClick={() => {
-                    if (tocando) { pausadoPelaPessoa.current = true; ref.current?.pause(); }
-                    else {
-                        pausadoPelaPessoa.current = false;
-                        osDaFila().forEach((o) => { if (o !== ref.current) o.pause(); });
-                        tocar(); // dentro do gesto
-                    }
-                }}
-            >
-                <span className={tocando ? "m-ico-pausa" : "m-ico-toca"} aria-hidden="true" />
-                {tocando ? rotuloPausar : rotuloTocar}
-            </button>
+            {botaoFora ? null : botao}
         </div>
     );
+    return botaoFora ? <>{aparelho}{botao}</> : aparelho;
 }

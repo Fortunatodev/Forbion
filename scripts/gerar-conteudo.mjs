@@ -1,10 +1,19 @@
 // Gera src/constants/{prova,texto,oferta}.ts a partir do texto e dos fatos da missão.
 // Roda à mão (node scripts/gerar-conteudo.mjs) e os 3 arquivos são commitados: a Vercel não gera nada no build.
 // Fonte única dos números: fatos.json → prova_na_pagina (ADR-002, ADR-013). Nenhum componente escreve frase visível.
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
-const MISSAO = process.env.MISSAO || "/home/fortunato/Documentos/forbion/missao/site-autoridade";
+/** A pasta da missão fica fora deste repositório: procura subindo a partir de onde o comando roda, ou vem em MISSAO. */
+function achaMissao() {
+  let d = process.cwd();
+  for (let i = 0; i < 8; i++, d = dirname(d)) {
+    const c = join(d, "missao/site-autoridade");
+    if (existsSync(join(c, "fatos/fatos.json"))) return c;
+  }
+  throw new Error("não achei missao/site-autoridade acima desta pasta; passe o caminho em MISSAO=");
+}
+const MISSAO = process.env.MISSAO || achaMissao();
 const fatos = JSON.parse(readFileSync(join(MISSAO, "fatos/fatos.json"), "utf8"));
 const texto = JSON.parse(readFileSync(join(MISSAO, "entrega/texto.json"), "utf8"));
 const P = fatos.prova_na_pagina;
@@ -19,7 +28,11 @@ const frase = (s) =>
     return EMPRESA[k];
   });
 const destino = (d) => {
-  if (d.startsWith("@checkout:")) return CHECKOUT[d.split(":")[1]];
+  if (d.startsWith("@checkout:")) {
+    const k = d.split(":")[1];
+    if (!(k in CHECKOUT)) throw new Error(`${d} não existe: os planos são ${Object.keys(CHECKOUT).join(" e ")}`);
+    return CHECKOUT[k];
+  }
   if (d.startsWith("@whatsapp:")) return `https://wa.me/${ZAP}?text=${encodeURIComponent(d.slice("@whatsapp:".length))}`;
   return d;
 };

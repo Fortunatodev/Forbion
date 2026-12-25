@@ -55,7 +55,7 @@ export default function Planos() {
                     <p className="m-apoio">{pro.texto}</p>
                 </div>
                 <div className="m-so-pro-palco">
-                    <DemoVideo src="/m/sumiu-v1.mp4" poster="/m/sumiu-v1.webp" alt={pro.alt}
+                    <DemoVideo botaoFora src="/m/sumiu-v1.mp4" poster="/m/sumiu-v1.webp" alt={pro.alt}
                         rotuloTocar={I.tocar} rotuloPausar={I.pausar} tamanhos="(max-width: 1023px) 232px, 230px" />
                 </div>
             </div>

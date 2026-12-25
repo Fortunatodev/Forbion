@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { generateMetadata } from "@/utils";
 
-export const metadata: Metadata = {
+// Pelo mesmo gerador das outras páginas: sem isto, o link dos Termos compartilhado saía com o título e o endereço da home.
+export const metadata = generateMetadata({
     title: "Termos de Serviço · Forbion",
     description: "Termos de Serviço da plataforma Forbion para gestão de estéticas automotivas.",
-    alternates: { canonical: "/terms" },
-};
+    path: "/terms",
+});
 
 const LAST_UPDATED = "25 de dezembro de 2026";
 

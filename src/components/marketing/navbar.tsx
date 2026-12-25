@@ -14,7 +14,7 @@ const naHome = (d: string) => (d.startsWith("#") ? `/${d}` : d);
 
 /**
  * Menu do site inteiro (home, páginas de SEO, blog, termos). No computador os links ficam à vista;
- * no celular abrem num <details>, que funciona sem JavaScript. O script só fecha o painel ao escolher um link.
+ * no celular abrem num <details>, que funciona sem JavaScript. O script só fecha o painel ao escolher um link ou apertar Esc.
  */
 const Navbar = () => {
     const menu = useRef<HTMLDetailsElement>(null);
@@ -39,7 +39,7 @@ const Navbar = () => {
                     <BotaoAssinar rotulo={T.assinar.rotulo} destino={naHome(T.assinar.destino)} compacto teste="assinar-menu" />
                 </div>
 
-                <details className="m-menu" ref={menu}>
+                <details className="m-menu" ref={menu} onKeyDown={(e) => { if (e.key === "Escape" && menu.current?.open) { fecha(); menu.current.querySelector("summary")?.focus(); } }}>
                     <summary aria-label={I.menu}>
                         <MenuIcon className="m-menu-abre" size={20} strokeWidth={2.2} aria-hidden="true" />
                         <XIcon className="m-menu-fecha" size={20} strokeWidth={2.2} aria-hidden="true" />

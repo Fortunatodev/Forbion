@@ -57,10 +57,10 @@ export default function Topo() {
                 </div>
                 <div className="m-topo-palco">
                     <Janela className="m-so-computador">
-                        <Image src="/m/pc-inicio.webp" alt={T.alt_computador} width={1600} height={1000}
+                        <Image src="/m/pc-inicio-v1.webp" alt={T.alt_computador} width={1600} height={1000}
                             sizes="(max-width: 1023px) 1px, 780px" loading="lazy" />
                     </Janela>
-                    <DemoVideo className="m-sobe" src="/m/inicio-v1.mp4" poster="/m/inicio-v1.webp" alt={T.alt}
+                    <DemoVideo botaoFora className="m-sobe" src="/m/inicio-v1.mp4" poster="/m/inicio-v1.webp" alt={T.alt}
                         rotuloTocar={I.tocar} rotuloPausar={I.pausar} urgente tamanhos="(max-width: 1023px) 72vw, 230px" />
                 </div>
             </div>

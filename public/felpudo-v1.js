@@ -20,10 +20,13 @@ function montar(t, alvo, fonte, perto) {
   let m = null;
   if (vivoOk) { m = document.createElement("canvas"); m.className = "felpudo felpudo-vivo"; m.setAttribute("aria-hidden", "true"); }
   n.after(a); if (m) a.after(m);
-  let vivo = true, d = -1, u = 0;
+  let vivo = true, d = "", u = 0;
+  // O desenho depende da largura do pai E do tamanho da letra: no computador a coluna fica travada e a letra
+  // acompanha a janela, então olhar só a largura deixava o pelo velho por cima do texto ao dar zoom.
+  const chave = () => t.clientWidth + "|" + getComputedStyle(n).fontSize;
   const f = async () => {
     if (!vivo) return;
-    const e = t.clientWidth;
+    const e = chave();
     if (e === d) return;
     try {
       const i = lerLinhas(n);
@@ -41,18 +44,22 @@ function montar(t, alvo, fonte, perto) {
       n.classList.add("felpudo-ligado"); a.classList.add("aceso");
       if (m) setTimeout(() => { vivo && c(m, i, b, w, "cintila").then(() => m.classList.add("aceso")); }, 120);
     } catch (err) {
-      console.warn("[felpudo]", err); d = -1; n.classList.remove("felpudo-ligado"); a.classList.remove("aceso");
+      console.warn("[felpudo]", err); d = ""; n.classList.remove("felpudo-ligado"); a.classList.remove("aceso");
     }
   };
   const pp = () => {
-    Promise.race([document.fonts?.load ? document.fonts.load(fonte).catch(() => []) : Promise.resolve([]), new Promise((r) => setTimeout(r, 2500))])
-      .then(() => requestAnimationFrame(() => void f()));
+    let chegou = false, esperou = false;
+    const carga = document.fonts?.load ? document.fonts.load(fonte).catch(() => []) : Promise.resolve([]);
+    // fonte que chega depois da espera: redesenha uma vez com a letra certa
+    carga.then(() => { chegou = true; if (esperou && vivo) { d = ""; requestAnimationFrame(() => void f()); } });
+    Promise.race([carga, new Promise((r) => setTimeout(r, 2500))])
+      .then(() => { esperou = !chegou; requestAnimationFrame(() => void f()); });
   };
   if (perto && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); pp(); } }, { rootMargin: "150% 0px 150% 0px" });
     io.observe(n);
   } else pp();
-  addEventListener("resize", () => { clearTimeout(u); u = window.setTimeout(() => { d >= 0 && t.clientWidth !== d && f(); }, 150); });
+  addEventListener("resize", () => { clearTimeout(u); u = window.setTimeout(() => { d !== "" && chave() !== d && f(); }, 150); });
 }
 
 const iniciar = () => document.querySelectorAll("[data-felpudo-monta]").forEach((t) => {

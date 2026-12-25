@@ -76,3 +76,21 @@ test("sem JavaScript: planos, perguntas e dados da empresa estão no HTML", asyn
   await expect(page.locator("#quem")).toContainText(OFERTA.empresa.cnpj);
   await ctx.close();
 });
+
+test("o pelo acompanha o título quando a janela muda de tamanho", async ({ page }, info) => {
+  test.skip(info.project.name !== "computador", "no celular a largura do título muda junto e sempre redesenhou");
+  await page.setViewportSize({ width: 1430, height: 900 });
+  await page.goto("/", { waitUntil: "load" });
+  const pelo = page.locator("#topo canvas.felpudo.aceso").first();
+  await expect(pelo).toHaveCount(1, { timeout: 8000 });
+  const medida = () => page.evaluate(() => {
+    const h1 = document.querySelector("#topo h1")!.getBoundingClientRect();
+    const c = document.querySelector("#topo canvas.felpudo")!.getBoundingClientRect();
+    return { h1: h1.height, sobra: c.bottom - h1.bottom };
+  });
+  const antes = await medida();
+  await page.setViewportSize({ width: 1100, height: 900 });
+  // a letra encolhe; o desenho tem de encolher junto (a folga do pelo abaixo do título é a mesma fração da letra)
+  await expect.poll(async () => (await medida()).h1).toBeLessThan(antes.h1 - 20);
+  await expect.poll(async () => (await medida()).sobra, { timeout: 5000 }).toBeLessThan(antes.sobra + 4);
+});

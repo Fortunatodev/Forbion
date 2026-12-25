@@ -19,19 +19,19 @@ export default function Dia() {
             <div className="m-dia-topo">
                 <header className="m-cabeca">
                     <p className="m-rotulo rv">{T.sobretitulo}</p>
-                    <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
+                    <h2 id="dia-titulo" className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
                     <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}>{T.apoio}</p>
                 </header>
                 <div className="m-dia-pc rv" style={{ ["--d" as string]: 120 }}>
                     <Janela>
-                        <Image src="/m/pc-patio.webp" alt={T.alt_computador} width={1600} height={1000}
+                        <Image src="/m/pc-patio-v1.webp" alt={T.alt_computador} width={1600} height={1000}
                             sizes="(max-width: 1023px) 92vw, 560px" loading="lazy" />
                     </Janela>
                 </div>
             </div>
-            {/* no celular os momentos ficam em fila para o lado: o aviso é visível, não só para leitor de tela */}
-            <p className="m-dia-arraste" id="dia-arraste">{I.dia_rolagem}<MoveRightIcon size={16} strokeWidth={2.2} aria-hidden="true" /></p>
-            <div className="m-dia-trilho" tabIndex={0} role="group" aria-labelledby="dia-arraste">
+            {/* no celular os momentos ficam em fila para o lado: o aviso é visível; a fila leva o nome do título da seção */}
+            <p className="m-dia-arraste">{I.dia_rolagem}<MoveRightIcon size={16} strokeWidth={2.2} aria-hidden="true" /></p>
+            <div className="m-dia-trilho" tabIndex={0} role="group" aria-labelledby="dia-titulo">
                 {T.itens.map((momento, i) => (
                     <article key={momento.titulo} className="m-momento rv" data-momento style={{ ["--d" as string]: i * 90 }}>
                         <DemoVideo src={`/m/${GRAVACOES[i]}.mp4`} poster={`/m/${GRAVACOES[i]}.webp`} alt={momento.titulo}

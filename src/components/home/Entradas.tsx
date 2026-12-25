@@ -1,20 +1,41 @@
+"use client";
+
+import { useEffect, useLayoutEffect } from "react";
+
+// No servidor não há layout para medir; o efeito de layout só existe no navegador.
+const useEfeitoDeTela = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 /**
  * Entradas ao rolar (ADR-011): todo bloco com `.rv` sobe e aparece quando chega na tela.
  * O HTML do servidor nunca esconde nada. O CSS só esconde o que ainda não entrou quando `html.js-ok` existe,
- * e este script só põe a classe se houver IntersectionObserver e o aparelho não pedir «reduzir movimento».
- * Só mexe em classes, nunca na árvore: a hidratação do React não se incomoda.
- * Padrão trazido de lp-arrasta-vsl/src/components/Entradas.tsx.
+ * e este efeito só põe a classe se houver IntersectionObserver e o aparelho não pedir «reduzir movimento».
+ * Só mexe em classes, nunca na árvore.
+ *
+ * É um efeito, e não um <script> embutido, de propósito: script embutido só roda na carga completa. Quem voltava
+ * para a home por um link do site (ou pelo botão voltar) encontrava a classe `js-ok` presa no <html>, nenhum
+ * observador ligado e a página toda transparente. O efeito roda a cada montagem e desfaz tudo ao sair.
  */
-const SCRIPT = `(function(){try{
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var d=document.documentElement,els=[].slice.call(document.querySelectorAll('.rv')),H=innerHeight;
-els.forEach(function(e){if(e.getBoundingClientRect().top<H*.92)e.classList.add('visto')});
-d.classList.add('js-ok');
-var io=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('visto');io.unobserve(i.target)}})},{rootMargin:'0px 0px -10% 0px'});
-els.forEach(function(e){if(!e.classList.contains('visto'))io.observe(e)});
-addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('visto')})});
-}catch(e){document.documentElement.classList.remove('js-ok')}})();`;
-
 export default function Entradas() {
-    return <script id="entradas" dangerouslySetInnerHTML={{ __html: SCRIPT }} />;
+    useEfeitoDeTela(() => {
+        if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const raiz = document.documentElement;
+        const els = [...document.querySelectorAll<HTMLElement>(".rv")];
+        const H = window.innerHeight;
+        // o que já está na tela nunca chega a ser escondido: marca antes de ligar a classe
+        els.forEach((e) => { if (e.getBoundingClientRect().top < H * 0.92) e.classList.add("visto"); });
+        raiz.classList.add("js-ok");
+        const io = new IntersectionObserver(
+            (entradas) => entradas.forEach((i) => { if (i.isIntersecting) { i.target.classList.add("visto"); io.unobserve(i.target); } }),
+            { rootMargin: "0px 0px -10% 0px" },
+        );
+        els.forEach((e) => { if (!e.classList.contains("visto")) io.observe(e); });
+        const aoImprimir = () => els.forEach((e) => e.classList.add("visto"));
+        window.addEventListener("beforeprint", aoImprimir);
+        return () => {
+            io.disconnect();
+            window.removeEventListener("beforeprint", aoImprimir);
+            raiz.classList.remove("js-ok");
+        };
+    }, []);
+    return null;
 }

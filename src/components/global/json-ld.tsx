@@ -3,11 +3,14 @@
  * 2 planos como Offers. É o que o Google e as buscas de IA (ChatGPT/Perplexity/AI
  * Overviews) leem pra entender e citar a Forbion. Server component (renderiza no HTML).
  */
+import { OFERTA } from "@/constants/oferta";
+
 const BASE = "https://www.forbion.digital";
 
+// O preço vem de oferta.ts (gerado do checkout conferido): o buscador lê o mesmo valor que a página mostra.
 const OFFERS = [
-    { name: "Essencial", price: "79.00" },
-    { name: "Pro", price: "129.00" },
+    { name: "Essencial", price: OFERTA.essencial.preco.toFixed(2) },
+    { name: "Pro", price: OFERTA.pro.preco.toFixed(2) },
 ];
 
 const jsonLd = {

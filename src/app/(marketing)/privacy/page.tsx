@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { generateMetadata } from "@/utils";
 
-export const metadata: Metadata = {
+export const metadata = generateMetadata({
     title: "Política de Privacidade · Forbion",
     description: "Política de Privacidade da plataforma Forbion para gestão de estéticas automotivas.",
-    alternates: { canonical: "/privacy" },
-};
+    path: "/privacy",
+});
 
 const LAST_UPDATED = "24 de outubro de 2026";
 

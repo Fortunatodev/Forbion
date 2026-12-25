@@ -13,7 +13,7 @@ export default function Fecho() {
     return (
         <section id="fecho" className="m-fecho">
             <div className="m-fecho-cena" aria-hidden="true">
-                <Image src="/m/arte-carro-limpo-1080.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 720px" loading="lazy" />
+                <Image src="/m/arte-carro-limpo-1080-v1.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 720px" loading="lazy" />
             </div>
             <div className="m-fecho-texto">
                 <h2 className="rv">{T.titulo}</h2>

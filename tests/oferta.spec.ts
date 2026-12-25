@@ -66,3 +66,11 @@ test("o WhatsApp é sempre o número de vendas conferido", async ({ page }) => {
   expect(zaps.length).toBeGreaterThanOrEqual(3);
   for (const z of zaps) expect(z).toContain(`wa.me/${OFERTA.whatsapp.digitos}`);
 });
+
+test("o preço que o buscador lê nos dados estruturados é o do checkout", async ({ page }) => {
+  await abre(page);
+  const blocos = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((e) => e.textContent ?? ""));
+  const ofertas = blocos.flatMap((b) => (JSON.parse(b)["@graph"] ?? [JSON.parse(b)])).flatMap((n: { offers?: { name: string; price: string }[] }) => n.offers ?? []);
+  const precos = Object.fromEntries(ofertas.map((o) => [o.name, Number(o.price)]));
+  expect(precos).toEqual({ "Plano Essencial": OFERTA.essencial.preco, "Plano Pro": OFERTA.pro.preco });
+});
