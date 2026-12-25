@@ -24,11 +24,10 @@ export default function Planos() {
             </header>
             <div className="m-planos-grade">
                 {T.planos.map((plano, i) => {
-                    const destaque = "selo" in plano;
+                    const destaque = "destaque" in plano;
                     return (
                         <article key={plano.nome} className={destaque ? "m-plano m-plano-pro rv" : "m-plano rv"} data-plano={plano.nome}
                             data-felpudo-monta={`.m-nome-plano|${FONTE_PELO}|perto`} style={{ ["--d" as string]: i * 120 }}>
-                            {destaque ? <span className="m-selo">{plano.selo}</span> : null}
                             <p className="m-nome-plano" data-felpudo={destaque ? "pro" : "gelo"}><span>{plano.nome}</span></p>
                             <p className="m-plano-preco" data-preco><b>{plano.preco}</b>{" "}<span>{plano.periodo}</span></p>
                             <p className="m-plano-resumo">{plano.resumo}</p>
@@ -57,7 +56,7 @@ export default function Planos() {
                 </div>
                 <div className="m-so-pro-palco">
                     <DemoVideo src="/m/sumiu-v1.mp4" poster="/m/sumiu-v1.webp" alt={pro.alt}
-                        rotuloTocar={I.tocar} rotuloPausar={I.pausar} tamanhos="(max-width: 1023px) 52vw, 230px" />
+                        rotuloTocar={I.tocar} rotuloPausar={I.pausar} tamanhos="(max-width: 1023px) 232px, 230px" />
                 </div>
             </div>
         </section>

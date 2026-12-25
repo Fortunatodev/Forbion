@@ -76,7 +76,7 @@ export const TEXTO = {
       "id": "placa",
       "sobretitulo": "Da placa ao pátio",
       "titulo": "O cliente voltou? Digite a placa e a ficha dele aparece.",
-      "apoio": "Você escolhe o serviço e o horário, digita a placa e o sistema reconhece quem já passou pela sua loja. O agendamento sai com nome, carro e telefone preenchidos.",
+      "apoio": "O sistema reconhece quem já passou pela sua loja e o agendamento sai com nome, carro e telefone preenchidos.",
       "itens": [
         "Escolha o serviço e o horário.",
         "Digite a placa do carro.",
@@ -97,19 +97,19 @@ export const TEXTO = {
     "numeros": {
       "id": "numeros",
       "sobretitulo": "Uma estética de verdade, sem o nome",
-      "titulo": "Números lidos no próprio sistema.",
-      "apoio": "Estes três são de uma única estética que usa a Forbion no dia a dia.",
+      "titulo": "O que uma estética já registrou na Forbion.",
+      "apoio": "O nome fica guardado porque o dado é dela.",
       "itens": [
         "comandas_uma_loja",
         "ritmo_mensal",
         "retorno"
       ],
-      "apoio_2": "Somando as quatro estéticas de clientes com comanda registrada:",
+      "apoio_2": "Somando as quatro estéticas clientes que já registraram comanda:",
       "itens_2": [
         "servicos_registrados",
         "clientes"
       ],
-      "data": "Lido em 25/12/2026.",
+      "data": "Números de 25/12/2026.",
       "nota_titulo": "Como contamos",
       "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Cerca de um terço das comandas dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste. O nome fica guardado porque o dado é do cliente.",
       "botoes": []
@@ -118,7 +118,7 @@ export const TEXTO = {
       "id": "dia",
       "sobretitulo": "No celular e no computador",
       "titulo": "Um dia de loja, do agendamento ao pagamento.",
-      "apoio": "A mesma conta abre no celular e no computador. Agenda, link da loja, pátio e comandas estão no plano Essencial.",
+      "apoio": "Agenda, link da loja, pátio e comandas estão no plano Essencial.",
       "itens": [
         {
           "titulo": "O cliente agenda sozinho.",
@@ -127,7 +127,7 @@ export const TEXTO = {
         },
         {
           "titulo": "A agenda mostra as vagas.",
-          "texto": "A agenda mostra quantas vagas livres tem em cada dia. Na hora de marcar, você vê quais horários já lotaram. Dá para ver a semana inteira de uma vez.",
+          "texto": "Você vê quantas vagas livres tem em cada dia. Na hora de marcar, você vê quais horários já lotaram. Dá para ver a semana inteira de uma vez.",
           "midia": "agenda-v1 (celular) + pc-agenda (computador)"
         },
         {
@@ -142,29 +142,30 @@ export const TEXTO = {
         }
       ],
       "botoes": [],
-      "nota": "Telas do sistema com dados de exemplo.",
+      "nota": "Telas com dados de exemplo, em uma loja com o plano Pro. Vistoria, orçamentos e relatórios são do Pro.",
       "alt_computador": "Tela Pátio da Forbion no computador, com os carros em três colunas."
     },
     "planos": {
       "id": "planos",
       "sobretitulo": "Planos",
       "titulo": "Dois planos mensais, sem fidelidade.",
-      "apoio": "O Essencial cuida da rotina da loja. O Pro acrescenta relatórios, vistoria com fotos, orçamentos, clube de assinatura e pós-venda.",
+      "apoio": "O Pro acrescenta relatórios, vistoria, orçamentos, plano mensal para o seu cliente e a lista de quem chamar de volta.",
       "planos": [
         {
           "nome": "Essencial",
           "preco": "R$ 79",
           "periodo": "por mês",
-          "resumo": "A rotina da loja organizada.",
+          "resumo": "Para tocar o dia da loja.",
           "itens": [
             "Agenda com vagas por horário",
             "Link da loja para o cliente agendar",
             "Comandas e pátio",
             "Busca do cliente pela placa",
-            "Clientes, veículos e serviços com preço por porte",
-            "Estoque, equipe e comissão",
+            "Clientes, veículos e serviços com preço por tamanho do carro",
+            "Estoque",
+            "Equipe com login próprio e comissão",
             "Despesas e o que sobrou no mês",
-            "A receber, com a cobrança pronta para enviar no WhatsApp"
+            "Fiado anotado, com a cobrança pronta para enviar no WhatsApp"
           ],
           "botao": {
             "rotulo": "Assinar o Essencial",
@@ -173,7 +174,6 @@ export const TEXTO = {
         },
         {
           "nome": "Pro",
-          "selo": "Mais completo",
           "preco": "R$ 129",
           "periodo": "por mês",
           "resumo": "Tudo do Essencial, mais:",
@@ -181,16 +181,17 @@ export const TEXTO = {
             "Relatórios de faturamento, serviços e horários de pico",
             "Vistoria com fotos na entrada e na saída",
             "Orçamentos enviados pelo WhatsApp",
-            "Clube de assinatura com controle de usos e o seu link de pagamento",
-            "Pós-venda: retorno, garantia e a lista de quem sumiu"
+            "Plano mensal para o seu cliente, com a conta dos usos e o seu link de pagamento",
+            "Lista de quem chamar de volta: retorno, garantia e quem sumiu"
           ],
           "botao": {
             "rotulo": "Assinar o Pro",
             "destino": "https://pay.cakto.com.br/3c23rs8_764829"
-          }
+          },
+          "destaque": true
         }
       ],
-      "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa. O pagamento é feito pela Cakto.",
+      "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa.",
       "so_no_pro": {
         "sobretitulo": "Só no Pro",
         "titulo": "A lista de quem sumiu.",
@@ -213,7 +214,7 @@ export const TEXTO = {
       "titulo": "O que acontece depois que você assina.",
       "apoio": "",
       "itens": [
-        "O pagamento é aprovado pela Cakto.",
+        "Você paga na página da Cakto, que processa o pagamento. A Forbion não guarda os dados do seu cartão.",
         "Sua loja é criada e o login chega no e-mail que você usou no pagamento.",
         "Você entra pelo celular ou pelo computador, cadastra seus serviços e começa a agendar."
       ],
@@ -229,7 +230,7 @@ export const TEXTO = {
     "quem": {
       "id": "quem",
       "sobretitulo": "Quem está por trás",
-      "titulo": "A Forbion tem empresa, CNPJ e contato direto.",
+      "titulo": "Quem responde pela Forbion.",
       "apoio": "A Forbion é um sistema da Fortuna Company, feito para estética automotiva.",
       "itens": [
         "FORTUNA COMPANY LTDA · CNPJ 54.367.635/0001-50",
@@ -263,12 +264,16 @@ export const TEXTO = {
           "resposta": "Sim. A cobrança é mensal e a primeira acontece no dia em que você assina."
         },
         {
-          "pergunta": "Tem fidelidade?",
-          "resposta": "Não tem. O plano é mensal e você cancela quando quiser."
+          "pergunta": "Tem fidelidade? Como eu cancelo?",
+          "resposta": "Não tem fidelidade. Você cancela pelo WhatsApp (47) 9120-6366, a qualquer momento e sem multa. A próxima mensalidade não é cobrada e o acesso continua até o fim do mês já pago."
         },
         {
-          "pergunta": "Como eu cancelo?",
-          "resposta": "Pelo WhatsApp (47) 9120-6366, a qualquer momento e sem multa. A próxima mensalidade não é cobrada e o acesso continua até o fim do mês já pago."
+          "pergunta": "Tenho planilha. Preciso digitar tudo de novo?",
+          "resposta": "Não precisa. Você cadastra os serviços uma vez e os clientes entram aos poucos, conforme cada carro chega: placa, nome e telefone. Na volta dele, é só digitar a placa."
+        },
+        {
+          "pergunta": "Meus funcionários entram no preço?",
+          "resposta": "Entram. O preço é por loja e cada funcionário tem o próprio login."
         },
         {
           "pergunta": "Como recebo o acesso?",
@@ -288,7 +293,7 @@ export const TEXTO = {
         },
         {
           "pergunta": "Os meus dados ficam com quem?",
-          "resposta": "Com você. Os dados que você cadastra continuam sendo seus, como está nos Termos de Uso."
+          "resposta": "Com você. Se cancelar, você pode pedir uma cópia ou a exclusão dos dados pelo e-mail contato@forbion.digital."
         }
       ],
       "botoes": [],
@@ -297,7 +302,7 @@ export const TEXTO = {
     "fecho": {
       "id": "fecho",
       "sobretitulo": "",
-      "titulo": "Comece hoje por R$ 79 por mês.",
+      "titulo": "Comece hoje com R$ 79 por mês.",
       "apoio": "Você assina, recebe o login por e-mail e começa a agendar.",
       "itens": [],
       "botoes": [
@@ -361,7 +366,7 @@ export const TEXTO = {
     "tocar": "Ver funcionando",
     "pausar": "Pausar",
     "pular": "Pular para o conteúdo",
-    "dia_rolagem": "Os quatro momentos do dia. Arraste para o lado.",
+    "dia_rolagem": "Arraste para o lado: são quatro momentos do dia.",
     "menu": "Menu",
     "inicio": "Forbion, página inicial",
     "navegacao": "Navegação principal"

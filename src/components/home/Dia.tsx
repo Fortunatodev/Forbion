@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MoveRightIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { Janela } from "./Aparelho";
 import { DemoVideo } from "./DemoVideo";
@@ -28,7 +29,9 @@ export default function Dia() {
                     </Janela>
                 </div>
             </div>
-            <div className="m-dia-trilho" tabIndex={0} role="group" aria-label={I.dia_rolagem}>
+            {/* no celular os momentos ficam em fila para o lado: o aviso é visível, não só para leitor de tela */}
+            <p className="m-dia-arraste" id="dia-arraste">{I.dia_rolagem}<MoveRightIcon size={16} strokeWidth={2.2} aria-hidden="true" /></p>
+            <div className="m-dia-trilho" tabIndex={0} role="group" aria-labelledby="dia-arraste">
                 {T.itens.map((momento, i) => (
                     <article key={momento.titulo} className="m-momento rv" data-momento style={{ ["--d" as string]: i * 90 }}>
                         <DemoVideo src={`/m/${GRAVACOES[i]}.mp4`} poster={`/m/${GRAVACOES[i]}.webp`} alt={momento.titulo}
