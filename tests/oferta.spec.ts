@@ -19,6 +19,8 @@ test("preço e «Assinar» cabem na primeira tela", async ({ page }) => {
     expect(c!.y + c!.height, alvo).toBeLessThanOrEqual(V);
   }
   expect(limpo(await page.locator("[data-teste=preco-topo]").textContent())).toBe(limpo(S.topo.preco));
+  // o valor é o destaque do preço: sai em negrito, sozinho (se a frase mudar e o corte falhar, o negrito some)
+  expect(limpo(await page.locator("[data-teste=preco-topo] b").textContent())).toBe(`R$ ${OFERTA.essencial.preco}`);
   expect(limpo(await page.locator("[data-teste=assinar-topo]").textContent())).toBe("Assinar");
   await expect(page.locator("[data-teste=assinar-topo]")).toHaveAttribute("href", "#planos");
   await expect(page.locator("[data-teste=whats-topo]")).toHaveAttribute("href", new RegExp(`wa\\.me/${OFERTA.whatsapp.digitos}`));

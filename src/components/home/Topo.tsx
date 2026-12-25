@@ -12,9 +12,11 @@ const T = TEXTO.secoes.topo;
 const I = TEXTO.interface;
 
 /** Parte a frase em volta de um trecho, sem mudar nenhuma letra: [antes, trecho, depois]. */
+// O espaço entre «R$» e o número pode ser o comum ou o que não quebra (o gerador usa o segundo): aceita os dois.
 function emVolta(frase: string, trecho: string): [string, string, string] {
-    const i = frase.indexOf(trecho);
-    return i < 0 ? [frase, "", ""] : [frase.slice(0, i), trecho, frase.slice(i + trecho.length)];
+    const igual = (s: string) => s.replace(/\u00a0/g, " ");
+    const i = igual(frase).indexOf(igual(trecho));
+    return i < 0 ? [frase, "", ""] : [frase.slice(0, i), frase.slice(i, i + trecho.length), frase.slice(i + trecho.length)];
 }
 
 /**
