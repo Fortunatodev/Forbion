@@ -1,5 +1,6 @@
 import { MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
+import { Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.depois;
 
@@ -18,7 +19,7 @@ export default function Depois() {
         <section id="depois" className="m-secao m-depois">
             <header className="m-cabeca">
                 <p className="m-rotulo rv">{T.sobretitulo}</p>
-                <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
+                <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
             </header>
             <ol className="m-trilha">
                 {T.itens.map((passo, i) => <li key={passo} className="rv" style={{ ["--d" as string]: i * 110 }}><span>{inteira(passo)}</span></li>)}

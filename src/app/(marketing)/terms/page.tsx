@@ -13,7 +13,7 @@ export default function TermsPage() {
     return (
         <div className="pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
             <header className="mb-12">
-                <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading mb-3">
+                <h1 className="t-marca mb-3">
                     Termos de Serviço
                 </h1>
                 <p className="text-sm text-foreground/60">Última atualização: {LAST_UPDATED}</p>

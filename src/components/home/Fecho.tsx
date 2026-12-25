@@ -2,6 +2,7 @@ import Image from "next/image";
 import { MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { BotaoAssinar } from "./BotaoAssinar";
+import { Realce, Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.fecho;
 
@@ -16,8 +17,8 @@ export default function Fecho() {
                 <Image src="/m/arte-carro-limpo-1080-v1.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 720px" loading="lazy" />
             </div>
             <div className="m-fecho-texto">
-                <h2 className="rv">{T.titulo}</h2>
-                <p className="m-apoio rv" style={{ ["--d" as string]: 80 }}>{T.apoio}</p>
+                <Titulo className="rv" texto={T.titulo} destaque={T.titulo_destaque} />
+                <p className="m-apoio rv" style={{ ["--d" as string]: 80 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
                 <div className="m-fecho-acoes rv" style={{ ["--d" as string]: 160 }}>
                     <BotaoAssinar rotulo={principal.rotulo} destino={principal.destino} />
                     <BotaoAssinar rotulo={segundo.rotulo} destino={segundo.destino} quieto />

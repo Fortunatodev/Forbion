@@ -58,7 +58,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                     <span className="text-foreground/80 truncate min-w-0">{page.h1}</span>
                 </nav>
 
-                <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading text-balance">{page.h1}</h1>
+                <h1 className="t-marca text-balance">{page.h1}</h1>
                 <p className="text-lg text-foreground/70 mt-5 leading-relaxed">{page.lead}</p>
 
                 {page.sections.map((s, i) => (

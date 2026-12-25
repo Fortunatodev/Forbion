@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Building2Icon, HeadsetIcon, LockIcon, MailIcon, MapPinIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { OFERTA } from "@/constants/oferta";
+import { Realce, Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.quem;
 const WHATS = TEXTO.rodape.whatsapp.destino;
@@ -28,8 +29,8 @@ export default function Quem() {
         <section id="quem" className="m-secao m-quem">
             <header className="m-cabeca">
                 <p className="m-rotulo rv">{T.sobretitulo}</p>
-                <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
-                <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}>{T.apoio}</p>
+                <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
+                <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
             </header>
             <div className="m-ficha rv" style={{ ["--d" as string]: 120 }}>
                 <ul>

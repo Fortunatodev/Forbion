@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <span>·</span>
                     <span>{post.author}</span>
                 </div>
-                <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight text-balance mt-3">{post.h1}</h1>
+                <h1 className="t-marca t-marca-longo text-balance mt-3">{post.h1}</h1>
                 <p className="text-lg text-muted-foreground mt-4 leading-relaxed">{post.excerpt}</p>
 
                 <div className="mt-10 space-y-10">

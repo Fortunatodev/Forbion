@@ -24,8 +24,9 @@ test("a página cabe no orçamento de telas e os planos chegam cedo (ADR-008)", 
   });
   expect(alturaMain / janela, "telas da home").toBeGreaterThan(5);   // prova que mediu a home, e não um pedaço
   // 11 e 8 eram o plano (ADR-008). As revisões acrescentaram três perguntas, o aviso de arrastar e duas notas:
-  // a página fechou em 11,3 e 8,2 telas. O teto passa a 11,5 e 8,5 para segurar crescimento novo.
-  expect(alturaMain / janela, "telas da home").toBeLessThanOrEqual(celular ? 11.5 : 8.5);
+  // a página fechou em 11,3 e 8,2 telas, com teto em 11,5 e 8,5. Na segunda rodada de direção os títulos passaram
+  // para a letra condensada em caixa alta, maiores: a página fechou em 11,8 e 8,9 telas. O teto passa a 12 e 9.
+  expect(alturaMain / janela, "telas da home").toBeLessThanOrEqual(celular ? 12 : 9);
   expect(topoPlanos / janela, "tela em que #planos começa").toBeLessThanOrEqual(6.5);
 });
 

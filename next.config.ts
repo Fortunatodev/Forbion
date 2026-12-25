@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     const umAno = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
     return [
       { source: "/m/:arquivo*", headers: umAno },
-      { source: "/felpudo-v1.js", headers: umAno },
+      { source: "/felpudo-v2.js", headers: umAno },
       { source: "/og-home-v1.png", headers: umAno },
     ];
   },

@@ -1,4 +1,5 @@
 import { TEXTO } from "@/constants/texto";
+import { Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.perguntas;
 
@@ -15,7 +16,7 @@ export default function Perguntas() {
         <section id="perguntas" className="m-secao m-perguntas">
             <header className="m-cabeca">
                 <p className="m-rotulo rv">{T.sobretitulo}</p>
-                <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
+                <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
             </header>
             <div className="m-lista-perguntas rv" style={{ ["--d" as string]: 120 }}>
                 {T.itens.map((item) => (

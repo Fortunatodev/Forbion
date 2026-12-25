@@ -2,34 +2,27 @@ import Image from "next/image";
 import { MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { OFERTA } from "@/constants/oferta";
-import { archivoTitulo } from "@/constants/fonts";
+import { anton } from "@/constants/fonts";
 import { Janela } from "./Aparelho";
 import { BotaoAssinar } from "./BotaoAssinar";
 import { DemoVideo } from "./DemoVideo";
 import { TetoPalco } from "./Teto";
+import { Realce, Titulo, emVolta } from "./Titulo";
+import { TRATAMENTO } from "./tratamento";
+
 
 const T = TEXTO.secoes.topo;
 const I = TEXTO.interface;
-
-/** Parte a frase em volta de um trecho, sem mudar nenhuma letra: [antes, trecho, depois]. */
-// O espaço entre «R$» e o número pode ser o comum ou o que não quebra (o gerador usa o segundo): aceita os dois.
-function emVolta(frase: string, trecho: string): [string, string, string] {
-    const igual = (s: string) => s.replace(/\u00a0/g, " ");
-    const i = igual(frase).indexOf(igual(trecho));
-    return i < 0 ? [frase, "", ""] : [frase.slice(0, i), frase.slice(i, i + trecho.length), frase.slice(i + trecho.length)];
-}
 
 /**
  * Topo: o estúdio acende, o título diz o que é, o preço e o «Assinar» cabem na 1ª tela do celular.
  */
 export default function Topo() {
-    const [antes, destaque, depois] = emVolta(T.titulo, T.titulo_destaque);
     const [pAntes, pValor, pDepois] = emVolta(T.preco, `R$ ${OFERTA.essencial.preco}`);
     const principal = T.botoes.find((b) => b.tipo === "principal")!;
     const whats = T.botoes.find((b) => b.tipo === "secundario")!;
-    // 2º campo: a fonte que o pelo manda carregar antes de desenhar. Tem de ser a família real do título, sozinha:
-    // com a família reserva na lista, `document.fonts.check` dá falso mesmo com a fonte certa carregada.
-    const fontePelo = `800 56px ${archivoTitulo.style.fontFamily.split(",")[0]}`;
+    // Para o pelo: a fonte que o desenho manda carregar antes de começar. Tem de ser a família real, sozinha.
+    const fontePelo = `400 60px ${anton.style.fontFamily.split(",")[0]}`;
 
     return (
         <section id="topo" className="m-topo">
@@ -37,14 +30,11 @@ export default function Topo() {
             <div className="m-topo-grade">
                 <div className="m-topo-texto">
                     <p className="m-rotulo">{T.sobretitulo}</p>
-                    <div className="m-pelo" data-felpudo-monta={`h1|${fontePelo}|`}>
-                        <h1 data-felpudo="gelo">
-                            {antes}
-                            {destaque ? <span data-felpudo="azul">{destaque}</span> : null}
-                            {depois}
-                        </h1>
+                    <div className="m-pelo m-h1" data-titulo={TRATAMENTO} data-fonte-pelo={fontePelo}
+                        {...(TRATAMENTO === "pelo" ? { "data-felpudo-monta": `h1|${fontePelo}|` } : {})}>
+                        <Titulo como="h1" texto={T.titulo} destaque={T.titulo_destaque} />
                     </div>
-                    <p className="m-apoio m-abre" style={{ ["--d" as string]: 80 }}>{T.apoio}</p>
+                    <p className="m-apoio m-abre" style={{ ["--d" as string]: 80 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
                     <p className="m-preco m-abre" style={{ ["--d" as string]: 160 }} data-teste="preco-topo">
                         {pAntes}{pValor ? <b>{pValor}</b> : null}{pDepois}
                     </p>

@@ -3,6 +3,7 @@ import { MoveRightIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { Janela } from "./Aparelho";
 import { DemoVideo } from "./DemoVideo";
+import { Realce, Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.dia;
 const I = TEXTO.interface;
@@ -19,8 +20,8 @@ export default function Dia() {
             <div className="m-dia-topo">
                 <header className="m-cabeca">
                     <p className="m-rotulo rv">{T.sobretitulo}</p>
-                    <h2 id="dia-titulo" className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
-                    <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}>{T.apoio}</p>
+                    <Titulo id="dia-titulo" className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
+                    <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
                 </header>
                 <div className="m-dia-pc rv" style={{ ["--d" as string]: 120 }}>
                     <Janela>

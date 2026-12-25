@@ -1,6 +1,7 @@
 import { TEXTO } from "@/constants/texto";
 import { DemoVideo } from "./DemoVideo";
 import { PlacaMercosul } from "./PlacaMercosul";
+import { Realce, Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.placa;
 const I = TEXTO.interface;
@@ -18,8 +19,8 @@ export default function Placa() {
                 <div className="m-placa-cena rv" style={{ ["--d" as string]: 60 }}>
                     <PlacaMercosul placa={T.placa_exemplo} />
                 </div>
-                <h2 className="rv" style={{ ["--d" as string]: 120 }}>{T.titulo}</h2>
-                <p className="m-apoio rv" style={{ ["--d" as string]: 180 }}>{T.apoio}</p>
+                <Titulo className="rv" atraso={120} texto={T.titulo} destaque={T.titulo_destaque} />
+                <p className="m-apoio rv" style={{ ["--d" as string]: 180 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
             </div>
             <div className="m-placa-palco rv" style={{ ["--d" as string]: 120 }}>
                 <DemoVideo src="/m/placa-v1.mp4" poster="/m/placa-v1.webp" alt={T.alt}

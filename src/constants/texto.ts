@@ -1,4 +1,4 @@
-// GERADO por scripts/gerar-conteudo.mjs a partir de entrega/texto.json (versão v1 · 25/12/2026). Não editar à mão: mude a fonte e gere de novo.
+// GERADO por scripts/gerar-conteudo.mjs a partir de entrega/texto.json (versão v2 · 25/12/2026 (rodada 2: destaques de título)). Não editar à mão: mude a fonte e gere de novo.
 export const TEXTO = {
   "metadados": {
     "title": "Forbion | Sistema de Gestão para Estética Automotiva",
@@ -70,7 +70,10 @@ export const TEXTO = {
       "legenda": "Tela do sistema, com dados de exemplo.",
       "alt": "Tela Início da Forbion no celular: recebido hoje, pendências e agenda do dia.",
       "alt_computador": "Tela Início da Forbion no computador.",
-      "titulo_destaque": "no celular."
+      "titulo_destaque": "no celular.",
+      "apoio_destaque": [
+        "no celular e no computador"
+      ]
     },
     "placa": {
       "id": "placa",
@@ -92,6 +95,10 @@ export const TEXTO = {
         3.8,
         6.9,
         11
+      ],
+      "titulo_destaque": "Digite a placa",
+      "apoio_destaque": [
+        "nome, carro e telefone preenchidos"
       ]
     },
     "numeros": {
@@ -112,7 +119,8 @@ export const TEXTO = {
       "data": "Números de 25/12/2026.",
       "nota_titulo": "Como contamos",
       "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Cerca de um terço das comandas dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste. O nome fica guardado porque o dado é do cliente.",
-      "botoes": []
+      "botoes": [],
+      "titulo_destaque": "já registrou"
     },
     "dia": {
       "id": "dia",
@@ -143,7 +151,11 @@ export const TEXTO = {
       ],
       "botoes": [],
       "nota": "Telas com dados de exemplo, em uma loja com o plano Pro. Vistoria, orçamentos e relatórios são do Pro.",
-      "alt_computador": "Tela Pátio da Forbion no computador, com os carros em três colunas."
+      "alt_computador": "Tela Pátio da Forbion no computador, com os carros em três colunas.",
+      "titulo_destaque": "do agendamento ao pagamento.",
+      "apoio_destaque": [
+        "plano Essencial"
+      ]
     },
     "planos": {
       "id": "planos",
@@ -197,7 +209,8 @@ export const TEXTO = {
         "titulo": "A lista de quem sumiu.",
         "texto": "Cliente atendido nos últimos seis meses que passa de quinze dias sem voltar entra sozinho na lista de quem chamar. A mensagem já vem escrita e você envia do seu WhatsApp.",
         "midia": "sumiu-v1 (celular)",
-        "alt": "Gravação de tela: lista de clientes a recuperar e a mensagem pronta."
+        "alt": "Gravação de tela: lista de clientes a recuperar e a mensagem pronta.",
+        "titulo_destaque": "quem sumiu."
       },
       "botoes": [
         {
@@ -206,7 +219,11 @@ export const TEXTO = {
           "tipo": "secundario"
         }
       ],
-      "itens": []
+      "itens": [],
+      "titulo_destaque": "sem fidelidade.",
+      "apoio_destaque": [
+        "relatórios, vistoria, orçamentos"
+      ]
     },
     "depois": {
       "id": "depois",
@@ -225,7 +242,8 @@ export const TEXTO = {
           "tipo": "secundario"
         }
       ],
-      "nota": "Travou em algum passo? Chame no WhatsApp (47) 9120-6366."
+      "nota": "Travou em algum passo? Chame no WhatsApp (47) 9120-6366.",
+      "titulo_destaque": "depois que você assina."
     },
     "quem": {
       "id": "quem",
@@ -251,7 +269,11 @@ export const TEXTO = {
           "tipo": "link"
         }
       ],
-      "nota": ""
+      "nota": "",
+      "titulo_destaque": "pela Forbion.",
+      "apoio_destaque": [
+        "estética automotiva"
+      ]
     },
     "perguntas": {
       "id": "perguntas",
@@ -301,7 +323,8 @@ export const TEXTO = {
         }
       ],
       "botoes": [],
-      "nota": ""
+      "nota": "",
+      "titulo_destaque": "antes de assinar."
     },
     "fecho": {
       "id": "fecho",
@@ -326,7 +349,11 @@ export const TEXTO = {
           "tipo": "link"
         }
       ],
-      "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa."
+      "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa.",
+      "titulo_destaque": "R$ 79 por mês.",
+      "apoio_destaque": [
+        "recebe o login por e-mail"
+      ]
     }
   },
   "rodape": {

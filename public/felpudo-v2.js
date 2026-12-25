@@ -29,6 +29,8 @@ function montar(t, alvo, fonte, perto) {
     try {
       const i = lerLinhas(n);
       if (!i.length) return;
+      // título em caixa alta pelo CSS: o desenho usa as mesmas letras que a tela mostra
+      if (getComputedStyle(n).textTransform === "uppercase") i.forEach((l) => { l.texto = l.texto.toUpperCase(); });
       const s = Math.max(...i.map((e) => e.tam)), uu = .5 * s, h = t.getBoundingClientRect(), fw = document.documentElement.clientWidth;
       let p = Math.min(...i.map((e) => e.x)) - uu, x = Math.max(...i.map((e) => e.x + e.w)) + uu;
       const g = Math.min(...i.map((e) => e.topo)) - uu, v = Math.max(...i.map((e) => e.topo + 1.2 * e.tam)) + uu;

@@ -2,6 +2,7 @@ import { ClipboardListIcon } from "lucide-react";
 import { PROVA, type ChaveProva } from "@/constants/prova";
 import { TEXTO } from "@/constants/texto";
 import { TetoCartao } from "./Teto";
+import { Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.numeros;
 
@@ -27,7 +28,7 @@ export default function Numeros() {
         <section id="numeros" className="m-secao m-numeros">
             <header className="m-cabeca">
                 <p className="m-rotulo rv">{T.sobretitulo}</p>
-                <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
+                <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
                 <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}>{T.apoio}</p>
             </header>
             <div className="m-num-grade">

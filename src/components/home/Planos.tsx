@@ -1,12 +1,14 @@
 import { CheckIcon, MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
-import { archivoTitulo } from "@/constants/fonts";
+import { anton } from "@/constants/fonts";
 import { BotaoAssinar } from "./BotaoAssinar";
 import { DemoVideo } from "./DemoVideo";
+import { Realce, Titulo } from "./Titulo";
+import { TRATAMENTO } from "./tratamento";
 
 const T = TEXTO.secoes.planos;
 const I = TEXTO.interface;
-const FONTE_PELO = `800 64px ${archivoTitulo.style.fontFamily.split(",")[0]}`;
+const FONTE_PELO = `400 72px ${anton.style.fontFamily.split(",")[0]}`;
 
 /**
  * Planos: dois cartões, cada um com o próprio botão de assinar (link direto para o checkout conferido).
@@ -19,16 +21,17 @@ export default function Planos() {
         <section id="planos" className="m-secao m-planos">
             <header className="m-cabeca">
                 <p className="m-rotulo rv">{T.sobretitulo}</p>
-                <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
-                <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}>{T.apoio}</p>
+                <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
+                <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
             </header>
             <div className="m-planos-grade">
                 {T.planos.map((plano, i) => {
                     const destaque = "destaque" in plano;
                     return (
                         <article key={plano.nome} className={destaque ? "m-plano m-plano-pro rv" : "m-plano rv"} data-plano={plano.nome}
-                            data-felpudo-monta={`.m-nome-plano|${FONTE_PELO}|perto`} style={{ ["--d" as string]: i * 120 }}>
-                            <p className="m-nome-plano" data-felpudo={destaque ? "pro" : "gelo"}><span>{plano.nome}</span></p>
+                            {...(TRATAMENTO === "pelo" ? { "data-felpudo-monta": `.m-nome-plano|${FONTE_PELO}|perto` } : {})}
+                            style={{ ["--d" as string]: i * 120 }}>
+                            <p className="m-nome-plano" data-titulo={TRATAMENTO} data-felpudo={destaque ? "pro" : "gelo"}><span>{plano.nome}</span></p>
                             <p className="m-plano-preco" data-preco><b>{plano.preco}</b>{" "}<span>{plano.periodo}</span></p>
                             <p className="m-plano-resumo">{plano.resumo}</p>
                             <ul>
@@ -51,7 +54,7 @@ export default function Planos() {
             <div className="m-so-pro rv">
                 <div className="m-so-pro-texto">
                     <p className="m-rotulo">{pro.sobretitulo}</p>
-                    <h3>{pro.titulo}</h3>
+                    <Titulo como="h3" texto={pro.titulo} destaque={pro.titulo_destaque} />
                     <p className="m-apoio">{pro.texto}</p>
                 </div>
                 <div className="m-so-pro-palco">

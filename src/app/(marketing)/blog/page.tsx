@@ -38,7 +38,7 @@ export default function BlogIndex() {
         <section className="w-full pt-28 lg:pt-36 pb-20">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Wrapper className="max-w-4xl">
-                <h1 className="text-3xl lg:text-5xl font-extrabold tracking-tight">Blog Forbion</h1>
+                <h1 className="t-marca">Blog Forbion</h1>
                 <p className="text-muted-foreground mt-3 max-w-2xl">
                     Guias práticos pra quem toca estética automotiva, detailing e lava-rápido — sem enrolação.
                 </p>

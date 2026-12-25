@@ -20,3 +20,15 @@ export const archivoTitulo = localFont({
     display: "swap",
     variable: "--font-titulo",
 });
+
+// Título de venda (rodada 2, 25/12): Anton, a mesma letra da página do plano Pro. Estreita, alta, em caixa alta.
+// O arquivo já vem recortado em latim (191 glifos, 19 KB). A reserva é a Arial com o tamanho casado pelo next/font,
+// para o título não mudar de largura quando a Anton chega.
+export const anton = localFont({
+    src: "../../public/fonts/anton.woff",
+    weight: "400",
+    style: "normal",
+    display: "swap",
+    variable: "--font-anton",
+    adjustFontFallback: "Arial",
+});

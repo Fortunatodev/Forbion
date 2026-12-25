@@ -1,4 +1,4 @@
-import { archivo, archivoTitulo } from "@/constants/fonts";
+import { anton, archivo, archivoTitulo } from "@/constants/fonts";
 import "@/styles/globals.css";
 import { cn, generateMetadata } from "@/utils";
 import Providers from "@/components/global/providers";
@@ -17,6 +17,7 @@ export default function RootLayout({
                     "min-h-dvh bg-background text-foreground font-base antialiased overflow-x-hidden dark",
                     archivo.variable,
                     archivoTitulo.variable,
+                    anton.variable,
                 )}
             >
                 <Providers>
