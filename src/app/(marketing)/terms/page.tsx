@@ -3,15 +3,16 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Termos de Serviço · Forbion",
     description: "Termos de Serviço da plataforma Forbion para gestão de estéticas automotivas.",
+    alternates: { canonical: "/terms" },
 };
 
-const LAST_UPDATED = "7 de dezembro de 2026";
+const LAST_UPDATED = "25 de dezembro de 2026";
 
 export default function TermsPage() {
     return (
         <div className="pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
             <header className="mb-12">
-                <h1 className="text-3xl md:text-5xl font-semibold tracking-tight font-heading mb-3">
+                <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading mb-3">
                     Termos de Serviço
                 </h1>
                 <p className="text-sm text-foreground/60">Última atualização: {LAST_UPDATED}</p>
@@ -41,7 +42,7 @@ export default function TermsPage() {
                         <li><strong>Cliente Final:</strong> consumidor que agenda serviços através da loja
                             pública do Dono.</li>
                         <li><strong>Conta:</strong> credenciais de acesso vinculadas a um Dono.</li>
-                        <li><strong>Plano:</strong> nível de serviço contratado (BASIC ou PRO).</li>
+                        <li><strong>Plano:</strong> nível de serviço contratado (BASIC, Essencial ou PRO).</li>
                     </ul>
                 </section>
 
@@ -79,8 +80,8 @@ export default function TermsPage() {
                 <section>
                     <h2 className="text-2xl font-semibold mt-10 mb-4">5. Planos e cobrança</h2>
                     <ul className="list-disc list-inside ml-4 space-y-2">
-                        <li>O Plano PRO custa <strong>R$ 129</strong> por mês, cobrado de forma
-                            recorrente.</li>
+                        <li>O Plano Essencial custa <strong>R$ 79</strong> por mês e o Plano PRO custa{" "}
+                            <strong>R$ 129</strong> por mês, cobrados de forma recorrente.</li>
                         <li>Os pagamentos são processados pela <strong>Cakto</strong>, parceira
                             independente. A Forbion não armazena dados de cartão de crédito.</li>
                         <li>A cobrança ocorre automaticamente no início de cada ciclo (mensal).</li>
