@@ -1,3 +1,4 @@
+import "@/styles/marca.css";
 import Footer from "@/components/marketing/footer";
 import Navbar from "@/components/marketing/navbar";
 import JsonLd from "@/components/global/json-ld";
@@ -11,7 +12,7 @@ const MarketingLayout = ({
         <main className="w-full relative">
             <JsonLd />
             <Navbar />
-            {children}
+            <div id="conteudo">{children}</div>
             <Footer />
         </main>
     );

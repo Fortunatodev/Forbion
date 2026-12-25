@@ -19,19 +19,18 @@ function emVolta(frase: string, trecho: string): [string, string, string] {
 
 /**
  * Topo: o estúdio acende, o título diz o que é, o preço e o «Assinar» cabem na 1ª tela do celular.
- * `titulo="anton"` só existe para a comparação do piloto (ADR-006).
  */
-export default function Topo({ titulo = "archivo" }: { titulo?: "archivo" | "anton" }) {
+export default function Topo() {
     const [antes, destaque, depois] = emVolta(T.titulo, T.titulo_destaque);
     const [pAntes, pValor, pDepois] = emVolta(T.preco, `R$ ${OFERTA.essencial.preco}`);
     const principal = T.botoes.find((b) => b.tipo === "principal")!;
     const whats = T.botoes.find((b) => b.tipo === "secundario")!;
     // 2º campo: a fonte que o pelo manda carregar antes de desenhar. Tem de ser a família real do título, sozinha:
     // com a família reserva na lista, `document.fonts.check` dá falso mesmo com a fonte certa carregada.
-    const fontePelo = titulo === "anton" ? `400 56px "Anton Piloto"` : `800 56px ${archivoTitulo.style.fontFamily.split(",")[0]}`;
+    const fontePelo = `800 56px ${archivoTitulo.style.fontFamily.split(",")[0]}`;
 
     return (
-        <section id="topo" className={titulo === "anton" ? "m-topo m-titulo-anton" : "m-topo"}>
+        <section id="topo" className="m-topo">
             <TetoPalco />
             <div className="m-topo-grade">
                 <div className="m-topo-texto">

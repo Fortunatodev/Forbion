@@ -1,95 +1,64 @@
 "use client";
 
-import { cn } from "@/utils";
-import { ArrowRightIcon, MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState, useRef } from 'react';
-import { usePathname } from "next/navigation";
+import { useRef } from "react";
+import { MenuIcon, XIcon } from "lucide-react";
 import Icons from "../global/icons";
-import Wrapper from "../global/wrapper";
-import { Button } from "../ui/button";
-import MobileMenu from "./mobile-menu";
-import { NAV_LINKS, Routes } from "@/constants";
-import { motion } from "motion/react";
-import { useIsMobile } from "@/hooks";
+import { BotaoAssinar } from "../home/BotaoAssinar";
+import { TEXTO } from "@/constants/texto";
 
+const T = TEXTO.navbar;
+const I = TEXTO.interface;
+/** As seções moram na home: de qualquer página o link leva para lá. */
+const naHome = (d: string) => (d.startsWith("#") ? `/${d}` : d);
+
+/**
+ * Menu do site inteiro (home, páginas de SEO, blog, termos). No computador os links ficam à vista;
+ * no celular abrem num <details>, que funciona sem JavaScript. O script só fecha o painel ao escolher um link.
+ */
 const Navbar = () => {
-
-    const [isOpen, setIsOpen] = useState<boolean>(false);
-
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [isOpen]);
+    const menu = useRef<HTMLDetailsElement>(null);
+    const fecha = () => { if (menu.current) menu.current.open = false; };
 
     return (
-        <div className="relative w-full h-full">
-            <div className="z-100 hidden lg:block fixed pointer-events-none inset-x-0 h-[88px] bg-[rgba(10,10,10,0.8)] backdrop-blur-sm [mask:linear-gradient(to_bottom,#000_20%,transparent_calc(100%-20%))]"></div>
-            <header
-                className={cn(
-                    "fixed top-4 inset-x-0 mx-auto max-w-6xl px-2 md:px-12 z-100 transition-all duration-300 ease-in-out",
-                    isOpen ? "h-[calc(100dvh-2rem)]" : "h-14 md:h-16"
-                )}
-            >
-                <div className="backdrop-blur-xl rounded-xl lg:rounded-full border border-[rgba(255,255,255,0.1)] h-full flex flex-col overflow-hidden relative">
-                    <div className="flex items-center justify-between w-full px-4 min-h-14 md:min-h-16 shrink-0 pb-1">
-                        <div className="flex items-center flex-1 lg:flex-none">
-                            <Link href={Routes.Home} className="text-lg font-semibold text-foreground group">
-                                <Icons.wordmark className="transition-all group-hover:drop-shadow-[0_0_8px_rgba(0,85,255,0.6)]" />
-                            </Link>
-                        </div>
+        <header className="m m-nav" data-nav>
+            <a className="m-pular" href="#conteudo">{I.pular}</a>
+            <div className="m-nav-barra">
+                <Link href="/" className="m-nav-logo" aria-label={I.inicio}>
+                    <Icons.wordmark />
+                </Link>
 
-                        <div className="lg:flex items-center hidden gap-1 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                            {NAV_LINKS.map((item, index) => (
-                                <Link
-                                    key={index}
-                                    href={item.href}
-                                    className="text-sm text-foreground/70 hover:text-foreground font-medium transition-colors px-3 py-1.5"
-                                >
-                                    {item.label}
-                                </Link>
-                            ))}
-                        </div>
+                <nav className="m-nav-links" aria-label={I.navegacao}>
+                    {T.links.map((l) => (
+                        <Link key={l.destino} href={naHome(l.destino)}>{l.rotulo}</Link>
+                    ))}
+                </nav>
 
-                        <div className="flex items-center gap-2 lg:gap-3">
-                            <Link
-                                href={Routes.AppLogin}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hidden lg:inline-flex"
-                            >
-                                <Button variant="ghost" className="text-sm">
-                                    Entrar
-                                </Button>
-                            </Link>
-                            <Link href="#planos">
-                                <Button variant="white" className="hidden lg:flex">
-                                    Assinar
-                                </Button>
-                            </Link>
-                            <Button
-                                size="icon-lg"
-                                variant="ghost"
-                                onClick={() => setIsOpen((prev) => !prev)}
-                                className="lg:hidden"
-                            >
-                                {isOpen ? <XIcon className="size-4 duration-300" /> : <MenuIcon className="size-4 duration-300" />}
-                            </Button>
-                        </div>
-                    </div>
-
-                    <MobileMenu isOpen={isOpen} setIsOpen={setIsOpen} />
+                <div className="m-nav-acoes">
+                    <a className="m-nav-entrar" href={T.entrar.destino} target="_blank" rel="noopener noreferrer">{T.entrar.rotulo}</a>
+                    <BotaoAssinar rotulo={T.assinar.rotulo} destino={naHome(T.assinar.destino)} compacto teste="assinar-menu" />
                 </div>
-            </header>
-        </div>
-    )
+
+                <details className="m-menu" ref={menu}>
+                    <summary aria-label={I.menu}>
+                        <MenuIcon className="m-menu-abre" size={20} strokeWidth={2.2} aria-hidden="true" />
+                        <XIcon className="m-menu-fecha" size={20} strokeWidth={2.2} aria-hidden="true" />
+                    </summary>
+                    <div className="m-menu-painel">
+                        <nav aria-label={I.navegacao}>
+                            {T.links.map((l) => (
+                                <Link key={l.destino} href={naHome(l.destino)} onClick={fecha}>{l.rotulo}</Link>
+                            ))}
+                            <a href={T.entrar.destino} target="_blank" rel="noopener noreferrer" onClick={fecha}>{T.entrar.rotulo}</a>
+                        </nav>
+                        <span onClick={fecha}>
+                            <BotaoAssinar rotulo={T.assinar.rotulo} destino={naHome(T.assinar.destino)} />
+                        </span>
+                    </div>
+                </details>
+            </div>
+        </header>
+    );
 };
 
 export default Navbar;

@@ -1,13 +1,7 @@
 export const Routes = {
     Home: "/",
     
-    ParaQuem: "/#para-quem",
-    Difference: "/#antes-depois",
-    Workflow: "/#como-funciona",
-    Capabilities: "/#funcionalidades",
-    Integrations: "/#integrations",
     Membership: "/#planos",
-    FAQ: "/#faq",
 
     Dashboard: "/dashboard",
 
@@ -19,5 +13,6 @@ export const Routes = {
     App:      "https://app.forbion.digital",
     AppLogin: "https://app.forbion.digital/auth/login",
 
-    WhatsApp: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+vim+pelo+site+da+Forbion+e+gostaria+de+saber+mais.",
+    // WhatsApp de vendas conferido em 25/12/2026 (fatos.json da missão site-autoridade; o mesmo de src/constants/oferta.ts)
+    WhatsApp: "https://wa.me/554791206366?text=Ol%C3%A1%2C+vim+pelo+site+da+Forbion+e+gostaria+de+saber+mais.",
 } as const;

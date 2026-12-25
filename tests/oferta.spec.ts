@@ -55,7 +55,7 @@ test("todo «Assinar» da página leva a #planos ou a um checkout; nenhum promet
   await abre(page);
   const botoes = await page.locator("a").evaluateAll((els) => els.filter((e) => /assinar/i.test(e.textContent ?? "")).map((e) => [(e.textContent ?? "").trim(), e.getAttribute("href")]));
   expect(botoes.length).toBeGreaterThanOrEqual(5);
-  for (const [rotulo, href] of botoes) expect(["#planos", ...CAKTO], `${rotulo} → ${href}`).toContain(href);
+  for (const [rotulo, href] of botoes) expect(["#planos", "/#planos", ...CAKTO], `${rotulo} → ${href}`).toContain(href);
   const texto = (await page.locator("body").innerText()).toLowerCase();
   for (const proibido of ["grátis", "gratuito", "anual", "escane", "premium", "nota fiscal", "movimentad", "em breve", "—"]) expect(texto.includes(proibido), proibido).toBe(false);
 });

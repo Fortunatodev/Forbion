@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { generateMetadata as baseMeta, cn } from "@/utils";
 import Wrapper from "@/components/global/wrapper";
-import { Button } from "@/components/ui/button";
+import CtaConteudo from "@/components/marketing/cta-conteudo";
 import { SEO_PAGES, SEO_SLUGS, getSeoPage } from "@/constants/seo-pages";
 import { Check } from "lucide-react";
 
@@ -58,12 +58,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                     <span className="text-foreground/80 truncate min-w-0">{page.h1}</span>
                 </nav>
 
-                <h1 className="text-3xl md:text-5xl font-semibold tracking-tight font-heading">{page.h1}</h1>
+                <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading text-balance">{page.h1}</h1>
                 <p className="text-lg text-foreground/70 mt-5 leading-relaxed">{page.lead}</p>
 
                 {page.sections.map((s, i) => (
                     <section key={i} className="mt-10">
-                        <h2 className="text-2xl font-semibold font-heading">{s.h2}</h2>
+                        <h2 className="text-2xl font-bold font-heading text-balance">{s.h2}</h2>
                         {s.paragraphs.map((p, j) => (
                             <p key={j} className="text-base text-foreground/75 mt-4 leading-relaxed">{p}</p>
                         ))}
@@ -82,11 +82,11 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
 
                 {page.faq.length > 0 && (
                     <section className="mt-14">
-                        <h2 className="text-2xl font-semibold font-heading">Perguntas frequentes</h2>
+                        <h2 className="text-2xl font-bold font-heading">Perguntas frequentes</h2>
                         <div className="mt-6 flex flex-col gap-6">
                             {page.faq.map((f, i) => (
                                 <div key={i}>
-                                    <h3 className="text-lg font-medium text-foreground">{f.q}</h3>
+                                    <h3 className="text-lg font-semibold text-foreground font-base">{f.q}</h3>
                                     <p className="text-base text-foreground/70 mt-2 leading-relaxed">{f.a}</p>
                                 </div>
                             ))}
@@ -95,15 +95,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 )}
 
                 {/* CTA */}
-                <div className="mt-14 rounded-2xl border border-foreground/10 bg-foreground/5 p-8 text-center">
-                    <p className="text-xl font-semibold font-heading">Pronto pra organizar sua estética?</p>
-                    <p className="text-foreground/70 mt-2">Planos a partir de R$79/mês, sem fidelidade.</p>
-                    <div className="flex items-center justify-center gap-4 flex-wrap mt-6">
-                        <Link href="/#planos">
-                            <Button size="lg">Assinar</Button>
-                        </Link>
-                    </div>
-                </div>
+                <CtaConteudo titulo="Pronto pra organizar sua estética?" frase="Planos a partir de R$79/mês, sem fidelidade." />
 
                 {/* Páginas relacionadas (internal linking) */}
                 {page.related.length > 0 && (
@@ -114,7 +106,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                                 const r = getSeoPage(rs);
                                 if (!r) return null;
                                 return (
-                                    <Link key={rs} href={`/${rs}`} className={cn("text-primary hover:underline")}>
+                                    <Link key={rs} href={`/${rs}`} className={cn("text-[#6fa8ff] hover:underline")}>
                                         {r.h1} →
                                     </Link>
                                 );

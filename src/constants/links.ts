@@ -1,28 +1,7 @@
-import { Routes } from "./routes";
+import { TEXTO } from "./texto";
 
-export const NAV_LINKS = [
-    {
-        label: "Para Quem",
-        href: Routes.ParaQuem,
-    },
-    {
-        label: "Como Funciona",
-        href: Routes.Workflow,
-    },
-    {
-        label: "Funcionalidades",
-        href: Routes.Capabilities,
-    },
-    {
-        label: "Planos",
-        href: Routes.Membership,
-    },
-    {
-        label: "FAQ",
-        href: Routes.FAQ,
-    },
-] as const;
-
+// Usado só pelo menu antigo (mobile-menu.tsx, fora de uso): aponta para as seções que existem hoje.
+export const NAV_LINKS = TEXTO.navbar.links.map((l) => ({ label: l.rotulo, href: `/${l.destino}` }));
 
 export const footerLinks = {
     solutions: [
@@ -31,25 +10,5 @@ export const footerLinks = {
         { label: "Clube de assinatura", href: "/clube-de-assinatura-estetica-automotiva" },
         { label: "Recall de garantia", href: "/recall-garantia-estetica-automotiva" },
         { label: "Preço por porte de veículo", href: "/preco-por-porte-veiculo-estetica-automotiva" },
-        { label: "Blog", href: "/blog" },
     ],
-    product: [
-        { label: "Para Quem É", href: "#para-quem" },
-        { label: "Como Funciona", href: "#como-funciona" },
-        { label: "Funcionalidades", href: "#funcionalidades" },
-        { label: "Planos", href: "#planos" },
-        { label: "FAQ", href: "#faq" },
-    ],
-    company: [
-        { label: "Sobre a Forbion", href: "#" },
-        { label: "Contato", href: Routes.WhatsApp },
-        { label: "Política de Privacidade", href: Routes.Privacy },
-        { label: "Termos de Uso", href: Routes.Terms },
-    ]
 };
-
-
-export const socialLinks = [
-    { label: "Instagram", href: "https://instagram.com/forbion.digital", icon: "instagram" },
-    { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-];

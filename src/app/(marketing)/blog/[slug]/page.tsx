@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { generateMetadata as baseMeta } from "@/utils";
 import Wrapper from "@/components/global/wrapper";
-import { Button } from "@/components/ui/button";
+import CtaConteudo from "@/components/marketing/cta-conteudo";
 import { BLOG_POSTS, BLOG_SLUGS, getBlogPost } from "@/constants/blog-posts";
 import { getSeoPage } from "@/constants/seo-pages";
 
@@ -92,13 +92,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <span>·</span>
                     <span>{post.author}</span>
                 </div>
-                <h1 className="text-3xl lg:text-4xl font-semibold mt-3">{post.h1}</h1>
+                <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight text-balance mt-3">{post.h1}</h1>
                 <p className="text-lg text-muted-foreground mt-4 leading-relaxed">{post.excerpt}</p>
 
                 <div className="mt-10 space-y-10">
                     {post.sections.map((s, i) => (
                         <section key={i}>
-                            <h2 className="text-2xl font-semibold">{s.h2}</h2>
+                            <h2 className="text-2xl font-bold text-balance">{s.h2}</h2>
                             {s.paragraphs.map((p, j) => (
                                 <p key={j} className="text-muted-foreground mt-3 leading-relaxed">{p}</p>
                             ))}
@@ -106,7 +106,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 <ul className="mt-4 space-y-2">
                                     {s.bullets.map((b, k) => (
                                         <li key={k} className="flex gap-2 text-muted-foreground">
-                                            <span className="text-primary">•</span><span>{b}</span>
+                                            <span className="text-[#6fa8ff]">•</span><span>{b}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -117,7 +117,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
                 {post.faq && post.faq.length > 0 && (
                     <div className="mt-12">
-                        <h2 className="text-2xl font-semibold">Perguntas frequentes</h2>
+                        <h2 className="text-2xl font-bold">Perguntas frequentes</h2>
                         <div className="mt-4 space-y-4">
                             {post.faq.map((f, i) => (
                                 <div key={i} className="rounded-xl bg-cardbox p-5">
@@ -129,18 +129,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     </div>
                 )}
 
-                <div className="mt-12 rounded-2xl bg-cardbox p-7 text-center">
-                    <h3 className="text-xl font-semibold">Organize sua estética com o Forbion</h3>
-                    <p className="text-sm text-muted-foreground mt-2">Agenda, loja online, recorrência e relatórios num só lugar, sem fidelidade.</p>
-                    <Link href="/#planos"><Button className="mt-4">Assinar</Button></Link>
-                </div>
+                <CtaConteudo titulo="Organize sua estética com o Forbion" frase="Agenda, loja online, recorrência e relatórios num só lugar, sem fidelidade." />
 
                 {related.length > 0 && (
                     <div className="mt-12">
-                        <h3 className="text-lg font-semibold mb-3">Continue lendo</h3>
+                        <h3 className="text-lg font-bold mb-3">Continue lendo</h3>
                         <div className="grid gap-2">
                             {related.map((r) => (
-                                <Link key={r.href} href={r.href} className="text-primary hover:underline text-sm">{r.label} →</Link>
+                                <Link key={r.href} href={r.href} className="text-[#6fa8ff] hover:underline text-sm">{r.label} →</Link>
                             ))}
                         </div>
                     </div>

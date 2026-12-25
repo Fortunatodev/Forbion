@@ -83,7 +83,7 @@ export const agencyServices = [
     ],
     cta: {
       text: "Solicitar proposta",
-      href: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+quero+uma+landing+page+para+minha+est%C3%A9tica+automotiva."
+      href: "https://wa.me/554791206366?text=Ol%C3%A1%2C+quero+uma+landing+page+para+minha+est%C3%A9tica+automotiva."
     }
   },
   {
@@ -98,7 +98,7 @@ export const agencyServices = [
     ],
     cta: {
       text: "Solicitar proposta",
-      href: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+quero+um+site+completo+com+SEO+para+minha+est%C3%A9tica+automotiva."
+      href: "https://wa.me/554791206366?text=Ol%C3%A1%2C+quero+um+site+completo+com+SEO+para+minha+est%C3%A9tica+automotiva."
     }
   }
 ];
@@ -109,6 +109,6 @@ export const trustedCompanies = {
     "Além do sistema de gestão, criamos sites e landing pages com SEO para que sua estética seja encontrada no Google e converta visitantes em clientes.",
   cta: {
     text: "Falar com a Forbion sobre presença digital",
-    href: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+quero+saber+sobre+sites+e+landing+pages+para+minha+est%C3%A9tica."
+    href: "https://wa.me/554791206366?text=Ol%C3%A1%2C+quero+saber+sobre+sites+e+landing+pages+para+minha+est%C3%A9tica."
   }
 };

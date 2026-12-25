@@ -342,12 +342,27 @@ export const TEXTO = {
         "rotulo": "Entrar",
         "destino": "https://app.forbion.digital"
       }
-    ]
+    ],
+    "colunas": {
+      "solucoes": "Soluções",
+      "site": "Site"
+    },
+    "instagram": {
+      "rotulo": "Instagram",
+      "destino": "https://instagram.com/forbion.digital"
+    },
+    "whatsapp": {
+      "rotulo": "WhatsApp (47) 9120-6366",
+      "destino": "https://wa.me/554791206366?text=Vi%20o%20site%20da%20Forbion%20e%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20planos."
+    }
   },
   "interface": {
     "tocar": "Ver funcionando",
     "pausar": "Pausar",
     "pular": "Pular para o conteúdo",
-    "dia_rolagem": "Os quatro momentos do dia. Arraste para o lado."
+    "dia_rolagem": "Os quatro momentos do dia. Arraste para o lado.",
+    "menu": "Menu",
+    "inicio": "Forbion, página inicial",
+    "navegacao": "Navegação principal"
   }
 } as const;

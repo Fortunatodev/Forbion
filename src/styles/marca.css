@@ -178,8 +178,6 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 @keyframes m-sobe { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
 @keyframes m-ergue { from { transform: translate3d(0, 56px, 0); } to { transform: none; } }
 
-.m .m-titulo-anton h1 { font-family: "Anton Piloto", var(--m-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: 0; font-size: clamp(50px, 6.6vw, 96px); line-height: .98; }
-@font-face { font-family: "Anton Piloto"; src: url("/fonts/anton.woff") format("woff"); font-weight: 400; font-display: swap; }
 
 @media (min-width: 1024px) {
   .m .m-topo { padding: 190px max(40px, calc((100vw - 1200px) / 2)) 84px; }
@@ -495,4 +493,86 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
   html.js-ok .m .rv.visto { transition: opacity .9s var(--m-curva), transform 1.1s var(--m-curva); transition-delay: calc(var(--d, 0) * 1ms); }
   html.js-ok .m .rv:not(.visto) { opacity: 0; transform: translate3d(0, 36px, 0); }
   html.js-ok .m .m-orb.rv:not(.visto), html.js-ok .m .m-placa-palco.rv:not(.visto) { transform: translate3d(0, 48px, 0) scale(.94); }
+}
+
+/* ═════════════ menu do site (todas as páginas) ═════════════
+   `.m.m-nav` e `.m.m-rodape` são raízes próprias: o menu e o rodapé ficam fora do conteúdo de cada página. */
+.m.m-nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 100; background: none; overflow: visible; padding: 0 12px; pointer-events: none; }
+.m .m-pular { position: absolute; left: 16px; top: -80px; z-index: 2; padding: 12px 16px; border-radius: 10px; background: var(--m-luz); color: var(--m-noite); font: 700 14px/1 var(--m-texto); pointer-events: auto; }
+.m .m-pular:focus { top: 64px; }
+.m .m-nav-barra {
+  pointer-events: auto; position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1120px; min-height: 56px; margin: 0 auto; padding: 0 8px 0 18px; border-radius: 18px;
+  background: #05060ad9; box-shadow: inset 0 0 0 1px var(--m-borda), 0 18px 40px -24px #000;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.m .m-nav-logo { display: flex; align-items: center; min-height: 44px; }
+.m .m-nav-logo svg { display: block; width: 112px; height: auto; }
+.m .m-nav-links, .m .m-nav-acoes { display: none; }
+.m .m-nav-links a, .m .m-nav-entrar { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: var(--m-nevoa); font: 600 14.5px/1 var(--m-texto); transition: color .2s; }
+@media (hover: hover) { .m .m-nav-links a:hover, .m .m-nav-entrar:hover { color: var(--m-luz); } }
+.m .m-nav .m-assinar-compacto { min-height: 44px; font-size: 14.5px; box-shadow: inset 0 1px 0 #ffffff47, 0 0 0 1px #4a93ff80; }
+.m .m-nav .m-assinar-compacto::before, .m .m-nav .m-assinar-compacto::after { content: none; }
+.m .m-nav .m-assinar-compacto .m-seta { width: 32px; height: 32px; }
+
+.m .m-menu > summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--m-luz); cursor: pointer; }
+.m .m-menu > summary::-webkit-details-marker { display: none; }
+.m .m-menu .m-menu-fecha, .m .m-menu[open] .m-menu-abre { display: none; }
+.m .m-menu[open] .m-menu-fecha { display: block; }
+.m .m-menu-painel {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+  display: grid; gap: 14px; padding: 14px 14px 16px; border-radius: 18px;
+  background: #080a10; box-shadow: inset 0 0 0 1px var(--m-borda), 0 30px 60px -20px #000;
+}
+.m .m-menu-painel nav { display: grid; }
+.m .m-menu-painel nav a { display: flex; align-items: center; min-height: 52px; padding: 0 10px; border-bottom: 1px solid var(--m-linha); color: var(--m-luz); font: 600 17px/1.2 var(--m-texto); }
+.m .m-menu-painel nav a:last-child { border-bottom: 0; color: var(--m-nevoa); }
+.m .m-menu-painel > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .m .m-menu[open] .m-menu-painel { animation: m-menu-entra .28s var(--m-curva) both; }
+}
+@keyframes m-menu-entra { from { opacity: 0; transform: translate3d(0, -8px, 0); } }
+@media (min-width: 1024px) {
+  .m.m-nav { top: 16px; padding: 0 24px; }
+  .m .m-nav-barra { min-height: 60px; padding: 0 8px 0 22px; border-radius: 999px; }
+  .m .m-nav-links { display: flex; align-items: center; gap: 2px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .m .m-nav-acoes { display: flex; align-items: center; gap: 6px; }
+  .m .m-menu { display: none; }
+}
+
+/* ═════════════ rodapé do site ═════════════ */
+.m.m-rodape { border-top: 1px solid var(--m-linha); padding: 44px 20px calc(56px + env(safe-area-inset-bottom, 0px)); }
+.m .m-rodape-dentro { display: grid; gap: 36px; max-width: 1120px; margin: 0 auto; }
+.m .m-rodape-marca { display: grid; gap: 8px; max-width: 460px; }
+.m .m-rodape-logo { display: inline-flex; align-items: center; min-height: 44px; width: max-content; margin-bottom: 4px; }
+.m .m-rodape-logo svg { display: block; width: 118px; height: auto; }
+.m .m-rodape-marca p { color: var(--m-nevoa); font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.m .m-rodape-marca p:first-of-type { color: var(--m-luz); font-weight: 600; }
+.m .m-rodape-marca a { text-decoration: underline; text-decoration-color: #ffffff40; text-underline-offset: 3px; }
+.m .m-rodape-coluna ul { display: grid; margin-top: 8px; }
+.m .m-rodape-coluna a { display: inline-flex; align-items: center; min-height: 40px; color: var(--m-nevoa); font-size: 14.5px; transition: color .2s; }
+@media (hover: hover) { .m .m-rodape a:hover { color: var(--m-luz); } }
+.m .m-rodape-fim { max-width: 1120px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--m-linha); color: var(--m-cinza); font-size: 13px; }
+@media (min-width: 1024px) {
+  .m.m-rodape { padding: 56px 40px 40px; }
+  .m .m-rodape-dentro { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .7fr); gap: 64px; }
+  .m .m-rodape-coluna a { min-height: 34px; }
+}
+
+/* ═════════════ bloco final das páginas de conteúdo (SEO e blog) ═════════════ */
+.m.m-cta {
+  margin-top: 56px; padding: 28px 22px 24px; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(180deg, #101624 0%, var(--m-bloco) 100%);
+  box-shadow: inset 0 0 0 1px var(--m-borda), inset 0 1px 0 #ffffff14;
+  display: grid; gap: 8px; justify-items: start; text-align: left;
+}
+.m .m-cta-titulo { font: 800 24px/1.12 var(--m-titulo); letter-spacing: -.02em; color: var(--m-luz); text-wrap: balance; }
+.m .m-cta-acoes { display: grid; gap: 10px; width: 100%; margin-top: 14px; }
+.m .m-cta-acoes .m-whats { width: 100%; }
+@media (min-width: 640px) {
+  .m.m-cta { padding: 36px 36px 32px; }
+  .m .m-cta-titulo { font-size: 30px; }
+  .m .m-cta-acoes { grid-template-columns: minmax(0, 260px) max-content; align-items: center; gap: 14px; }
+  .m .m-cta-acoes .m-whats { width: auto; }
 }

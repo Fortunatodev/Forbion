@@ -38,7 +38,7 @@ export default function BlogIndex() {
         <section className="w-full pt-28 lg:pt-36 pb-20">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Wrapper className="max-w-4xl">
-                <h1 className="text-3xl lg:text-4xl font-semibold">Blog Forbion</h1>
+                <h1 className="text-3xl lg:text-5xl font-extrabold tracking-tight">Blog Forbion</h1>
                 <p className="text-muted-foreground mt-3 max-w-2xl">
                     Guias práticos pra quem toca estética automotiva, detailing e lava-rápido — sem enrolação.
                 </p>
@@ -51,15 +51,15 @@ export default function BlogIndex() {
                             <Link
                                 key={p.slug}
                                 href={`/blog/${p.slug}`}
-                                className="block rounded-2xl bg-cardbox p-6 transition-colors hover:bg-cardbox/70"
+                                className="block rounded-2xl bg-cardbox p-6 ring-1 ring-inset ring-white/10 transition-colors hover:bg-[#121724]"
                             >
                                 <div className="text-xs text-muted-foreground flex items-center gap-2">
                                     <span>{fmtDate(p.datePublished)}</span>
                                     {p.tags?.[0] && (<><span>·</span><span>{p.tags[0]}</span></>)}
                                 </div>
-                                <h2 className="text-xl font-semibold mt-2">{p.title}</h2>
+                                <h2 className="text-xl font-bold mt-2 text-balance">{p.title}</h2>
                                 <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{p.excerpt}</p>
-                                <span className="inline-block text-sm text-primary mt-3">Ler artigo →</span>
+                                <span className="inline-block text-sm text-[#6fa8ff] mt-3">Ler artigo →</span>
                             </Link>
                         ))}
                     </div>

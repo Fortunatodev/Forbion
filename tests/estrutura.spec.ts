@@ -63,7 +63,7 @@ test("perguntas: todas no HTML, com a resposta, e os dados estruturados batem co
 
 test("as âncoras do menu e dos botões internos levam a seções que existem", async ({ page }) => {
   await abre(page);
-  const ancoras = await page.locator('a[href^="#"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!))]);
+  const ancoras = await page.locator('a[href^="#"], a[href^="/#"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!.replace(/^\//, "")))]);
   expect(ancoras.length).toBeGreaterThan(0);
   for (const a of ancoras) if (a.length > 1) expect(await page.locator(a).count(), a).toBe(1);
 });
