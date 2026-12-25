@@ -1,6 +1,6 @@
 /**
  * Structured data (JSON-LD) — Organization + WebSite + SoftwareApplication com os
- * 3 planos como Offers. É o que o Google e as buscas de IA (ChatGPT/Perplexity/AI
+ * 2 planos como Offers. É o que o Google e as buscas de IA (ChatGPT/Perplexity/AI
  * Overviews) leem pra entender e citar a Forbion. Server component (renderiza no HTML).
  */
 const BASE = "https://www.forbion.digital";

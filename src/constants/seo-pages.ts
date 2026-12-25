@@ -42,13 +42,13 @@ export const SEO_PAGES: SeoPage[] = [
                     "Agenda e agendamento online com a sua loja pública",
                     "Cadastro de clientes, veículos e histórico de serviços",
                     "Catálogo de serviços com preço por porte de veículo",
-                    "Pátio do dia, estoque e orçamentos",
-                    "Lembrete e confirmação por WhatsApp"],
+                    "Pátio do dia, estoque e orçamentos (Pro)",
+                    "Lembrete por e-mail e confirmação pelo WhatsApp em um toque"],
             },
             {
                 h2: "Receita recorrente, não só serviço avulso",
                 paragraphs: [
-                    "O que separa a estética que cresce da que vive de altos e baixos é a recorrência. Com o clube de assinatura do Forbion você transforma lavagem e manutenção em mensalidade — receita previsível todo mês. E o recall de garantia avisa o cliente automaticamente quando a vitrificação ou o polimento precisa de revisão, trazendo ele de volta sem você correr atrás."],
+                    "O que separa a estética que cresce da que vive de altos e baixos é a recorrência. Com o clube de assinatura do Forbion você transforma lavagem e manutenção em mensalidade — receita previsível todo mês. E o recall de garantia avisa você quando a vitrificação ou o polimento precisa de revisão, com a mensagem pronta para chamar o cliente."],
             },
             {
                 h2: "Decida com número, não no achismo",
@@ -57,7 +57,7 @@ export const SEO_PAGES: SeoPage[] = [
             }],
         faq: [
             { q: "O Forbion serve para lava-rápido e detailing?", a: "Sim. O Forbion foi feito para estética automotiva, detailing e lava-rápido — dos serviços simples (lavagem, aspiração) aos de ticket alto (vitrificação, polimento, PPF)." },
-            { q: "Quanto custa o Forbion?", a: "São três planos: Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), além do Premium a R$179/mês (em breve, com NF-e). Todos sem fidelidade: você cancela quando quiser." },
+            { q: "Quanto custa o Forbion?", a: "São dois planos: Essencial a R$79/mês e Pro a R$129/mês (o recomendado). Todos sem fidelidade: você cancela quando quiser." },
             { q: "Preciso instalar alguma coisa?", a: "Não. O Forbion roda no navegador (computador e celular) e o seu cliente agenda pela sua loja online, sem instalar app." }],
         related: ["agenda-online-estetica-automotiva", "clube-de-assinatura-estetica-automotiva", "recall-garantia-estetica-automotiva"],
     },
@@ -77,12 +77,12 @@ export const SEO_PAGES: SeoPage[] = [
                     "Horários livres calculados pela duração de cada serviço",
                     "Bloqueio automático de horário já ocupado",
                     "Duração e preço por porte de veículo (hatch, SUV, picape…)",
-                    "Lembrete e confirmação por WhatsApp pra reduzir o no-show"],
+                    "Lembrete por e-mail e confirmação pelo WhatsApp em um toque pra reduzir o no-show"],
             },
             {
                 h2: "Sua operação do dia, organizada",
                 paragraphs: [
-                    "Tudo que entra na agenda aparece no pátio do dia: o que está aguardando, em atendimento e pronto. No fim, você fecha a comanda com a forma de pagamento e o faturamento já entra nos relatórios."],
+                    "Tudo que entra na agenda aparece no pátio do dia: o que está aguardando, em atendimento e pronto. No fim, você fecha a comanda com a forma de pagamento e o valor entra no recebido do dia. No Pro, entra também nos relatórios."],
             }],
         faq: [
             { q: "O cliente precisa baixar app pra agendar?", a: "Não. Ele agenda pela sua loja online, direto no navegador do celular." },
@@ -144,9 +144,9 @@ export const SEO_PAGES: SeoPage[] = [
         slug: "recall-garantia-estetica-automotiva",
         tier: 1,
         title: "Recall de Garantia para Estética Automotiva | Traga o Cliente de Volta — Forbion",
-        description: "Avise o cliente automaticamente quando a vitrificação ou o polimento precisa de revisão. Controle de garantia que gera retorno e protege seu serviço.",
+        description: "Saiba a hora de chamar o cliente quando a vitrificação ou o polimento precisa de revisão. Controle de garantia que gera retorno e protege seu serviço.",
         h1: "Recall de garantia para estética automotiva",
-        lead: "Serviço de ticket alto como vitrificação e PPF tem prazo de garantia. O Forbion avisa você (e o cliente) na hora certa de chamar pra revisão — e isso vira retorno de receita.",
+        lead: "Serviço de ticket alto como vitrificação e PPF tem prazo de garantia. O Forbion avisa você na hora certa de chamar pra revisão — e isso vira retorno de receita.",
         sections: [
             {
                 h2: "A garantia que trabalha a seu favor",
@@ -220,7 +220,7 @@ export const SEO_PAGES: SeoPage[] = [
             {
                 h2: "Cobre o preço certo por veículo",
                 paragraphs: [
-                    "Vitrificar um SUV dá mais trabalho que um hatch — e o preço tem que refletir isso. No Forbion você define o valor por porte do veículo, e o sistema já cobra o certo no agendamento e no orçamento."],
+                    "Vitrificar um SUV dá mais trabalho que um hatch — e o preço tem que refletir isso. No Forbion você define o valor por porte do veículo, e o sistema já cobra o certo no agendamento."],
                 bullets: [
                     "Preço por porte (hatch, sedan, SUV, picape)",
                     "Orçamentos de serviços de ticket alto, enviáveis por WhatsApp",
@@ -228,7 +228,7 @@ export const SEO_PAGES: SeoPage[] = [
             }],
         faq: [
             { q: "Dá pra enviar o orçamento pro cliente?", a: "Sim. Você monta o orçamento com os itens e envia a proposta pelo WhatsApp; depois acompanha aprovado/recusado/vendido." },
-            { q: "Em qual plano está?", a: "Orçamento, estoque e preço por porte já estão no Essencial (R$79/mês)." }],
+            { q: "Em qual plano está?", a: "Estoque e preço por porte estão no Essencial (R$79/mês). Orçamento está no Pro (R$129/mês)." }],
         related: ["software-para-estetica-automotiva", "agenda-online-estetica-automotiva"],
     },
     {
@@ -246,7 +246,7 @@ export const SEO_PAGES: SeoPage[] = [
                 bullets: [
                     "Preço transparente, publicado, a partir de R$79/mês",
                     "Clube de assinatura pra receita recorrente",
-                    "Recall de garantia no Pro e NF-e em breve no Premium pra completar a operação",
+                    "Recall de garantia no Pro pra completar a operação",
                     "Sem fidelidade: cancele quando quiser"],
             }],
         faq: [
@@ -281,7 +281,7 @@ export const SEO_PAGES: SeoPage[] = [
             { q: "O Forbion serve mesmo pra lava-rápido de muito volume?", a: "Sim. O pátio do dia foi feito pra acompanhar vários carros ao mesmo tempo com status (aguardando, em lavagem, pronto), e o cliente pode agendar online pra desafogar o pico do fim de semana." },
             { q: "Dá pra cobrar valores diferentes por tamanho de carro?", a: "Sim. Você define preço por porte do veículo e o sistema cobra automaticamente o valor de cada tamanho no agendamento e na comanda." },
             { q: "Consigo montar um plano de lavagem mensal?", a: "Sim, com o clube de assinatura (a partir do plano Pro). Você define os serviços e a quantidade inclusa e o sistema controla o consumo do mês." },
-            { q: "Quanto custa?", a: "Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade. O Premium (R$179/mês, com NF-e) chega em breve." }],
+            { q: "Quanto custa?", a: "Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade." }],
         related: ["software-para-estetica-automotiva", "clube-de-assinatura-estetica-automotiva", "agenda-online-estetica-automotiva"],
     },
     {
@@ -308,7 +308,7 @@ export const SEO_PAGES: SeoPage[] = [
         faq: [
             { q: "O Forbion controla a garantia da vitrificação e do PPF?", a: "Sim. Você define o prazo de garantia de cada serviço e o cliente entra automaticamente na lista de recall quando a revisão se aproxima — funciona como motor de recompra no detailing premium." },
             { q: "A vistoria com fotos e assinatura está em qual plano?", a: "A partir do Pro (R$129/mês). Ela registra fotos, marcação de avarias e a assinatura do cliente, e trava esse registro no fechamento do serviço." },
-            { q: "Dá pra enviar orçamento de ticket alto pro cliente?", a: "Sim. Você monta o orçamento com os itens, envia a proposta pelo WhatsApp e acompanha o status (aprovado, recusado, vendido). Orçamento e estoque já estão no plano Essencial." },
+            { q: "Dá pra enviar orçamento de ticket alto pro cliente?", a: "Sim. Você monta o orçamento com os itens, envia a proposta pelo WhatsApp e acompanha o status (aprovado, recusado, vendido). Orçamento está no plano Pro." },
             { q: "Tem como criar plano de manutenção recorrente?", a: "Sim, com o clube de assinatura a partir do plano Pro (R$129/mês), que também inclui recall de garantia e relatórios." }],
         related: ["recall-garantia-estetica-automotiva", "vistoria-veiculo-com-fotos-assinatura", "orcamento-estoque-preco-por-porte-estetica"],
     },
@@ -365,7 +365,7 @@ export const SEO_PAGES: SeoPage[] = [
             }],
         faq: [
             { q: "Qual a margem ideal para estética automotiva?", a: "Depende do serviço. Em mão de obra intensiva, margens de 10% a 30% são comuns. Já proteção de pintura (vitrificação e coating) costuma ter as maiores margens do setor, em média perto de 65%, segundo a ABEx. O segredo é calcular por serviço, não usar uma margem única para tudo." },
-            { q: "Como saber quanto tempo um serviço realmente leva?", a: "Cronometre. A maioria precifica pela estimativa do começo e nunca confere. Registrar o tempo real de cada serviço (entrada e saída do veículo) revela onde você está cobrando pouco. Um sistema de gestão com pátio do dia facilita esse acompanhamento." },
+            { q: "Como saber quanto tempo um serviço realmente leva?", a: "Cronometre. A maioria precifica pela estimativa do começo e nunca confere. Registrar o tempo real de cada serviço (entrada e saída do veículo) revela onde você está cobrando pouco. Depois, ajuste a duração do serviço no sistema." },
             { q: "Devo cobrar o mesmo preço para qualquer carro?", a: "Não. SUVs e picapes consomem mais tempo e mais material que carros pequenos. Trabalhar com preço por porte de veículo protege sua margem e mantém o preço justo para o cliente do carro pequeno." },
             { q: "Preço baixo atrai mais cliente?", a: "Atrai volume, mas pode mascarar prejuízo. Preço baixo sem saber a hora técnica é a forma mais comum de uma estética parecer cheia e não sobrar dinheiro no fim do mês. Calcule primeiro, desconte depois — só onde a margem permite." }],
         related: ["orcamento-estoque-preco-por-porte-estetica", "relatorios-retencao-clientes-rfm-estetica", "software-para-estetica-automotiva"],
@@ -390,12 +390,12 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Atrair é metade — reter é onde está o dinheiro",
-                paragraphs: ["Conquistar cliente novo custa caro. O crescimento sustentável vem de fazer o cliente voltar. Dois mecanismos funcionam muito bem na estética: o recall de garantia, que lembra o cliente automaticamente quando a vitrificação ou o polimento precisa de revisão, e o clube de assinatura, que transforma lavagem e manutenção em mensalidade.", "Para saber quem trazer de volta, use os dados que você já tem: quem foi seu melhor cliente, quem está sumindo, quem não aparece há meses. Uma análise de retenção (RFM) aponta exatamente quem merece um contato — e evita você gastar esforço com quem nunca mais voltaria mesmo."],
+                paragraphs: ["Conquistar cliente novo custa caro. O crescimento sustentável vem de fazer o cliente voltar. Dois mecanismos funcionam muito bem na estética: o recall de garantia, que avisa você quando a vitrificação ou o polimento precisa de revisão, e o clube de assinatura, que transforma lavagem e manutenção em mensalidade.", "Para saber quem trazer de volta, use os dados que você já tem: quem foi seu melhor cliente, quem está sumindo, quem não aparece há meses. Uma análise de retenção (RFM) aponta exatamente quem merece um contato — e evita você gastar esforço com quem nunca mais voltaria mesmo."],
             }],
         faq: [
             { q: "Qual o canal que mais traz cliente para estética automotiva?", a: "Para a maioria, o Google Meu Negócio (busca local e Maps) e o Instagram com antes e depois são os que mais retornam. O Google captura quem já está procurando; o Instagram gera desejo e prova de qualidade. Os dois são de baixo custo." },
             { q: "Vale a pena investir em anúncios pagos?", a: "Vale, mas depois de organizar o básico: perfil no Google ativo, Instagram com conteúdo e um link de agendamento funcionando. Sem isso, o anúncio leva o cliente para um lugar que não converte. Comece pelo orgânico, escale com pago." },
-            { q: "Como faço o cliente voltar?", a: "Dê motivos automáticos: recall de garantia avisa quando a vitrificação ou o polimento precisa de revisão, e um clube de assinatura transforma o cliente avulso em mensalidade. Reter custa muito menos que conquistar." },
+            { q: "Como faço o cliente voltar?", a: "Dê motivos concretos: o recall de garantia avisa você quando a vitrificação ou o polimento precisa de revisão, e um clube de assinatura transforma o cliente avulso em mensalidade. Reter custa muito menos que conquistar." },
             { q: "Como saber quais clientes contatar para reativar?", a: "Use seus dados. Uma análise de retenção (RFM) mostra quem comprou mais, há quanto tempo e com que frequência — assim você foca o esforço em quem tem chance real de voltar, em vez de mandar mensagem para todo mundo." }],
         related: ["loja-online-agendamento-estetica", "clube-de-assinatura-estetica-automotiva", "relatorios-retencao-clientes-rfm-estetica"],
     },
@@ -418,35 +418,35 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Cobrança, controle e retenção",
-                paragraphs: ["O calcanhar de aquiles de qualquer clube é a cobrança recorrente. Cobrar no boleto manual ou cobrar cada um no WhatsApp vira um inferno administrativo e gera inadimplência. Você precisa de cobrança automática, com renovação mensal e visão de quem está em dia, vencendo e atrasado.", "Reter assinante é tão importante quanto vendê-lo. Acompanhe quem está usando pouco o plano (risco de cancelar) e quem usa muito (candidato a subir de plano). Com a operação e os dados num só lugar — agenda, assinaturas e relatórios — você gerencia o clube sem planilha paralela e sabe exatamente quanto a recorrência representa do seu faturamento."],
+                paragraphs: ["O calcanhar de aquiles de qualquer clube é a cobrança recorrente. Cobrar no boleto manual ou cobrar cada um no WhatsApp vira um inferno administrativo e gera inadimplência. Você precisa de um link de pagamento e da visão de quem está ativo e de quem venceu.", "Reter assinante é tão importante quanto vendê-lo. Acompanhe quem está usando pouco o plano (risco de cancelar) e quem usa muito (candidato a subir de plano). Com a operação e os dados num só lugar — agenda, assinaturas e relatórios — você gerencia o clube sem planilha paralela e sabe exatamente quanto a recorrência representa do seu faturamento."],
             }],
         faq: [
             { q: "Quantos planos devo oferecer no clube?", a: "Comece com dois ou três. Muitos planos confundem e travam a decisão. Uma escada simples — básico, intermediário e completo — deixa claro o que o cliente ganha ao subir de nível e facilita a venda." },
             { q: "Quanto cobrar na assinatura?", a: "Parta da sua hora técnica e do custo do serviço incluso, e some um valor que ainda compense pela frequência maior. No mercado, planos de lavagem por assinatura começam na casa dos R$150/mês por carro, mas o número certo depende dos seus custos e do que cada plano inclui. Defina limites para não estourar a margem." },
-            { q: "Como cobro a mensalidade sem virar bagunça?", a: "Com cobrança recorrente automática. Cobrar no boleto manual ou pelo WhatsApp gera atraso e trabalho. Um sistema de clube de assinatura renova a mensalidade, mostra quem está em dia, a vencer ou atrasado, e reduz a inadimplência." },
+            { q: "Como cobro a mensalidade sem virar bagunça?", a: "Com um link de pagamento em cada plano e o controle de quem está ativo. No Forbion você cola o seu link, ativa o assinante quando ele paga e vê quem venceu." },
             { q: "Vale a pena ter clube de assinatura numa estética pequena?", a: "Sim — talvez seja onde mais faz diferença. Negócio pequeno sofre com a oscilação do faturamento; a recorrência traz a base de receita previsível que sustenta os meses fracos. Não precisa de mil assinantes para sentir o efeito." }],
         related: ["clube-de-assinatura-estetica-automotiva", "recall-garantia-estetica-automotiva", "software-para-estetica-automotiva"],
     },
     {
         slug: "emissao-nfe-nota-fiscal-estetica-automotiva",
         tier: 2,
-        title: "Emissão de NF-e para Estética Automotiva | Nota Fiscal Integrada — Forbion",
-        description: "Emita nota fiscal direto do sistema da sua estética automotiva. NF-e ligada ao atendimento, sem retrabalho e sem sair do Forbion — em breve no plano Premium.",
-        h1: "Emissão de NF-e para estética automotiva",
-        lead: "Emitir nota fiscal não precisa ser uma segunda planilha nem uma ida ao contador a cada serviço. No Forbion, a emissão de NF-e chega em breve no plano Premium (R$179/mês), dentro do mesmo sistema onde você já agenda, fecha a comanda e controla o caixa — sem digitar tudo de novo em outro lugar.",
+        title: "Nota Fiscal na Estética Automotiva | Forbion",
+        description: "O Forbion não emite nota fiscal. Ele registra cada atendimento e o valor, para você conferir na hora de emitir a nota.",
+        h1: "Nota fiscal na estética automotiva",
+        lead: "Emitir nota fiscal não precisa ser uma segunda planilha nem uma ida ao contador a cada serviço. O Forbion não emite nota fiscal. A comanda guarda serviço, valor e forma de pagamento para você conferir na hora de emitir.",
         sections: [
             {
-                h2: "Nota fiscal sem sair do sistema",
-                paragraphs: ["Quem toca estética automotiva, detailing ou lava-rápido sabe o problema: o atendimento fecha num lugar e a nota é emitida em outro, à mão, no fim do dia. Isso gera erro, retrabalho e nota esquecida. No Forbion, a emissão de NF-e chega em breve no plano Premium (R$179/mês), integrada à operação — o serviço que você atendeu vira a base da nota, sem redigitação.", "Com a fiscal dentro do fluxo, você profissionaliza o atendimento de clientes que exigem nota (frotas, empresas, locadoras) e mantém a casa em ordem sem virar um processo paralelo manual."],
-                bullets: ["Emissão ligada ao atendimento já registrado no sistema", "Menos retrabalho: o que foi vendido alimenta a nota", "Atende clientes que exigem nota (frotas, PJ, locadoras)", "Tudo no mesmo lugar onde você já gerencia a estética"],
+                h2: "O que o Forbion guarda para a sua nota",
+                paragraphs: ["Quem toca estética automotiva, detailing ou lava-rápido sabe o problema: o atendimento fecha num lugar e a nota é emitida em outro, à mão, no fim do dia. Isso gera erro, retrabalho e nota esquecida. O Forbion não emite nota fiscal.", "O serviço, o valor e a forma de pagamento ficam na comanda, prontos para você consultar quando for emitir."],
+                bullets: ["Comanda com serviço, valor e forma de pagamento", "Histórico por cliente e por veículo"],
             },
             {
                 h2: "A parte fiscal dentro da rotina",
-                paragraphs: ["A emissão de NF-e chega no plano Premium (R$179/mês), em breve. É o recurso pensado pra estética que já tem volume e precisa de uma operação mais completa e profissional, com a parte fiscal resolvida dentro da rotina — enquanto recursos como a vistoria do veículo com fotos e assinatura já estão disponíveis a partir do Pro (R$129/mês).", "Quando a NF-e chegar, se hoje você ainda não emite nota ou faz isso por fora, o Forbion vai permitir trazer essa etapa pra dentro do sistema e parar de tratar fiscal como um processo solto."],
+                paragraphs: ["O Forbion não emite nota fiscal. A vistoria do veículo com fotos e assinatura está no Pro (R$129/mês)."],
             }],
         faq: [
-            { q: "A emissão de NF-e está em qual plano?", a: "A NF-e chega no plano Premium (R$179/mês), em breve. A vistoria do veículo com fotos e assinatura já está disponível a partir do Pro (R$129/mês)." },
-            { q: "Preciso usar outro programa pra emitir nota?", a: "A proposta do Forbion é manter a emissão de NF-e dentro do próprio sistema, ligada ao atendimento que você já registrou — sem ter que redigitar tudo num programa separado. Esse recurso chega em breve no plano Premium (R$179/mês)." },
+            { q: "A emissão de NF-e está em qual plano?", a: "Em nenhum. O Forbion não emite nota fiscal. A vistoria do veículo com fotos e assinatura já está disponível a partir do Pro (R$129/mês)." },
+            { q: "Preciso usar outro programa pra emitir nota?", a: "Sim. O Forbion não emite nota fiscal." },
             { q: "Tem fidelidade?", a: "Não. O Forbion não tem fidelidade, então dá pra assinar, conhecer os recursos do plano na prática e cancelar se não servir." },
             { q: "Estética automotiva precisa emitir nota fiscal?", a: "Depende do enquadramento do seu negócio e do tipo de cliente. Clientes empresariais e frotas costumam exigir nota; vale confirmar a obrigatoriedade com o seu contador para o seu caso." }],
         related: ["vistoria-veiculo-com-fotos-assinatura", "software-para-estetica-automotiva"],
@@ -455,7 +455,7 @@ export const SEO_PAGES: SeoPage[] = [
         slug: "preco-por-porte-veiculo-estetica-automotiva",
         tier: 2,
         title: "Preço por Porte de Veículo na Estética Automotiva | Cobre Certo — Forbion",
-        description: "Cobre o valor certo por tamanho do carro: hatch, sedan, SUV e picape com preços diferentes. Preço por porte no agendamento e no orçamento, já no plano Essencial.",
+        description: "Cobre o valor certo por tamanho do carro: hatch, sedan, SUV e picape com preços diferentes. Preço por porte no agendamento, já no plano Essencial.",
         h1: "Preço por porte de veículo na estética automotiva",
         lead: "Vitrificar um SUV dá mais trabalho, gasta mais produto e ocupa mais o box do que um hatch — e o preço precisa refletir isso. O Forbion deixa você cobrar o valor certo por porte do veículo automaticamente, sem ter que lembrar a tabela de cabeça a cada orçamento.",
         sections: [
@@ -469,37 +469,37 @@ export const SEO_PAGES: SeoPage[] = [
                 paragraphs: ["Quando o preço por porte está definido, o cliente vê o valor antes de agendar e não tem surpresa na entrega. Isso reduz a negociação na hora do pagamento e profissionaliza a percepção do seu serviço — você não está 'chutando' o preço, está aplicando uma tabela clara por tamanho de carro.", "Para serviços de ticket alto, o preço por porte alimenta o orçamento que você envia pelo WhatsApp, mantendo o valor coerente do agendamento até o fechamento."],
             }],
         faq: [
-            { q: "O preço por porte está em qual plano?", a: "Já está no plano Essencial (R$79/mês), junto com orçamento e estoque." },
+            { q: "O preço por porte está em qual plano?", a: "Já está no plano Essencial (R$79/mês), junto com o estoque." },
             { q: "Quantos portes posso configurar?", a: "Você define os preços por porte de veículo (como hatch, sedan, SUV e picape) para cada serviço, de acordo com a sua tabela." },
             { q: "O cliente vê o preço por porte ao agendar?", a: "Sim. Como o valor por porte está no catálogo de serviços, o cliente enxerga o preço correto na sua loja online antes de confirmar o agendamento." },
-            { q: "Dá pra usar o preço por porte em orçamentos?", a: "Sim. O mesmo preço por porte é usado tanto no agendamento quanto no orçamento de serviços de maior valor." }],
+            { q: "Dá pra usar o preço por porte em orçamentos?", a: "Sim. No computador, o orçamento já puxa o preço por porte. No celular, você confere e ajusta o valor do item." }],
         related: ["orcamento-estoque-preco-por-porte-estetica", "agenda-online-estetica-automotiva", "loja-online-agendamento-estetica"],
     },
     {
         slug: "reduzir-no-show-faltas-whatsapp-estetica-automotiva",
         tier: 2,
-        title: "Reduzir No-Show na Estética Automotiva | Lembrete e Confirmação por WhatsApp — Forbion",
-        description: "Diminua faltas e horários furados na sua estética automotiva com lembrete e confirmação de agendamento por WhatsApp. Agenda do Forbion, a partir do plano Essencial.",
-        h1: "Como reduzir o no-show com lembrete e confirmação por WhatsApp",
-        lead: "Horário marcado que o cliente esquece é box vazio e faturamento perdido — e na estética automotiva, um box parado uma hora não volta mais. O Forbion ajuda a reduzir o no-show com lembrete e confirmação por WhatsApp ligados à sua agenda, pra o cliente lembrar e você não furar o dia.",
+        title: "Reduzir No-Show na Estética Automotiva | Lembrete e Confirmação | Forbion",
+        description: "Diminua faltas e horários furados na sua estética automotiva com lembrete por e-mail e confirmação pelo WhatsApp em um toque. Agenda do Forbion, a partir do plano Essencial.",
+        h1: "Como reduzir o no-show com lembrete e confirmação",
+        lead: "Horário marcado que o cliente esquece é box vazio e faturamento perdido — e na estética automotiva, um box parado uma hora não volta mais. O Forbion ajuda a reduzir o no-show com lembrete por e-mail e confirmação pelo WhatsApp em um toque, ligados à sua agenda, pra o cliente lembrar e você não furar o dia.",
         sections: [
             {
                 h2: "O no-show é caro e quase invisível",
-                paragraphs: ["Quando o cliente não aparece, você não perde só aquele atendimento: perde o box reservado, perde a oportunidade de ter encaixado outro carro e ainda atrapalha o restante da agenda. O problema é que falta raramente é má-fé — na maioria das vezes é esquecimento puro e simples.", "A forma mais barata de combater isso é lembrar o cliente antes do horário e pedir uma confirmação. Foi feito pra ser simples: o agendamento já está no sistema, então o lembrete sai do mesmo lugar onde a agenda vive."],
+                paragraphs: ["Quando o cliente não aparece, você não perde só aquele atendimento: perde o box reservado, perde a oportunidade de ter encaixado outro carro e ainda atrapalha o restante da agenda. O problema é que falta raramente é má-fé — na maioria das vezes é esquecimento puro e simples.", "A forma mais barata de combater isso é lembrar o cliente antes do horário e pedir uma confirmação. Foi feito pra ser simples: o agendamento já está no sistema, então o lembrete por e-mail sai do mesmo lugar onde a agenda vive."],
             },
             {
-                h2: "Lembrete e confirmação por WhatsApp na agenda",
-                paragraphs: ["A agenda do Forbion trabalha com lembrete e confirmação por WhatsApp pra reduzir o no-show. O cliente recebe o aviso do horário no canal que ele realmente lê, lembra do compromisso e confirma — e você começa o dia sabendo quais carros realmente vêm.", "Como o cliente também agenda sozinho pela sua loja online e o horário ocupado é bloqueado pros demais, a agenda fica limpa de duplicidade. Menos furo, mais previsibilidade e um pátio do dia que reflete a realidade."],
-                bullets: ["Lembrete do horário pelo WhatsApp, o canal que o cliente lê", "Confirmação do agendamento antes do dia", "Horário ocupado bloqueado, sem agendamento duplicado", "Pátio do dia mais previsível, com menos box vazio"],
+                h2: "Lembrete por e-mail e confirmação pelo WhatsApp",
+                paragraphs: ["A agenda do Forbion manda o lembrete por e-mail, quando o cliente informou o e-mail, e deixa a confirmação escrita para você enviar pelo WhatsApp em um toque.", "Como o cliente também agenda sozinho pela sua loja online e o horário ocupado é bloqueado pros demais, a agenda fica limpa de duplicidade. Menos furo, mais previsibilidade e um pátio do dia que reflete a realidade."],
+                bullets: ["Lembrete automático do horário por e-mail", "Confirmação pelo WhatsApp em um toque, enviada por você", "Horário ocupado bloqueado, sem agendamento duplicado", "Pátio do dia mais previsível, com menos box vazio"],
             },
             {
                 h2: "Boas práticas pra furar menos a agenda",
                 paragraphs: ["Além do lembrete automático, alguns hábitos simples ajudam: deixe claro o horário e o endereço na confirmação, peça a confirmação do cliente com antecedência e mantenha uma lista de espera pra encaixar quem está disponível quando alguém cancelar. Combinando o lembrete do Forbion com essas práticas, o no-show cai e o box rende mais."],
             }],
         faq: [
-            { q: "O lembrete por WhatsApp está em qual plano?", a: "A agenda com lembrete e confirmação por WhatsApp está disponível desde o plano Essencial (R$79/mês)." },
-            { q: "O lembrete acaba 100% com as faltas?", a: "Não existe mágica: o lembrete e a confirmação por WhatsApp reduzem bastante o esquecimento, que é a maior causa de no-show, mas sempre vai existir uma falta ocasional. Por isso vale manter uma lista de espera pra encaixar carros." },
-            { q: "O cliente precisa de app pra confirmar?", a: "Não. O lembrete e a confirmação acontecem pelo WhatsApp, e o agendamento é feito pela sua loja online direto no navegador — sem instalar nada." },
+            { q: "O lembrete está em qual plano?", a: "O lembrete por e-mail e a confirmação pelo WhatsApp em um toque estão no plano Essencial (R$79/mês)." },
+            { q: "O lembrete acaba 100% com as faltas?", a: "Não existe mágica: o lembrete e a confirmação ajudam a reduzir o esquecimento, que é a maior causa de no-show, mas sempre vai existir uma falta ocasional. Por isso vale manter uma lista de espera pra encaixar carros." },
+            { q: "O cliente precisa de app pra confirmar?", a: "Não. O lembrete chega por e-mail, a confirmação você envia pelo WhatsApp, e o agendamento é feito pela sua loja online direto no navegador — sem instalar nada." },
             { q: "E se o cliente não confirmar?", a: "Você vê isso na agenda e pode usar aquele horário pra encaixar outro carro da lista de espera, em vez de deixar o box parado." }],
         related: ["agenda-online-estetica-automotiva", "loja-online-agendamento-estetica", "recall-garantia-estetica-automotiva"],
     },
@@ -525,15 +525,15 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "O ponto de virada: quando trocar passa a se pagar",
-                paragraphs: ["Você não troca de ferramenta por modernismo — troca quando o manual começa a custar mais caro que o sistema. Na prática, o ponto de virada chega quando aparece pelo menos um destes sinais: você já furou agendamento por confusão de horário, já perdeu cliente de ticket alto por não ter chamado de volta, ou passa o fim do mês refém da planilha de comissão. Quando isso acontece, um sistema deixa de ser custo e vira recuperação de dinheiro que você já estava perdendo.", "O Forbion foi feito pra resolver exatamente esses buracos, sem te obrigar a virar especialista em tecnologia. O cliente agenda sozinho pela sua loja online (e o horário ocupado some pros outros, acabando com o agendamento duplo). A confirmação automática por WhatsApp lembra o cliente do horário, reduzindo o no-show sem você mandar mensagem um por um. O recall de garantia avisa quando a vitrificação ou o polimento precisa de revisão, trazendo de volta o cliente que sumiria. A comissão é calculada a cada serviço fechado, então o fim do mês deixa de ser pesadelo de planilha. E a vistoria com fotos e assinatura registra o estado do carro na entrada, pra acabar com a discussão de arranhão.", "Importante: trocar não significa perder o que você tem. Você não precisa migrar tudo de uma vez nem abandonar o WhatsApp — o WhatsApp continua sendo o canal com o cliente, só que agora a confirmação sai sozinha. O caderno é que sai de cena. Por isso o Forbion não tem fidelidade: a ideia é você rodar na sua operação real e ver, na prática, se o sistema recupera mais dinheiro do que custa. Se não recuperar, cancela quando quiser."],
-                bullets: ["Sinal de virada 1: você já furou horário por agendamento duplo no WhatsApp", "Sinal de virada 2: já perdeu cliente de vitrificação/PPF por não ter chamado pra revisão", "Sinal de virada 3: o fechamento da comissão vira uma noite de planilha todo mês", "Sinal de virada 4: você não sabe dizer com número qual serviço dá mais lucro", "Comece pelo essencial (R$79/mês): agenda, loja online, preço por porte, orçamento e estoque"],
+                paragraphs: ["Você não troca de ferramenta por modernismo — troca quando o manual começa a custar mais caro que o sistema. Na prática, o ponto de virada chega quando aparece pelo menos um destes sinais: você já furou agendamento por confusão de horário, já perdeu cliente de ticket alto por não ter chamado de volta, ou passa o fim do mês refém da planilha de comissão. Quando isso acontece, um sistema deixa de ser custo e vira recuperação de dinheiro que você já estava perdendo.", "O Forbion foi feito pra resolver exatamente esses buracos, sem te obrigar a virar especialista em tecnologia. O cliente agenda sozinho pela sua loja online (e o horário ocupado some pros outros, acabando com o agendamento duplo). O lembrete automático por e-mail avisa o cliente do horário, e a confirmação pelo WhatsApp sai em um toque seu. O recall de garantia avisa você quando a vitrificação ou o polimento precisa de revisão, trazendo de volta o cliente que sumiria. A comissão é calculada a cada serviço fechado, então o fim do mês deixa de ser pesadelo de planilha. E a vistoria com fotos e assinatura registra o estado do carro na entrada, pra acabar com a discussão de arranhão.", "Importante: trocar não significa perder o que você tem. Você não precisa migrar tudo de uma vez nem abandonar o WhatsApp — o WhatsApp continua sendo o canal com o cliente, só que agora a mensagem já vem escrita. O caderno é que sai de cena. Por isso o Forbion não tem fidelidade: a ideia é você rodar na sua operação real e ver, na prática, se o sistema recupera mais dinheiro do que custa. Se não recuperar, cancela quando quiser."],
+                bullets: ["Sinal de virada 1: você já furou horário por agendamento duplo no WhatsApp", "Sinal de virada 2: já perdeu cliente de vitrificação/PPF por não ter chamado pra revisão", "Sinal de virada 3: o fechamento da comissão vira uma noite de planilha todo mês", "Sinal de virada 4: você não sabe dizer com número qual serviço dá mais lucro", "Comece pelo essencial (R$79/mês): agenda, loja online, preço por porte e estoque"],
             }],
         faq: [
             { q: "Vale a pena trocar a planilha e o WhatsApp por um sistema?", a: "Depende do seu momento. Se você atende poucos carros e dá conta sozinho no caderno, ainda não precisa. O sistema passa a valer a pena quando o manual começa a custar dinheiro: agendamento duplo, no-show, cliente que some e fechamento de comissão virando pesadelo. Quando aparece pelo menos um desses sinais, o sistema costuma recuperar mais do que custa. Por isso o Forbion não tem fidelidade: você mede isso na sua operação e cancela se não compensar." },
-            { q: "Eu perco meu histórico do caderno e da planilha se trocar?", a: "Não precisa perder. Você não migra tudo de um dia pro outro: começa cadastrando os clientes e veículos que mais voltam e segue dali. O WhatsApp continua sendo o seu canal com o cliente — a diferença é que a confirmação do horário passa a sair automaticamente, em vez de você digitar uma por uma. O que sai de cena é o caderno, não o relacionamento que você já tem." },
+            { q: "Eu perco meu histórico do caderno e da planilha se trocar?", a: "Não precisa perder. Você não migra tudo de um dia pro outro: começa cadastrando os clientes e veículos que mais voltam e segue dali. O WhatsApp continua sendo o seu canal com o cliente — a diferença é que a confirmação do horário já vem escrita e você envia em um toque. O que sai de cena é o caderno, não o relacionamento que você já tem." },
             { q: "Não é complicado demais sair do Excel pra um sistema?", a: "O medo é justo, mas o Forbion roda no navegador (no computador e no celular) e foi pensado pra dono de estética, não pra técnico. Na prática, muita coisa fica mais simples: o cliente agenda sozinho, a comissão é calculada automaticamente e os números do mês aparecem prontos. Você troca o trabalho de manter a planilha pelo de só conferir." },
-            { q: "O sistema acaba com o no-show?", a: "Não existe mágica — sempre vai ter uma falta ocasional. Mas a maior causa de no-show é esquecimento, e a confirmação automática por WhatsApp ataca exatamente isso: o cliente recebe o lembrete no canal que ele lê, no horário certo, sem você precisar mandar nada. Isso reduz bastante o box parado. Combinado com uma lista de espera pra encaixar carros, o prejuízo da falta cai." },
-            { q: "Quanto custa e qual plano resolve o que a planilha não dá conta?", a: "São três planos: Essencial a partir de R$79/mês (agenda, loja online de agendamento, preço por porte, orçamento e estoque), Pro R$129/mês (acrescenta clube de assinatura, recall de garantia, vistoria com fotos e assinatura e relatórios com análise de retenção/RFM) e Premium R$179/mês (acrescenta a emissão de NF-e, em breve). Não tem fidelidade: você cancela quando quiser. A maioria começa no Essencial pra resolver agenda e agendamento duplo, e sobe pra Pro quando quer recorrência e trazer cliente de volta." }],
+            { q: "O sistema acaba com o no-show?", a: "Não existe mágica — sempre vai ter uma falta ocasional. Mas a maior causa de no-show é esquecimento, e o lembrete automático por e-mail e a confirmação pelo WhatsApp em um toque atacam exatamente isso. Isso reduz bastante o box parado. Combinado com uma lista de espera pra encaixar carros, o prejuízo da falta cai." },
+            { q: "Quanto custa e qual plano resolve o que a planilha não dá conta?", a: "São dois planos: Essencial a partir de R$79/mês (agenda, loja online de agendamento, preço por porte e estoque), Pro R$129/mês (acrescenta orçamento, clube de assinatura, recall de garantia, vistoria com fotos e assinatura e relatórios com análise de retenção/RFM). Não tem fidelidade: você cancela quando quiser. A maioria começa no Essencial pra resolver agenda e agendamento duplo, e sobe pra Pro quando quer recorrência e trazer cliente de volta." }],
         related: ["software-para-estetica-automotiva", "reduzir-no-show-faltas-whatsapp-estetica-automotiva", "controle-comissao-repasse-funcionario-estetica"],
     },
     {
@@ -561,15 +561,15 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Aparecer não basta: tem que fechar o agendamento ali",
-                paragraphs: ["Aqui está o erro que faz a busca local virar dinheiro perdido: o cliente te acha no Google, fica interessado, manda um WhatsApp — e cai numa conversa de ida e volta de mensagem que esfria, ou que ninguém responde porque você está com o carro na mão. A busca trouxe o cliente até a porta e a falta de um caminho de fechamento deixou ele escapar.", "Por isso a sua página própria de agendamento é o que fecha o ciclo. Em vez de \"me chama no WhatsApp\", o seu perfil do Google e a bio do Instagram apontam para a sua loja online do Forbion: o cliente vê os serviços, o preço por porte do veículo e os horários livres, e agenda sozinho — inclusive de madrugada ou enquanto você está atendendo. A confirmação automática e os lembretes seguram esse agendamento até o carro chegar, em vez de você ter que ficar de olho no celular.", "É essa ponte — busca local que traz, página que apresenta, agendamento que fecha — que transforma quem te achou em cliente de verdade. E quem agenda entra no seu cadastro: dá para chamar de volta com recall de garantia quando a vitrificação pede revisão e oferecer o clube de assinatura para virar receita recorrente."],
-                bullets: ["Coloque o link de agendamento no Google, na bio do Instagram e no WhatsApp", "Cliente vê serviço, preço por porte e horário antes de marcar — sem conversa", "Confirmação e lembrete automáticos reduzem o não comparecimento", "Quem agenda vira cadastro: recall de garantia e clube de assinatura trazem ele de volta"],
+                paragraphs: ["Aqui está o erro que faz a busca local virar dinheiro perdido: o cliente te acha no Google, fica interessado, manda um WhatsApp — e cai numa conversa de ida e volta de mensagem que esfria, ou que ninguém responde porque você está com o carro na mão. A busca trouxe o cliente até a porta e a falta de um caminho de fechamento deixou ele escapar.", "Por isso a sua página própria de agendamento é o que fecha o ciclo. Em vez de \"me chama no WhatsApp\", o seu perfil do Google e a bio do Instagram apontam para a sua loja online do Forbion: o cliente vê os serviços, o preço por porte do veículo e os horários livres, e agenda sozinho — inclusive de madrugada ou enquanto você está atendendo. O lembrete por e-mail e a confirmação em um toque ajudam a segurar esse agendamento até o carro chegar.", "É essa ponte — busca local que traz, página que apresenta, agendamento que fecha — que transforma quem te achou em cliente de verdade. E quem agenda entra no seu cadastro: dá para chamar de volta com recall de garantia quando a vitrificação pede revisão e oferecer o clube de assinatura para virar receita recorrente."],
+                bullets: ["Coloque o link de agendamento no Google, na bio do Instagram e no WhatsApp", "Cliente vê serviço, preço por porte e horário antes de marcar — sem conversa", "Lembrete por e-mail e confirmação em um toque ajudam a reduzir faltas", "Quem agenda vira cadastro: recall de garantia e clube de assinatura trazem ele de volta"],
             }],
         faq: [
             { q: "Quanto custa aparecer no Google quando buscam estética automotiva perto de mim?", a: "Aparecer no mapa e nas buscas locais é de graça: basta criar e manter o seu Perfil da Empresa no Google (antigo Google Meu Negócio). O custo é o seu tempo mantendo fotos, serviços e avaliações em dia. Anúncio pago só vale depois que esse básico estiver funcionando." },
             { q: "Quanto tempo leva para minha estética começar a aparecer?", a: "Depois de criar e verificar o perfil, ele costuma começar a aparecer nas buscas locais em alguns dias a poucas semanas. A posição melhora com o tempo conforme você acumula avaliações, mantém fotos atualizadas e responde aos clientes. É um trabalho contínuo, não uma configuração única." },
             { q: "Preciso de site para aparecer no Google?", a: "Para aparecer no mapa, não — o Perfil da Empresa basta. Mas você precisa de algum lugar para o cliente que te achou agendar sem ficar trocando mensagem. A loja online de agendamento do Forbion resolve isso: é uma página própria com seus serviços, preços e horários, com link pronto para o Google e a bio do Instagram." },
             { q: "Como peço avaliação sem parecer chato?", a: "Peça na entrega do carro, quando o cliente está vendo o resultado, e mande em seguida o link direto da avaliação pelo WhatsApp junto com o agradecimento. Não force nem ofereça desconto em troca — apenas facilite ao máximo para quem ficou satisfeito. A vistoria com fotos do antes e depois ajuda a lembrar de pedir a quem teve a melhor experiência." },
-            { q: "O Forbion ajuda a aparecer no Google?", a: "O Forbion não cria o seu perfil no Google por você, mas entrega a peça que fecha o cliente que te achou: a loja online de agendamento, com link para colocar no perfil do Google e na bio. Assim a busca local que traz o cliente termina em agendamento de verdade. Os planos vão de R$79 (Essencial) a R$129 (Pro, com recall, vistoria e relatórios), e o Premium (R$179, com NF-e) chega em breve — todos sem fidelidade." }],
+            { q: "O Forbion ajuda a aparecer no Google?", a: "O Forbion não cria o seu perfil no Google por você, mas entrega a peça que fecha o cliente que te achou: a loja online de agendamento, com link para colocar no perfil do Google e na bio. Assim a busca local que traz o cliente termina em agendamento de verdade. Os planos vão de R$79 (Essencial) a R$129 (Pro, com recall, vistoria e relatórios), sem fidelidade." }],
         related: ["loja-online-agendamento-estetica", "como-conseguir-mais-clientes-para-estetica-automotiva", "agenda-online-estetica-automotiva"],
     },
     {
@@ -596,13 +596,13 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Os números do seu serviço premium, no claro",
-                paragraphs: ["Os relatórios mostram quanto a vitrificação e o coating rendem de verdade dentro do seu faturamento, e a análise de retenção (RFM) aponta quem são seus melhores clientes de ticket alto e quem está esfriando. No Pro, o recall de garantia traz o cliente de volta na revisão; e a emissão de NF-e, que fecha a parte fiscal dentro da própria rotina, chega em breve no Premium (R$179/mês)."],
+                paragraphs: ["Os relatórios mostram quanto a vitrificação e o coating rendem de verdade dentro do seu faturamento, e a análise de retenção (RFM) aponta quem são seus melhores clientes de ticket alto e quem está esfriando. No Pro, o recall de garantia traz o cliente de volta na revisão."],
             }],
         faq: [
             { q: "Como o Forbion controla a garantia da vitrificação e do coating?", a: "Você define o prazo de garantia de cada serviço (por exemplo, 180 dias para uma vitrificação ou 365 dias para um coating mais durável). Ao fechar a comanda, o sistema calcula a data de revisão e, quando ela se aproxima, o cliente entra automaticamente na lista de recall pra você chamar de volta pelo WhatsApp." },
             { q: "Dá pra cobrar preço diferente por tamanho de carro no coating?", a: "Sim. O orçamento usa o preço por porte do veículo (hatch, sedan, SUV, picape), porque um carro maior ou mais escuro dá mais trabalho de preparo. Você monta a proposta com os itens e envia pelo WhatsApp, acompanhando se foi aprovada, recusada ou fechada." },
             { q: "A vistoria com fotos antes de aplicar está em qual plano?", a: "A partir do Pro (R$129/mês). Ela registra as fotos do estado de chegada, a marcação de avarias no diagrama do carro e a assinatura do cliente, e trava esse registro no fechamento do serviço — sua prova de antes e depois." },
-            { q: "Recall e clube de assinatura ficam em qual plano?", a: "A partir do Pro (R$129/mês), que inclui recall de garantia, clube de assinatura para planos de manutenção da proteção, a vistoria com fotos e os relatórios. A emissão de NF-e chega em breve no Premium (R$179/mês)." },
+            { q: "Recall e clube de assinatura ficam em qual plano?", a: "A partir do Pro (R$129/mês), que inclui recall de garantia, clube de assinatura para planos de manutenção da proteção, a vistoria com fotos e os relatórios." },
             { q: "Tem fidelidade?", a: "Não. Você cancela quando quiser." }],
         related: ["recall-garantia-estetica-automotiva", "vistoria-veiculo-com-fotos-assinatura", "software-para-detailing-automotivo"],
     },
@@ -610,9 +610,9 @@ export const SEO_PAGES: SeoPage[] = [
         slug: "controle-financeiro-fluxo-de-caixa-estetica-automotiva",
         tier: 1,
         title: "Controle Financeiro e Fluxo de Caixa para Estética Automotiva | Forbion",
-        description: "Saiba quanto sobra de verdade no mês: faturamento por serviço, custo de insumo e comissão. Controle financeiro e fluxo de caixa para estética automotiva. Sem fidelidade.",
+        description: "Saiba quanto sobra de verdade no mês: faturamento, comissão e despesas. Controle financeiro e fluxo de caixa para estética automotiva. Sem fidelidade.",
         h1: "Controle financeiro e fluxo de caixa para estética automotiva",
-        lead: "Faturar não é o mesmo que lucrar. Se você sabe quanto entrou no mês mas não quanto sobrou depois do insumo e da comissão, está no achismo. O Forbion liga o fechamento de cada comanda aos relatórios pra você enxergar o número que importa: o que sobra de verdade.",
+        lead: "Faturar não é o mesmo que lucrar. Se você sabe quanto entrou no mês mas não quanto sobrou depois do insumo e da comissão, está no achismo. O Forbion junta comandas, comissão e as despesas que você lança e mostra o que sobrou no mês.",
         sections: [
             {
                 h2: "Quanto entra é fácil. Quanto sobra é o que decide.",
@@ -620,9 +620,9 @@ export const SEO_PAGES: SeoPage[] = [
                 bullets: ["Faturamento do dia, da semana e do mês sem somar comanda na mão", "Entrada por forma de pagamento (Pix, cartão, dinheiro) pra bater o caixa", "Faturamento por serviço: qual realmente puxa a receita", "Ticket médio por atendimento e por cliente"],
             },
             {
-                h2: "Do achismo ao número: insumo, comissão e a margem real",
-                paragraphs: ["O preço cheio engana. Uma vitrificação de R$800 com R$220 de produto e 30% de comissão deixa bem menos do que parece — e é aí que muita estética descobre tarde demais que o serviço campeão de vendas é o que menos sobra. O Forbion separa o faturamento bruto do que sai dele, pra você ver a margem real serviço por serviço.", "Com o custo de insumo controlado e a comissão calculada por atendimento, o fechamento de comanda deixa de ser só caixa e vira informação de gestão. Você passa a saber quanto custa entregar cada serviço antes de decidir dar desconto."],
-                bullets: ["Custo de insumo por serviço pra calcular a margem, não só o preço", "Comissão e repasse do funcionário por atendimento, sem conta no papel", "Margem real por serviço: o que rende e o que só dá trabalho", "Estoque ligado ao consumo pra o produto não sumir sem aparecer no caixa"],
+                h2: "Do achismo ao número: comissão, despesas e o que sobrou",
+                paragraphs: ["O preço cheio engana. Uma vitrificação de R$800 com R$220 de produto e 30% de comissão deixa bem menos do que parece — e é aí que muita estética descobre tarde demais que o serviço campeão de vendas é o que menos sobra. O Forbion separa o faturamento bruto do que sai dele, pra você ver o que sobrou no mês.", "Com as despesas lançadas e a comissão calculada por atendimento, o fechamento de comanda deixa de ser só caixa e vira informação de gestão. Você passa a ver o saldo do mês antes de decidir dar desconto."],
+                bullets: ["Despesas do mês lançadas por você, com vencimento", "Comissão e repasse do funcionário por atendimento, sem conta no papel", "Saldo do mês: receita menos comissão e despesas", "Estoque com entrada, saída e aviso de mínimo"],
             },
             {
                 h2: "Preço baixo sem dado mascara prejuízo",
@@ -630,15 +630,15 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Os relatórios que viram decisão",
-                paragraphs: ["Número solto não muda nada — número que aponta a próxima ação, sim. A partir do plano Pro, os relatórios mostram faturamento por período e por serviço, e a análise de retenção (RFM) revela quem são seus melhores clientes, quem está esfriando e quanta receita está em risco. Você decide onde mexer: no preço, no mix de serviços ou em chamar de volta quem sumiu.", "Ainda no Pro, o recall de garantia traz de volta o cliente que está na janela de revisão, protegendo o caixa do serviço que sumiria; e a emissão de NF-e, que organiza a parte fiscal dentro da própria rotina, chega em breve no Premium (R$179/mês)."],
-                bullets: ["Faturamento por período e por serviço (Pro)", "Análise RFM: melhores clientes, em risco e receita a recuperar (Pro)", "Recorrência do clube de assinatura no relatório (Pro)", "Recall de garantia na operação (Pro) e NF-e em breve (Premium)"],
+                paragraphs: ["Número solto não muda nada — número que aponta a próxima ação, sim. A partir do plano Pro, os relatórios mostram faturamento por período e por serviço, e a análise de retenção (RFM) revela quem são seus melhores clientes, quem está esfriando e quanta receita está em risco. Você decide onde mexer: no preço, no mix de serviços ou em chamar de volta quem sumiu.", "Ainda no Pro, o recall de garantia traz de volta o cliente que está na janela de revisão, protegendo o caixa do serviço que sumiria."],
+                bullets: ["Faturamento por período e por serviço (Pro)", "Análise RFM: melhores clientes, em risco e receita a recuperar (Pro)", "Recorrência do clube de assinatura no relatório (Pro)", "Recall de garantia na operação (Pro)"],
             }],
         faq: [
-            { q: "Como eu sei quanto sobra de verdade no fim do mês?", a: "Cada comanda fechada registra o valor e a forma de pagamento, e o Forbion soma isso no faturamento automaticamente. Descontando o custo de insumo e a comissão que você cadastra por serviço, você enxerga a margem real — não só quanto entrou, mas quanto sobrou." },
+            { q: "Como eu sei quanto sobra de verdade no fim do mês?", a: "Cada comanda fechada registra o valor e a forma de pagamento, e o Forbion soma isso no faturamento automaticamente. Descontando a comissão e as despesas que você lança, você vê quanto sobrou no mês." },
             { q: "Preciso ser bom de planilha pra controlar o financeiro?", a: "Não. O controle nasce do próprio fechamento de comanda do dia a dia. Você não monta planilha nem soma nada na mão: o faturamento, as formas de pagamento e os relatórios já vêm prontos pra leitura." },
-            { q: "Dá pra ver o quanto cada serviço realmente lucra?", a: "Sim. Cadastrando o custo de insumo e a comissão de cada serviço, você compara o preço cobrado com o que sobra. É assim que se descobre se a vitrificação ou a lavagem está realmente puxando o resultado — ou só o movimento." },
-            { q: "O controle financeiro está em qual plano?", a: "O fechamento de comanda e o faturamento básico estão desde o Essencial (a partir de R$79/mês). Os relatórios por serviço, a análise RFM, a recorrência e a vistoria entram a partir do Pro (R$129/mês). A emissão de NF-e chega em breve no Premium (R$179/mês). Nenhum tem fidelidade: você cancela quando quiser." },
-            { q: "Por que baixar preço pode dar prejuízo?", a: "Porque sem conhecer o custo real do serviço, o desconto pode comer toda a margem — você acha que está competindo e está pagando pra trabalhar. Com insumo e comissão à vista, você ajusta o preço com base no que cada serviço custa, inclusive cobrando por porte de veículo, em vez de chutar." }],
+            { q: "Dá pra ver o quanto cada serviço realmente lucra?", a: "O Forbion mostra o faturamento de cada serviço (no Pro) e o saldo do mês. O custo de produto de cada serviço você calcula por fora." },
+            { q: "O controle financeiro está em qual plano?", a: "O fechamento de comanda e o faturamento básico estão desde o Essencial (a partir de R$79/mês). Os relatórios por serviço, a análise RFM, a recorrência e a vistoria entram a partir do Pro (R$129/mês). Nenhum tem fidelidade: você cancela quando quiser." },
+            { q: "Por que baixar preço pode dar prejuízo?", a: "Porque sem conhecer o custo real do serviço, o desconto pode comer toda a margem — você acha que está competindo e está pagando pra trabalhar. Com comissão e despesas à vista, você ajusta o preço com mais segurança, inclusive cobrando por porte de veículo, em vez de chutar." }],
         related: ["controle-comissao-repasse-funcionario-estetica", "relatorios-retencao-clientes-rfm-estetica", "como-precificar-servicos-de-estetica-automotiva"],
     },
     {
@@ -651,8 +651,8 @@ export const SEO_PAGES: SeoPage[] = [
         sections: [
             {
                 h2: "Agenda pela duração real: não fure o dia num serviço de horas",
-                paragraphs: ["Higienização interna, lavagem de banco e a limpeza completa de estofado tomam horas e prendem o box. Se a agenda marca como se fosse uma lavagem rápida, o segundo carro chega antes do primeiro secar e a sua tarde vira corrida atrás do prejuízo. No Forbion você define a duração real de cada serviço — duas, três, quatro horas — e o sistema calcula sozinho quais horários ainda cabem no dia, bloqueando o que já não dá tempo.", "Com a loja online de agendamento, o cliente vê só os horários que de fato comportam o serviço escolhido e marca sozinho, sem você precisar fazer conta de cabeça no WhatsApp. O lembrete e a confirmação automática reduzem o no-show — que num serviço longo dói ainda mais, porque você reservou o box e perdeu a janela."],
-                bullets: ["Duração real por serviço (higienização completa, banco, teto, porta-malas)", "Horários livres calculados pela duração — sem encavalar carro no box", "Bloqueio automático do horário que já não cabe no dia", "Loja online de agendamento com confirmação e lembrete automáticos"],
+                paragraphs: ["Higienização interna, lavagem de banco e a limpeza completa de estofado tomam horas e prendem o box. Se a agenda marca como se fosse uma lavagem rápida, o segundo carro chega antes do primeiro secar e a sua tarde vira corrida atrás do prejuízo. No Forbion você define a duração real de cada serviço — duas, três, quatro horas — e o sistema calcula sozinho quais horários ainda cabem no dia, bloqueando o que já não dá tempo.", "Com a loja online de agendamento, o cliente vê só os horários que de fato comportam o serviço escolhido e marca sozinho, sem você precisar fazer conta de cabeça no WhatsApp. O lembrete por e-mail e a confirmação em um toque ajudam a reduzir o no-show — que num serviço longo dói ainda mais, porque você reservou o box e perdeu a janela."],
+                bullets: ["Duração real por serviço (higienização completa, banco, teto, porta-malas)", "Horários livres calculados pela duração — sem encavalar carro no box", "Bloqueio automático do horário que já não cabe no dia", "Loja online de agendamento com lembrete automático por e-mail"],
             },
             {
                 h2: "Preço por porte: um SUV de 7 lugares não pode custar o mesmo de um hatch",
@@ -666,32 +666,32 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Pacote de manutenção: transforme a higienização anual em recorrência",
-                paragraphs: ["Higienização completa o cliente faz uma ou duas vezes por ano — mas a manutenção da limpeza pode ser mensal. Com o clube de assinatura você monta pacotes como 'higienização leve a cada 2 meses' ou combina aspiração e hidratação de couro numa mensalidade, e o sistema controla quantos usos o cliente já consumiu. Em vez de torcer pra ele lembrar de voltar, você cria o motivo recorrente.", "A análise de retenção (RFM) mostra quem fez higienização e está sumindo, pra você chamar de volta na hora certa — e os relatórios revelam quanto esse serviço de fato rende no mês. No Pro, o recall de garantia deixa o pós-venda no automático; e a NF-e chega em breve no Premium (R$179/mês)."],
+                paragraphs: ["Higienização completa o cliente faz uma ou duas vezes por ano — mas a manutenção da limpeza pode ser mensal. Com o clube de assinatura você monta pacotes como 'higienização leve a cada 2 meses' ou combina aspiração e hidratação de couro numa mensalidade, e o sistema controla quantos usos o cliente já consumiu. Em vez de torcer pra ele lembrar de voltar, você cria o motivo recorrente.", "A análise de retenção (RFM) mostra quem fez higienização e está sumindo, pra você chamar de volta na hora certa — e os relatórios revelam quanto esse serviço de fato rende no mês. No Pro, o recall de garantia avisa você quem chamar no pós-venda."],
             }],
         faq: [
             { q: "Como o Forbion evita que eu encavale dois carros no box no mesmo horário?", a: "Você define a duração real de cada serviço de higienização (por exemplo, 3 horas). O sistema só oferece ao cliente os horários que comportam essa duração no dia e bloqueia o que já não cabe, então não entra um segundo carro antes do primeiro terminar." },
             { q: "Dá pra cobrar mais caro pela cabine de um SUV ou de um carro de 7 lugares?", a: "Sim. Você cadastra o preço por porte do veículo e o sistema aplica automaticamente o valor de cada tamanho no agendamento e no fechamento da comanda — um SUV de 7 lugares cobra mais que um hatch sem você recalcular." },
             { q: "Consigo registrar o antes e depois da higienização?", a: "Sim. Você anexa fotos ao atendimento e, com a vistoria de entrada, registra o estado da cabine na chegada com marcação de avarias e assinatura do cliente. No fechamento esse registro é travado, servindo de prova caso o cliente reclame de algo que já existia." },
             { q: "Tem como criar um plano de manutenção recorrente de limpeza interna?", a: "Sim, com o clube de assinatura (a partir do plano Pro, R$129/mês). Você monta pacotes mensais, define os serviços inclusos e o sistema controla quantos usos o cliente já consumiu no mês." },
-            { q: "Quanto custa e em qual plano está cada coisa?", a: "Agenda com duração por serviço, loja online, orçamento, estoque e preço por porte já estão no Essencial (a partir de R$79/mês). Clube de assinatura, recall, relatórios e vistoria com fotos entram no Pro (R$129/mês). A NF-e chega em breve no Premium (R$179/mês). Não tem fidelidade: você cancela quando quiser." }],
+            { q: "Quanto custa e em qual plano está cada coisa?", a: "Agenda com duração por serviço, loja online, estoque e preço por porte já estão no Essencial (a partir de R$79/mês). Orçamento, clube de assinatura, recall, relatórios e vistoria com fotos entram no Pro (R$129/mês). Não tem fidelidade: você cancela quando quiser." }],
         related: ["software-para-detailing-automotivo", "orcamento-estoque-preco-por-porte-estetica", "clube-de-assinatura-estetica-automotiva"],
     },
     {
         slug: "sistema-para-polimento-tecnico-cristalizacao",
         tier: 2,
         title: "Sistema para Polimento Técnico e Cristalização Automotiva — Forbion",
-        description: "Sistema para polimento e cristalização: cronometre o serviço no pátio do dia, cobre a hora técnica certa por porte e pare de precificar no olhômetro. Sem fidelidade.",
+        description: "Sistema para polimento e cristalização: acompanhe a etapa de cada carro no pátio, cobre por porte e pare de precificar no olhômetro. Sem fidelidade.",
         h1: "Sistema para polimento técnico e cristalização automotiva",
-        lead: "Polimento e cristalização são serviços de muitas horas — e é justamente o tempo que come o seu lucro quando o preço sai no olhômetro. O Forbion ajuda a cronometrar cada serviço no pátio do dia, cobrar a hora técnica certa por porte do veículo e amarrar tudo no orçamento, pra um polimento de 8 horas pagar como 8 horas.",
+        lead: "Polimento e cristalização são serviços de muitas horas — e é justamente o tempo que come o seu lucro quando o preço sai no olhômetro. O Forbion reserva na agenda a duração que você define, mostra a etapa do carro no pátio e guarda o preço por porte do veículo.",
         sections: [
             {
                 h2: "O inimigo do polimento é o tempo, não o produto",
-                paragraphs: ["No polimento técnico e na cristalização, o material pesa pouco perto da mão de obra: o que custa caro é o carro ocupando o box por horas e o profissional dedicado àquele veículo o dia inteiro. Por isso o erro mais comum — e mais silencioso — é precificar no olhômetro: o dono estima 'umas 4 horas', cobra por isso, e o serviço leva 8. Na prática, ele trabalhou meio dia de graça e nem percebeu.", "A correção começa por medir. No Forbion, todo serviço que entra cai no pátio do dia com status (aguardando, em execução, pronto), então você acompanha quanto tempo cada carro realmente ficou na sua mão — não a estimativa que fez na chegada. Com o tempo real registrado, você descobre onde está cobrando pouco e ajusta a tabela com base em dado, não em achismo."],
-                bullets: ["Pátio do dia com o status de cada veículo: aguardando, em execução, pronto", "Acompanhamento do tempo real do carro no box (não a estimativa do começo)", "Visão de quantas horas o serviço de fato consumiu, pra revisar o preço", "Histórico por cliente e veículo pra comparar polimentos parecidos"],
+                paragraphs: ["No polimento técnico e na cristalização, o material pesa pouco perto da mão de obra: o que custa caro é o carro ocupando o box por horas e o profissional dedicado àquele veículo o dia inteiro. Por isso o erro mais comum — e mais silencioso — é precificar no olhômetro: o dono estima 'umas 4 horas', cobra por isso, e o serviço leva 8. Na prática, ele trabalhou meio dia de graça e nem percebeu.", "A correção começa por medir. No Forbion, todo serviço que entra cai no pátio do dia com status (aguardando, em execução, pronto), e você vê em que etapa cada carro está. Cronometre alguns serviços e ajuste a duração e o preço cadastrados."],
+                bullets: ["Pátio do dia com o status de cada veículo: aguardando, em execução, pronto", "Duração prevista de cada serviço reservada na agenda", "Preço por porte do veículo", "Histórico por cliente e veículo pra comparar polimentos parecidos"],
             },
             {
                 h2: "Cobre a hora técnica certa — e por porte do veículo",
-                paragraphs: ["Polir um hatch e polir uma picape ou um SUV não dá o mesmo trabalho: mais área de pintura, mais horas de máquina, mais boina e massa de polir gastas. Cobrar o mesmo valor pros dois é perder dinheiro no carro grande ou afastar o cliente do pequeno. No Forbion você define o preço de cada serviço por porte do veículo, e o sistema aplica o valor certo automaticamente no agendamento e no orçamento.", "O caminho honesto pra chegar no preço é partir da sua hora técnica — quanto custa uma hora do seu box aberto, somando custos fixos, pró-labore e margem — e multiplicar pelas horas reais que o polimento ou a cristalização leva em cada porte. O preço por porte do Forbion é o lugar onde esse cálculo vira tabela aplicada, sem você refazer a conta de cabeça a cada atendimento."],
+                paragraphs: ["Polir um hatch e polir uma picape ou um SUV não dá o mesmo trabalho: mais área de pintura, mais horas de máquina, mais boina e massa de polir gastas. Cobrar o mesmo valor pros dois é perder dinheiro no carro grande ou afastar o cliente do pequeno. No Forbion você define o preço de cada serviço por porte do veículo, e o sistema aplica o valor certo automaticamente no agendamento.", "O caminho honesto pra chegar no preço é partir da sua hora técnica — quanto custa uma hora do seu box aberto, somando custos fixos, pró-labore e margem — e multiplicar pelas horas reais que o polimento ou a cristalização leva em cada porte. O preço por porte do Forbion é o lugar onde esse cálculo vira tabela aplicada, sem você refazer a conta de cabeça a cada atendimento."],
                 bullets: ["Preço por porte (hatch, sedan, SUV, picape) pra polimento e cristalização", "Valor aplicado sozinho conforme o carro, no agendamento e no orçamento", "Tabela coerente do orçamento até o fechamento da comanda", "Base pra cobrar a hora técnica real, não o palpite da chegada"],
             },
             {
@@ -700,11 +700,11 @@ export const SEO_PAGES: SeoPage[] = [
                 bullets: ["Orçamento de ticket alto enviável por WhatsApp (aprovado / recusado / vendido)", "Vistoria com fotos e assinatura do veículo na entrada (a partir do Pro)", "Recall de garantia da cristalização: lista de retornos atualizada sozinha", "Clube de assinatura pra manutenção recorrente e RFM pra retenção"],
             }],
         faq: [
-            { q: "Como o Forbion ajuda a precificar polimento sem ser no olhômetro?", a: "Acompanhando o tempo real. Todo serviço entra no pátio do dia com status (aguardando, em execução, pronto), então você vê quanto tempo o carro de fato ficou no box — não a estimativa da chegada. Com esse dado, você compara com o preço cobrado e descobre onde a hora técnica está saindo de graça, pra ajustar a tabela com número." },
-            { q: "Dá pra cobrar valores diferentes por tamanho de carro no polimento?", a: "Sim. Você define o preço de cada serviço por porte do veículo (hatch, sedan, SUV, picape) e o Forbion aplica o valor certo automaticamente no agendamento e no orçamento. Como SUV e picape consomem mais área, mais horas e mais material, o preço acompanha o trabalho." },
+            { q: "Como o Forbion ajuda a precificar polimento sem ser no olhômetro?", a: "Você cadastra a duração e o preço por porte de cada serviço, e a agenda reserva esse tempo. Cronometre alguns polimentos e ajuste a tabela." },
+            { q: "Dá pra cobrar valores diferentes por tamanho de carro no polimento?", a: "Sim. Você define o preço de cada serviço por porte do veículo (hatch, sedan, SUV, picape) e o Forbion aplica o valor certo automaticamente no agendamento. Como SUV e picape consomem mais área, mais horas e mais material, o preço acompanha o trabalho." },
             { q: "O Forbion controla a garantia da cristalização?", a: "Sim. Você define o prazo de garantia de cada serviço e o cliente entra automaticamente na lista de recall quando a revisão se aproxima — você o chama de volta pra revisão com um clique. É o motor de recompra dos serviços de proteção. O recall está a partir do plano Pro (R$129/mês)." },
             { q: "Consigo registrar o estado do carro antes do polimento?", a: "Sim, com a vistoria de entrada a partir do Pro (R$129/mês): você tira fotos, marca avarias no diagrama do veículo e colhe a assinatura do cliente na tela. Ao fechar o serviço, a vistoria é travada e vira um registro do estado de entrada — útil porque no polimento o carro fica horas na sua mão." },
-            { q: "Quanto custa e dá pra testar?", a: "São três planos: Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade. Orçamento, estoque, preço por porte e pátio do dia já estão no Essencial; recall, clube e vistoria a partir do Pro. A NF-e chega em breve no Premium (R$179/mês)." }],
+            { q: "Quanto custa?", a: "São dois planos: Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade. Estoque, preço por porte e pátio do dia já estão no Essencial; orçamento, recall, clube e vistoria a partir do Pro." }],
         related: ["orcamento-estoque-preco-por-porte-estetica", "como-precificar-servicos-de-estetica-automotiva", "sistema-para-vitrificacao-coating-ceramico"],
     },
     {
@@ -717,7 +717,7 @@ export const SEO_PAGES: SeoPage[] = [
         sections: [
             {
                 h2: "Orçamento por porte e por peça, não no chute",
-                paragraphs: ["PPF, insulfilm e envelopamento quase nunca se fecham no balcão — fecham com proposta. Capô inteiro ou só o para-choque? Frente PPF ou carro fechado? Insulfilm nos quatro vidros ou só nas laterais? Cada combinação tem um preço, e mandar valor de cabeça pelo WhatsApp é onde a margem vaza. No Forbion você monta o orçamento com os itens, define o valor por porte do veículo e envia a proposta pronta pelo WhatsApp, acompanhando depois o que foi aprovado, recusado ou fechado.", "Aplicar película num SUV ou numa picape dá mais metragem e mais trabalho que num hatch — e o preço tem que refletir isso. Com o preço por porte, o sistema já aplica o valor certo no agendamento e no orçamento, sem você recalcular na cabeça a cada carro."],
+                paragraphs: ["PPF, insulfilm e envelopamento quase nunca se fecham no balcão — fecham com proposta. Capô inteiro ou só o para-choque? Frente PPF ou carro fechado? Insulfilm nos quatro vidros ou só nas laterais? Cada combinação tem um preço, e mandar valor de cabeça pelo WhatsApp é onde a margem vaza. No Forbion você monta o orçamento com os itens, define o valor por porte do veículo e envia a proposta pronta pelo WhatsApp, acompanhando depois o que foi aprovado, recusado ou fechado.", "Aplicar película num SUV ou numa picape dá mais metragem e mais trabalho que num hatch — e o preço tem que refletir isso. Com o preço por porte, o sistema já aplica o valor certo no agendamento, sem você recalcular na cabeça a cada carro."],
                 bullets: ["Orçamento por peça ou kit (frente PPF, carro fechado, vidros, envelopamento parcial/total) enviável por WhatsApp", "Preço por porte do veículo (hatch, sedan, SUV, picape)", "Status da proposta: aprovado, recusado, vendido", "Estoque de insumos (rolos de película, espátulas, soluções) com alerta de mínimo"],
             },
             {
@@ -732,10 +732,10 @@ export const SEO_PAGES: SeoPage[] = [
             }],
         faq: [
             { q: "O Forbion controla a garantia do PPF, insulfilm e envelopamento?", a: "Sim. Você define o prazo de garantia de cada serviço e o cliente entra automaticamente na lista de recall quando a revisão se aproxima. Funciona como motor de recompra: a película tem prazo longo e o sistema lembra por você de chamar o cliente de volta." },
-            { q: "Dá pra orçar por peça (só capô, só os vidros) e não só o carro fechado?", a: "Sim. Você monta o orçamento com os itens que quiser — frente PPF, carro fechado, vidros, envelopamento parcial ou total —, define o valor por porte do veículo e envia a proposta pelo WhatsApp, acompanhando o status (aprovado, recusado, vendido). Orçamento e estoque já estão no plano Essencial." },
+            { q: "Dá pra orçar por peça (só capô, só os vidros) e não só o carro fechado?", a: "Sim. Você monta o orçamento com os itens que quiser — frente PPF, carro fechado, vidros, envelopamento parcial ou total —, define o valor por porte do veículo e envia a proposta pelo WhatsApp, acompanhando o status (aprovado, recusado, vendido). Orçamento está no plano Pro." },
             { q: "Como me protejo se o cliente reclamar de bolha ou de um risco que já existia?", a: "Com a vistoria de entrada você registra o estado do carro com fotos, marca as avarias prévias no diagrama e colhe a assinatura do cliente. Ao fechar o serviço o registro é travado, então você tem a prova do que chegou e do que foi entregue. A vistoria está a partir do Pro (R$129/mês)." },
-            { q: "Como cobro valores diferentes por tamanho de carro?", a: "Você define o preço por porte do veículo (hatch, sedan, SUV, picape) e o sistema aplica o valor certo no agendamento e no orçamento, sem recálculo manual a cada carro." },
-            { q: "Quanto custa e tem fidelidade?", a: "Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado). O Premium (R$179/mês, com NF-e) chega em breve. Não tem fidelidade: você roda na sua operação real e cancela se não servir." }],
+            { q: "Como cobro valores diferentes por tamanho de carro?", a: "Você define o preço por porte do veículo (hatch, sedan, SUV, picape) e o sistema aplica o valor certo no agendamento, sem recálculo manual a cada carro." },
+            { q: "Quanto custa e tem fidelidade?", a: "Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado). Não tem fidelidade: você roda na sua operação real e cancela se não servir." }],
         related: ["software-para-detailing-automotivo", "recall-garantia-estetica-automotiva", "vistoria-veiculo-com-fotos-assinatura"],
     },
     {
@@ -753,26 +753,26 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "O preço do Forbion, sem esconder",
-                paragraphs: ["A gente publica o preço porque acredita que você tem que decidir com a informação na mesa, não no escuro. São três planos, todos sem fidelidade: você roda na sua operação real e cancela se não servir."],
-                bullets: ["Essencial — a partir de R$79/mês: agenda, loja online de agendamento, cadastro de clientes e veículos, catálogo com preço por porte, orçamento e estoque. A porta de entrada que organiza a operação.", "Pro — R$129/mês (o recomendado): tudo do Essencial mais clube de assinatura (recorrência), recall de garantia, vistoria do veículo com fotos, relatórios de retenção (RFM) e equipe com permissões e repasses. É o plano de quem quer receita previsível e operação completa.", "Premium — R$179/mês (em breve): tudo do Pro mais a emissão de NF-e, integrações avançadas e prioridade no suporte."],
+                paragraphs: ["A gente publica o preço porque acredita que você tem que decidir com a informação na mesa, não no escuro. São dois planos, os dois sem fidelidade: você roda na sua operação real e cancela se não servir."],
+                bullets: ["Essencial — a partir de R$79/mês: agenda, loja online de agendamento, cadastro de clientes e veículos, catálogo com preço por porte, estoque, equipe e comissão. A porta de entrada que organiza a operação.", "Pro — R$129/mês (o recomendado): tudo do Essencial mais clube de assinatura (recorrência), recall de garantia, vistoria do veículo com fotos, orçamentos e relatórios de retenção (RFM). É o plano de quem quer receita previsível e operação completa."],
             },
             {
                 h2: "A conta de retorno: quando o sistema se paga sozinho",
-                paragraphs: ["Olhar só o preço é meio caminho pro erro. A pergunta certa é: quanto ele te devolve por mês? Faça a conta com os seus números, não com promessa de ninguém.", "Dois movimentos costumam pagar a mensalidade sozinhos. Primeiro, o no-show: cada cliente que esquece do horário e some é um espaço vago no pátio que você não recupera. A confirmação automática por WhatsApp lembra o cliente sem você precisar parar pra digitar — basta evitar uma ou duas faltas no mês pra cobrir o custo do plano. Segundo, a recorrência: um único cliente no clube de assinatura, pagando mensalidade de lavagem ou manutenção, já costuma cobrir o valor do Pro. A partir do segundo, é margem.", "Some o que você economiza de tempo: parar de responder agendamento manual, montar orçamento de ticket alto em segundos e trazer o cliente de volta com o recall de garantia da vitrificação ou polimento. O cálculo deixa de ser 'quanto custa' e vira 'quanto eu perco sem'."],
+                paragraphs: ["Olhar só o preço é meio caminho pro erro. A pergunta certa é: quanto ele te devolve por mês? Faça a conta com os seus números, não com promessa de ninguém.", "Dois movimentos costumam pagar a mensalidade sozinhos. Primeiro, o no-show: cada cliente que esquece do horário e some é um espaço vago no pátio que você não recupera. O lembrete automático por e-mail avisa o cliente sem você precisar parar pra digitar — basta evitar uma ou duas faltas no mês pra cobrir o custo do plano. Segundo, a recorrência: um único cliente no clube de assinatura, pagando mensalidade de lavagem ou manutenção, já costuma cobrir o valor do Pro. A partir do segundo, é margem.", "Some o que você economiza de tempo: parar de responder agendamento manual, montar orçamento de ticket alto em segundos e trazer o cliente de volta com o recall de garantia da vitrificação ou polimento. O cálculo deixa de ser 'quanto custa' e vira 'quanto eu perco sem'."],
             }],
         faq: [
-            { q: "Afinal, quanto custa um sistema para estética automotiva?", a: "No mercado, a maioria fica entre R$50 e R$300 por mês, conforme o que está incluso. No Forbion são três planos com preço aberto: Essencial a partir de R$79/mês, Pro a R$129/mês (o recomendado) e Premium a R$179/mês (em breve, com NF-e), sem fidelidade." },
+            { q: "Afinal, quanto custa um sistema para estética automotiva?", a: "No mercado, a maioria fica entre R$50 e R$300 por mês, conforme o que está incluso. No Forbion são dois planos com preço aberto: Essencial a R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade." },
             { q: "Tem taxa de instalação, fidelidade ou custo escondido?", a: "Não. O preço publicado é o preço — sem taxa de implantação e sem fidelidade. Não tem fidelidade: se quiser, cancela quando precisar." },
-            { q: "Vale a pena pra uma estética pequena, no começo?", a: "Vale justamente pra organizar antes de crescer. O Essencial a R$79 já coloca agenda, loja de agendamento online e cadastro no lugar. Evitar uma ou duas faltas por mês com a confirmação automática já costuma cobrir esse valor." },
+            { q: "Vale a pena pra uma estética pequena, no começo?", a: "Vale justamente pra organizar antes de crescer. O Essencial a R$79 já coloca agenda, loja de agendamento online e cadastro no lugar. Evitar uma ou duas faltas por mês com o lembrete por e-mail já costuma cobrir esse valor." },
             { q: "Por que alguns concorrentes não mostram o preço?", a: "Muitos trabalham com 'preço sob consulta', então o valor só aparece depois de falar com vendedor e pode variar conforme o tamanho da sua loja. A gente prefere publicar: você compara com calma e decide sozinho." },
-            { q: "Qual plano escolher?", a: "Se você só quer sair da bagunça do caderno e do WhatsApp, comece no Essencial. Se quer receita previsível com clube de assinatura, recall, vistoria com fotos e relatórios, vá de Pro (o recomendado). A emissão de NF-e chega em breve no Premium. Dá pra começar grátis e subir de plano depois." }],
+            { q: "Qual plano escolher?", a: "Se você só quer sair da bagunça do caderno e do WhatsApp, comece no Essencial. Se quer receita previsível com clube de assinatura, recall, vistoria com fotos e relatórios, vá de Pro (o recomendado). Dá pra começar no Essencial e subir de plano depois." }],
         related: ["software-para-estetica-automotiva", "clube-de-assinatura-estetica-automotiva", "reduzir-no-show-faltas-whatsapp-estetica-automotiva"],
     },
     {
         slug: "como-abrir-e-organizar-uma-estetica-automotiva",
         tier: 3,
         title: "Como Abrir e Organizar uma Estética Automotiva do Zero — Guia Forbion",
-        description: "Guia para abrir uma estética automotiva ou lava-rápido do zero: estrutura, serviços iniciais, precificação, presença digital e como já nascer organizado. Comece grátis.",
+        description: "Guia para abrir uma estética automotiva ou lava-rápido do zero: estrutura, serviços iniciais, precificação, presença digital e como já nascer organizado. A partir de R$79/mês.",
         h1: "Como abrir e organizar uma estética automotiva do zero",
         lead: "Abrir uma estética automotiva não é só ter box, água e máquina de lavar — é montar uma operação que se sustenta. Este guia mostra o caminho de quem está começando: o que precisa para abrir, quais serviços oferecer primeiro, como precificar sem chutar e como já nascer organizado, com agenda e loja online, em vez de virar refém do caderno seis meses depois.",
         sections: [
@@ -792,45 +792,45 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Nasça organizado: agenda e loja online desde o dia um",
-                paragraphs: ["A maioria das estéticas começa no caderno e no WhatsApp. Funciona até o segundo carro do dia — depois vira horário marcado em dois lugares, cliente esquecido e faturamento que ninguém sabe quanto foi. Quem já abre organizado não tem esse retrabalho depois. Com o Forbion você monta a operação desde o começo: o cliente agenda sozinho pela sua loja online (link na bio do Instagram e no Google), você acompanha o pátio do dia e fecha a comanda com o pagamento entrando direto nos relatórios.", "Começar organizado também significa registrar a entrada do veículo com a vistoria com fotos (protege você de reclamação de avaria), avisar o cliente automaticamente quando a vitrificação precisa de revisão com o recall de garantia, e plantar receita previsível com o clube de assinatura, transformando lavagem em mensalidade. O lembrete e a confirmação por WhatsApp ligados à agenda reduzem a falta sem você grudado no celular.", "No Forbion, sem fidelidade, você começa no Essencial (a partir de R$79/mês), com agenda e loja online; e sobe para o Pro (R$129/mês) quando quer recorrência, clube, recall, vistoria e relatórios. A emissão de NF-e chega em breve no Premium (R$179/mês). E a regra é simples: é mais fácil já nascer organizado do que arrumar a bagunça do caderno depois."],
+                paragraphs: ["A maioria das estéticas começa no caderno e no WhatsApp. Funciona até o segundo carro do dia — depois vira horário marcado em dois lugares, cliente esquecido e faturamento que ninguém sabe quanto foi. Quem já abre organizado não tem esse retrabalho depois. Com o Forbion você monta a operação desde o começo: o cliente agenda sozinho pela sua loja online (link na bio do Instagram e no Google), você acompanha o pátio do dia e fecha a comanda com o pagamento registrado. No Pro, ele entra também nos relatórios.", "Começar organizado também significa registrar a entrada do veículo com a vistoria com fotos (protege você de reclamação de avaria), chamar o cliente na hora da revisão da vitrificação com o aviso do recall de garantia, e plantar receita previsível com o clube de assinatura, transformando lavagem em mensalidade. O lembrete por e-mail e a confirmação pelo WhatsApp em um toque ajudam a reduzir a falta.", "No Forbion, sem fidelidade, você começa no Essencial (a partir de R$79/mês), com agenda e loja online; e sobe para o Pro (R$129/mês) quando quer recorrência, clube, recall, vistoria e relatórios. E a regra é simples: é mais fácil já nascer organizado do que arrumar a bagunça do caderno depois."],
             }],
         faq: [
             { q: "Preciso de CNPJ para abrir uma estética automotiva?", a: "Sim, o ideal é formalizar. O CNPJ regulariza o negócio, permite emitir nota fiscal e dá acesso ao preço de revenda nos fornecedores de insumo. O enquadramento (MEI, Simples, etc.) depende do seu faturamento previsto e da atividade — confirme com um contador antes de abrir, porque estética automotiva nem sempre se enquadra como MEI." },
             { q: "Quais serviços oferecer quando estou começando?", a: "Comece enxuto, com o que você domina e gera fluxo: lavagem, aspiração e higienização interna. Conforme a clientela e a técnica amadurecem, suba para polimento, vitrificação e coating cerâmico, que têm a maior margem do setor. Não tente oferecer tudo no primeiro dia." },
             { q: "Quanto preciso para abrir uma estética automotiva?", a: "Varia muito conforme o ponto e o equipamento. O básico inclui ponto adequado (água, energia, área coberta), equipamento inicial (lavadora de pressão, aspirador, politriz, compressor, EPIs), formalização e um estoque de insumos para começar. Faça a conta do seu custo fixo mensal desde já — é dele que sai sua hora técnica e, portanto, seus preços." },
             { q: "Vale a pena ter sistema logo no começo, com pouco movimento?", a: "Vale, e talvez seja onde mais economiza dor de cabeça. Começar organizado evita o retrabalho de migrar do caderno e do WhatsApp depois, quando você já está cheio. Com a loja online o cliente agenda sozinho desde o dia um, e você já enxerga faturamento e clientes. O Forbion não tem fidelidade: você cancela quando quiser." },
-            { q: "Como começo com o Forbion sendo um negócio novo?", a: "Comece pelo plano Essencial (a partir de R$79/mês), que já entrega agenda e loja online de agendamento — o suficiente para nascer organizado. Quando quiser recorrência, clube de assinatura, recall, vistoria e relatórios, sobe para o Pro (R$129/mês). A emissão de NF-e chega em breve no Premium (R$179/mês). Não tem fidelidade: você cancela quando quiser." }],
+            { q: "Como começo com o Forbion sendo um negócio novo?", a: "Comece pelo plano Essencial (a partir de R$79/mês), que já entrega agenda e loja online de agendamento — o suficiente para nascer organizado. Quando quiser recorrência, clube de assinatura, recall, vistoria e relatórios, sobe para o Pro (R$129/mês). Não tem fidelidade: você cancela quando quiser." }],
         related: ["como-precificar-servicos-de-estetica-automotiva", "loja-online-agendamento-estetica", "software-para-estetica-automotiva"],
     },
     {
         slug: "sistema-para-lava-a-seco-ecologico-automotivo",
         tier: 3,
         title: "Sistema para Lava a Seco e Lavagem Ecológica Automotiva — Forbion",
-        description: "Sistema de gestão para lava a seco e lavagem ecológica a domicílio: agenda por região, loja online pro cliente marcar, clube de assinatura e controle de insumo. A partir de R$79/mês.",
+        description: "Sistema de gestão para lava a seco e lavagem ecológica a domicílio: agenda por horário, loja online pro cliente marcar, clube de assinatura e controle de estoque. A partir de R$79/mês.",
         h1: "Sistema para lava a seco e lavagem ecológica automotiva",
-        lead: "Lava a seco é serviço de rota: você vai até o cliente, gasta pouca água e cobra pela conveniência. O Forbion organiza a agenda por região e horário, deixa o cliente marcar sozinho pela sua loja online e transforma a lavagem ecológica em mensalidade com o clube de assinatura — o formato que mais combina com recorrência.",
+        lead: "Lava a seco é serviço de rota: você vai até o cliente, gasta pouca água e cobra pela conveniência. O Forbion organiza a agenda por horário, deixa o cliente marcar sozinho pela sua loja online e transforma a lavagem ecológica em mensalidade com o clube de assinatura — o formato que mais combina com recorrência.",
         sections: [
             {
-                h2: "Agenda por região e horário: rota que fecha o dia cheio",
-                paragraphs: ["No modelo móvel e a domicílio, o seu maior custo é o deslocamento. Marcar dois clientes em pontos opostos da cidade no mesmo turno é prejuízo de tempo e combustível. No Forbion você organiza a agenda por horário e concentra os atendimentos por bairro ou região do dia, montando uma rota que aproveita cada deslocamento.", "E o cliente que prefere marcar antes faz isso sozinho pela sua loja online de agendamento, escolhendo o serviço, o horário e informando o endereço — sem ocupar você no WhatsApp no meio de uma lavagem. A confirmação automática e o lembrete reduzem o furo de horário, que no domicílio dói mais porque você já se deslocou à toa."],
-                bullets: ["Agenda por horário com os atendimentos do dia organizados por região", "Loja online pro cliente marcar sozinho, com endereço e serviço", "Confirmação e lembrete automáticos pra cortar o no-show (a domicílio o furo custa caro)", "Cadastro de cliente, veículo e endereço pra atender mais rápido na volta"],
+                h2: "Agenda por horário para planejar o seu dia",
+                paragraphs: ["No modelo móvel e a domicílio, o seu maior custo é o deslocamento. Marcar dois clientes em pontos opostos da cidade no mesmo turno é prejuízo de tempo e combustível. No Forbion você organiza a agenda por horário e combina o endereço com o cliente pelo WhatsApp.", "E o cliente que prefere marcar antes faz isso sozinho pela sua loja online de agendamento, escolhendo o serviço e o horário, sem ocupar você no WhatsApp no meio de uma lavagem. O lembrete por e-mail e a confirmação em um toque ajudam a reduzir o furo de horário, que no domicílio dói mais porque você já se deslocou à toa."],
+                bullets: ["Agenda por horário com os atendimentos do dia", "Loja online pro cliente marcar sozinho", "Lembrete por e-mail e confirmação em um toque pra reduzir o no-show (a domicílio o furo custa caro)", "Cadastro de cliente e veículo pra atender mais rápido na volta"],
             },
             {
                 h2: "Clube de assinatura: o motor de receita da lavagem ecológica",
                 paragraphs: ["Lava a seco a domicílio é o tipo de serviço que o cliente quer repetir: ele não precisa sair de casa e o carro fica sempre limpo. Esse é o terreno perfeito pra recorrência. Com o clube de assinatura você cria planos como '2 lavagens ecológicas por mês' ou 'lavagem semanal no condomínio', o cliente paga a mensalidade e o sistema controla quantos usos ele já consumiu.", "Pra você, isso é receita previsível na largada do mês e rota planejada com antecedência — você já sabe quem atende e onde, em vez de depender de quem chama no dia. Pro cliente, é a comodidade de não pensar mais no assunto. É o formato que tira o negócio da montanha-russa do avulso."],
-                bullets: ["Planos mensais com quantidade de lavagens inclusa (ex.: 2, 4 ou ilimitado)", "Controle de quantos usos o cliente já gastou no mês", "Receita recorrente acompanhada no relatório, separada do avulso", "Recall de garantia pra avisar revisão de serviços de proteção (vitrificação, cera)"],
+                bullets: ["Planos mensais com quantidade de lavagens inclusa (ex.: 2, 4 ou ilimitado)", "Controle de quantos usos o cliente já gastou no mês", "Receita recorrente acompanhada no relatório, separada do avulso", "Recall de garantia pra avisar você da revisão de serviços de proteção (vitrificação, cera)"],
             },
             {
                 h2: "Controle de insumo de baixo consumo e preço por porte",
                 paragraphs: ["A lavagem a seco vive do produto certo: o seu custo está nos litros de quimica de lava a seco, panos de microfibra e selantes — não na água. Saber quanto rende cada galão e quando repor evita ficar na mão no meio da rota. No Forbion você cadastra esses insumos no estoque com alerta de mínimo, pra repor antes de faltar.", "E como SUV e picape consomem mais produto e mais tempo que um hatch, o preço por porte de veículo aplica o valor certo de cada tamanho no agendamento e no fechamento, sem você recalcular na cabeça a cada atendimento. No fim do mês, o relatório de faturamento e a análise de retenção (RFM) mostram seus melhores assinantes e quem está esfriando, pra você agir antes de perder o cliente da rota."],
-                bullets: ["Estoque de insumos de baixo consumo (química, microfibras, selantes) com alerta de mínimo", "Preço por porte do veículo aplicado no agendamento e na comanda", "Relatórios de faturamento e RFM pra ver quem rende e quem está sumindo", "Recall de garantia a partir do Pro e NF-e em breve no Premium"],
+                bullets: ["Estoque de insumos de baixo consumo (química, microfibras, selantes) com alerta de mínimo", "Preço por porte do veículo aplicado no agendamento e na comanda", "Relatórios de faturamento e RFM pra ver quem rende e quem está sumindo", "Recall de garantia a partir do Pro"],
             }],
         faq: [
-            { q: "O Forbion serve pra lava a seco que atende a domicílio?", a: "Sim. O cliente agenda pela sua loja online informando endereço e serviço, e você organiza a agenda do dia por horário e região pra montar uma rota que aproveita cada deslocamento. A confirmação e o lembrete automáticos ajudam a evitar o furo de horário, que no atendimento móvel custa caro porque você já se deslocou." },
+            { q: "O Forbion serve pra lava a seco que atende a domicílio?", a: "Sim. O cliente agenda pela sua loja online escolhendo serviço e horário, e você combina o endereço com ele pelo WhatsApp. O lembrete por e-mail e a confirmação em um toque ajudam a evitar o furo de horário, que no atendimento móvel custa caro porque você já se deslocou." },
             { q: "Dá pra montar um plano de lavagem ecológica mensal?", a: "Sim, com o clube de assinatura (a partir do plano Pro, R$129/mês). Você define os serviços e a quantidade inclusa — por exemplo '4 lavagens por mês' — e o sistema controla quantos usos o cliente já consumiu, com a receita recorrente acompanhada no relatório." },
-            { q: "Como o sistema ajuda no controle do produto de lava a seco?", a: "No estoque você cadastra os insumos (química de lava a seco, microfibras, selantes) e define o mínimo de cada um. O sistema avisa quando está baixo, pra você repor antes de ficar na mão no meio da rota. Estoque e orçamento já estão no plano Essencial." },
+            { q: "Como o sistema ajuda no controle do produto de lava a seco?", a: "No estoque você cadastra os insumos (química de lava a seco, microfibras, selantes) e define o mínimo de cada um. O sistema avisa quando está baixo, pra você repor antes de ficar na mão no meio da rota. O estoque já está no plano Essencial." },
             { q: "Consigo cobrar valores diferentes por tamanho de carro?", a: "Sim. Você define o preço por porte do veículo (hatch, sedan, SUV, picape) e o sistema aplica o valor certo no agendamento e no fechamento, já que carro maior consome mais produto e mais tempo na lavagem a seco." },
-            { q: "Quanto custa o Forbion?", a: "São três planos: Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade. O clube de assinatura e o recall de garantia entram a partir do Pro; a NF-e chega em breve no Premium (R$179/mês)." }],
+            { q: "Quanto custa o Forbion?", a: "São dois planos: Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade. O clube de assinatura e o recall de garantia entram a partir do Pro." }],
         related: ["clube-de-assinatura-estetica-automotiva", "sistema-para-lava-rapido", "loja-online-agendamento-estetica"],
     },
 
@@ -855,15 +855,15 @@ export const SEO_PAGES: SeoPage[] = [
             },
             {
                 h2: "Histórico do veículo, agenda e relatórios",
-                paragraphs: ["Cada carro que passa pela oficina fica registrado: o que já foi reparado, fotos da época e orçamentos anteriores. Quando o mesmo cliente volta, você consulta o histórico e ganha tempo no atendimento.", "A agenda organiza as entradas para não lotar o box, e os relatórios mostram o que entrou no período. Você também pode publicar uma loja/agenda online para o cliente pedir um orçamento sem ligar."],
-                bullets: ["Histórico de reparos e orçamentos por veículo e por cliente", "Agenda de entradas e loja online para captar pedidos", "Relatórios do que foi feito no período"],
+                paragraphs: ["Cada carro que passa pela oficina fica registrado: o que já foi reparado, fotos da época e orçamentos anteriores. Quando o mesmo cliente volta, você consulta o histórico e ganha tempo no atendimento.", "A agenda organiza as entradas para não lotar o box, e os relatórios mostram o que entrou no período. Você também pode publicar uma loja/agenda online para o cliente agendar a avaliação sem ligar."],
+                bullets: ["Histórico de reparos e orçamentos por veículo e por cliente", "Agenda de entradas e loja online para receber agendamentos", "Relatórios do que foi feito no período"],
             }],
         faq: [
             { q: "Dá para orçar cada dano separado?", a: "Sim. Você monta o orçamento por item, separando ponto de martelinho, polimento, retoque de pintura ou troca de peça, e envia o detalhamento direto pelo WhatsApp para o cliente aprovar." },
             { q: "Como a vistoria com fotos ajuda a evitar discussão sobre arranhões?", a: "Na entrada você fotografa todas as avarias e coleta a assinatura do cliente. Na saída, registra de novo. Assim fica documentado o estado do carro antes e depois do reparo, com data, placa e cliente vinculados." },
             { q: "Consigo ver tudo que já foi feito em um carro que voltou?", a: "Sim. O Forbion guarda o histórico do veículo e do cliente, com reparos anteriores, fotos e orçamentos. Quando o carro retorna, você consulta o registro e atende mais rápido." },
-            { q: "O Forbion emite nota fiscal?", a: "A emissão de NF-e chega em breve no plano Premium (R$179/mês). A vistoria com fotos já está disponível a partir do Pro (R$129/mês). Orçamento, agenda, loja online e histórico já estão no plano inicial." },
-            { q: "Quanto custa e tem fidelidade?", a: "Os planos são Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade. O Premium (R$179/mês, com NF-e) chega em breve." }],
+            { q: "O Forbion emite nota fiscal?", a: "O Forbion não emite nota fiscal. A vistoria com fotos já está disponível a partir do Pro (R$129/mês). Agenda, loja online e histórico estão no Essencial, e o orçamento está no Pro." },
+            { q: "Quanto custa e tem fidelidade?", a: "Os planos são Essencial a partir de R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade." }],
         related: ["software-para-detailing-automotivo", "vistoria-veiculo-com-fotos-assinatura", "orcamento-estoque-preco-por-porte-estetica"],
     }];
 

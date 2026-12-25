@@ -129,7 +129,7 @@ export default function TermsPage() {
                 <section>
                     <h2 className="text-2xl font-semibold mt-10 mb-4">8. Integrações de terceiros</h2>
                     <p>
-                        A Plataforma se integra com Google (login, Calendar), CactoPay (pagamentos),
+                        A Plataforma se integra com Google (login, Calendar), Cakto (pagamentos),
                         Resend (e-mails) e UploadThing (imagens). Estes serviços possuem seus próprios
                         termos e políticas. A Forbion não se responsabiliza por interrupções ou
                         comportamentos desses serviços externos.
