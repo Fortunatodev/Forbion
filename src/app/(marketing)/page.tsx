@@ -1,41 +1,22 @@
-import Background from "@/components/global/background";
-import Difference from "@/components/marketing/difference";
-import Hero from "@/components/marketing/hero";
-import Socials from "@/components/marketing/socials";
-import ParaQuem from "@/components/marketing/para-quem";
-import Workflow from "@/components/marketing/workflow";
-import Capibilities from "@/components/marketing/capibilities";
-import RecorrenciaDestaque from "@/components/marketing/recorrencia-destaque";
-import Membership from "@/components/marketing/membership";
-import Faq from "@/components/marketing/faq";
-import Cta from "@/components/marketing/cta";
+import "@/styles/marca.css";
+import { archivo, archivoTitulo } from "@/constants/fonts";
+import Entradas from "@/components/home/Entradas";
+import Felpudo from "@/components/home/Felpudo";
+import Numeros from "@/components/home/Numeros";
+import Placa from "@/components/home/Placa";
+import Topo from "@/components/home/Topo";
 
+// PILOTO (fase 5): só os três primeiros blocos da home nova, na ordem do ADR-008. As outras seis seções entram na fase 6.
 const HomePage = () => {
     return (
-        <div className="w-full min-h-dvh pt-18">
-            <Background />
-            {/* 1. Hero */}
-            <Hero />
-            {/* 2. Social proof */}
-            <Socials />
-            {/* 3. Para Quem É */}
-            <ParaQuem />
-            {/* 4. Antes x Depois */}
-            <Difference />
-            {/* 5. Como Funciona */}
-            <Workflow />
-            {/* 6. Funcionalidades */}
-            <Capibilities />
-            {/* 7. Destaque Recorrência PRO */}
-            <RecorrenciaDestaque />
-            {/* 8. Planos */}
-            <Membership />
-            {/* 9. FAQ */}
-            <Faq />
-            {/* 11. CTA Final */}
-            <Cta />
+        <div className={`m ${archivo.variable} ${archivoTitulo.variable}`}>
+            <Topo />
+            <Placa />
+            <Numeros />
+            <Felpudo />
+            <Entradas />
         </div>
-    )
+    );
 };
 
-export default HomePage
+export default HomePage;

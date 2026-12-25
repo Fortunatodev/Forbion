@@ -2,7 +2,6 @@ import { base, heading, handwriting } from "@/constants";
 import "@/styles/globals.css";
 import { cn, generateMetadata } from "@/utils";
 import Providers from "@/components/global/providers";
-import FlareCursor from "@/components/global/flare-cursor";
 
 export const metadata = generateMetadata();
 
@@ -22,7 +21,6 @@ export default function RootLayout({
                 )}
             >
                 <Providers>
-                    <FlareCursor />
                     {children}
                 </Providers>
             </body>

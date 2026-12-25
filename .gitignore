@@ -42,3 +42,6 @@ next-env.d.ts
 
 # others
 .cursor/
+# testes (Playwright)
+/test-results
+/playwright-report
