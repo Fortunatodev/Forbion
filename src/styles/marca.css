@@ -453,7 +453,8 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 .m .m-lista-perguntas details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 .m .m-resposta { padding: 0 34px 18px 2px; color: var(--m-nevoa); font-size: 15.5px; line-height: 1.55; max-width: 44em; }
 @media (min-width: 1024px) {
-  .m .m-perguntas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 64px; align-items: start; }
+  .m .m-perguntas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 64px; align-items: start; }
+  .m .m-perguntas h2 { font-size: clamp(28px, 2.8vw, 40px); }
   .m .m-lista-perguntas { margin-top: 0; }
 }
 

@@ -80,7 +80,7 @@ export const TEXTO = {
       "itens": [
         "Escolha o serviço e o horário.",
         "Digite a placa do carro.",
-        "O sistema avisa que ele já é cliente.",
+        "O sistema avisa que ele já é cliente. Toque no nome.",
         "Agendamento criado. O carro entra na fila do pátio."
       ],
       "botoes": [],
@@ -104,14 +104,14 @@ export const TEXTO = {
         "ritmo_mensal",
         "retorno"
       ],
-      "apoio_2": "Somando todas as estéticas que usam o sistema:",
+      "apoio_2": "Somando as quatro estéticas de clientes com comanda registrada:",
       "itens_2": [
         "servicos_registrados",
         "clientes"
       ],
       "data": "Lido em 25/12/2026.",
       "nota_titulo": "Como contamos",
-      "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Uma parte do histórico dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste. O nome fica guardado porque o dado é do cliente.",
+      "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Cerca de um terço das comandas dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste. O nome fica guardado porque o dado é do cliente.",
       "botoes": []
     },
     "dia": {
@@ -127,7 +127,7 @@ export const TEXTO = {
         },
         {
           "titulo": "A agenda mostra as vagas.",
-          "texto": "A agenda mostra quantas vagas livres tem em cada dia e quais horários já lotaram. Dá para ver a semana inteira de uma vez.",
+          "texto": "A agenda mostra quantas vagas livres tem em cada dia. Na hora de marcar, você vê quais horários já lotaram. Dá para ver a semana inteira de uma vez.",
           "midia": "agenda-v1 (celular) + pc-agenda (computador)"
         },
         {
@@ -163,6 +163,7 @@ export const TEXTO = {
             "Busca do cliente pela placa",
             "Clientes, veículos e serviços com preço por porte",
             "Estoque, equipe e comissão",
+            "Despesas e o que sobrou no mês",
             "A receber, com a cobrança pronta para enviar no WhatsApp"
           ],
           "botao": {
@@ -177,10 +178,10 @@ export const TEXTO = {
           "periodo": "por mês",
           "resumo": "Tudo do Essencial, mais:",
           "itens": [
-            "Relatórios de faturamento e despesas",
+            "Relatórios de faturamento, serviços e horários de pico",
             "Vistoria com fotos na entrada e na saída",
             "Orçamentos enviados pelo WhatsApp",
-            "Clube de assinatura para o seu cliente",
+            "Clube de assinatura com controle de usos e o seu link de pagamento",
             "Pós-venda: retorno, garantia e a lista de quem sumiu"
           ],
           "botao": {
@@ -193,7 +194,7 @@ export const TEXTO = {
       "so_no_pro": {
         "sobretitulo": "Só no Pro",
         "titulo": "A lista de quem sumiu.",
-        "texto": "Cliente que passou de quinze dias sem aparecer entra sozinho na lista de quem chamar. A mensagem já vem escrita e sai do seu WhatsApp.",
+        "texto": "Cliente atendido nos últimos seis meses que passa de quinze dias sem voltar entra sozinho na lista de quem chamar. A mensagem já vem escrita e você envia do seu WhatsApp.",
         "midia": "sumiu-v1 (celular)",
         "alt": "Gravação de tela: lista de clientes a recuperar e a mensagem pronta."
       },
@@ -271,7 +272,7 @@ export const TEXTO = {
         },
         {
           "pergunta": "Como recebo o acesso?",
-          "resposta": "Depois que o pagamento é aprovado, a loja é criada e o login chega no e-mail que você digitou no pagamento."
+          "resposta": "Depois que o pagamento é aprovado, a loja é criada e o login chega no e-mail que você digitou no pagamento. Se você já tem conta com esse e-mail, entre com a mesma senha. Não chegou? Chame no WhatsApp (47) 9120-6366."
         },
         {
           "pergunta": "Funciona no celular e no computador?",
