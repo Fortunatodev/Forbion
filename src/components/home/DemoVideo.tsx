@@ -16,6 +16,8 @@ type Props = {
     tamanhos?: string;
     /** classe extra da moldura (ex.: a subida da abertura) */
     className?: string;
+    /** vídeos da mesma fila tocam um de cada vez, na ordem da página; quem termina passa a vez */
+    fila?: string;
 };
 
 /**
@@ -23,7 +25,7 @@ type Props = {
  * Sem `autoPlay` no HTML de propósito. Recusado o toque automático, ficam o pôster e o botão.
  * Com «reduzir movimento» não toca sozinho; o botão toca.
  */
-export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos, urgente, tamanhos, className = "" }: Props) {
+export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos, urgente, tamanhos, className = "", fila }: Props) {
     const ref = useRef<HTMLVideoElement>(null);
     const pausadoPelaPessoa = useRef(false);
     const [tocando, setTocando] = useState(false);
@@ -34,6 +36,21 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
         if (!v) return;
         if (!v.getAttribute("src")) v.src = src; // só aqui o MP4 é pedido
         v.play().catch(() => setTocando(false));
+    }
+
+    function osDaFila() {
+        return fila ? [...document.querySelectorAll<HTMLVideoElement>(`video[data-fila="${fila}"]`)] : [];
+    }
+
+    /** O próximo da fila que está na tela toca do começo. Se só este estiver na tela, é ele mesmo de novo. */
+    function passaAVez() {
+        const v = ref.current;
+        if (!v || !fila) return;
+        const todos = osDaFila(), i = todos.indexOf(v);
+        for (let k = 1; k <= todos.length; k++) {
+            const c = todos[(i + k) % todos.length];
+            if (c.dataset.naTela === "1") { c.dispatchEvent(new Event("m-toca")); return; }
+        }
     }
 
     function marcaPasso() {
@@ -49,15 +66,25 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
         const v = ref.current;
         if (!v) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const aoReceberAVez = () => { if (!pausadoPelaPessoa.current) { v.currentTime = 0; tocar(); } };
+        v.addEventListener("m-toca", aoReceberAVez);
         const io = new IntersectionObserver(
             ([e]) => {
-                if (!e.isIntersecting) v.pause();
-                else if (!pausadoPelaPessoa.current) tocar();
+                if (!e.isIntersecting) {
+                    const estavaTocando = !v.paused;
+                    v.dataset.naTela = "0";
+                    v.pause();
+                    if (estavaTocando) passaAVez();
+                    return;
+                }
+                v.dataset.naTela = "1";
+                const outroTocando = osDaFila().some((o) => o !== v && !o.paused && !o.ended);
+                if (!pausadoPelaPessoa.current && !outroTocando) tocar();
             },
             { threshold: 0.35 },
         );
         io.observe(v);
-        return () => io.disconnect();
+        return () => { io.disconnect(); v.removeEventListener("m-toca", aoReceberAVez); };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [src]);
 
@@ -70,12 +97,14 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
                     ref={ref}
                     muted
                     playsInline
-                    loop
+                    loop={!fila}
+                    data-fila={fila}
                     preload="none"
                     aria-hidden="true"
                     tabIndex={-1}
-                    onPlaying={() => { setTocando(true); setVisivel(true); }}
-                    onPause={() => setTocando(false)}
+                    onPlaying={(e) => { setTocando(true); setVisivel(true); e.currentTarget.closest("[data-momento]")?.setAttribute("data-tocando", "1"); }}
+                    onPause={(e) => { setTocando(false); e.currentTarget.closest("[data-momento]")?.removeAttribute("data-tocando"); }}
+                    onEnded={fila ? passaAVez : undefined}
                     onTimeUpdate={marcos ? marcaPasso : undefined}
                     className={visivel ? "m-video-aceso" : undefined}
                 />
@@ -86,7 +115,11 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
                 aria-pressed={tocando}
                 onClick={() => {
                     if (tocando) { pausadoPelaPessoa.current = true; ref.current?.pause(); }
-                    else { pausadoPelaPessoa.current = false; tocar(); } // dentro do gesto
+                    else {
+                        pausadoPelaPessoa.current = false;
+                        osDaFila().forEach((o) => { if (o !== ref.current) o.pause(); });
+                        tocar(); // dentro do gesto
+                    }
                 }}
             >
                 <span className={tocando ? "m-ico-pausa" : "m-ico-toca"} aria-hidden="true" />

@@ -27,7 +27,7 @@ const destino = (d) => {
 const FORA = new Set(["nome", "telas", "duvida", "prova", "midia", "titulo_alternativo"]);
 const SO_PROVA = /^@prova:([a-z_]+)$/;
 
-function anda(o, chave) {
+function anda(o, chave, topo = false) {
   if (typeof o === "string") return chave === "destino" ? destino(o) : frase(o);
   if (Array.isArray(o)) {
     // lista feita só de referências de prova vira lista de chaves: o componente monta número + frase com data-prova
@@ -37,7 +37,8 @@ function anda(o, chave) {
   }
   if (o && typeof o === "object") {
     const r = {};
-    for (const [k, v] of Object.entries(o)) if (!FORA.has(k)) r[k] = anda(v, k);
+    // as chaves de redação só saem no nível da seção; dentro dela, «nome» é o nome do plano e fica
+    for (const [k, v] of Object.entries(o)) if (!(topo && FORA.has(k))) r[k] = anda(v, k);
     return r;
   }
   return o;
@@ -52,7 +53,7 @@ for (const k of P.ordem) {
 }
 
 const secoes = {};
-for (const s of texto.secoes) secoes[s.id] = anda(s, "");
+for (const s of texto.secoes) secoes[s.id] = anda(s, "", true);
 const TEXTO = {
   metadados: texto.metadados,
   navbar: anda(texto.navbar, ""),

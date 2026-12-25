@@ -1,0 +1,44 @@
+import Image from "next/image";
+import { TEXTO } from "@/constants/texto";
+import { Janela } from "./Aparelho";
+import { DemoVideo } from "./DemoVideo";
+
+const T = TEXTO.secoes.dia;
+const I = TEXTO.interface;
+// Uma gravação por momento, na ordem do texto: link da loja, agenda, pátio, fecho do dia.
+const GRAVACOES = ["loja-v1", "agenda-v1", "etapa-v1", "inicio-v1"] as const;
+
+/**
+ * O dia na loja: quatro momentos na ordem em que acontecem, cada um com a gravação real. No celular é uma fila
+ * que se arrasta para o lado (funciona sem JavaScript); no computador, os quatro em linha. Toca uma por vez.
+ */
+export default function Dia() {
+    return (
+        <section id="dia" className="m-secao m-dia">
+            <div className="m-dia-topo">
+                <header className="m-cabeca">
+                    <p className="m-rotulo rv">{T.sobretitulo}</p>
+                    <h2 className="rv" style={{ ["--d" as string]: 60 }}>{T.titulo}</h2>
+                    <p className="m-apoio rv" style={{ ["--d" as string]: 120 }}>{T.apoio}</p>
+                </header>
+                <div className="m-dia-pc rv" style={{ ["--d" as string]: 120 }}>
+                    <Janela>
+                        <Image src="/m/pc-patio.webp" alt={T.alt_computador} width={1600} height={1000}
+                            sizes="(max-width: 1023px) 92vw, 560px" loading="lazy" />
+                    </Janela>
+                </div>
+            </div>
+            <div className="m-dia-trilho" tabIndex={0} role="group" aria-label={I.dia_rolagem}>
+                {T.itens.map((momento, i) => (
+                    <article key={momento.titulo} className="m-momento rv" data-momento style={{ ["--d" as string]: i * 90 }}>
+                        <DemoVideo src={`/m/${GRAVACOES[i]}.mp4`} poster={`/m/${GRAVACOES[i]}.webp`} alt={momento.titulo}
+                            rotuloTocar={I.tocar} rotuloPausar={I.pausar} fila="dia" tamanhos="(max-width: 1023px) 52vw, 220px" />
+                        <h3>{momento.titulo}</h3>
+                        <p>{momento.texto}</p>
+                    </article>
+                ))}
+            </div>
+            <p className="m-nota rv">{T.nota}</p>
+        </section>
+    );
+}

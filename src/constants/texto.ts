@@ -122,23 +122,28 @@ export const TEXTO = {
       "itens": [
         {
           "titulo": "O cliente agenda sozinho.",
-          "texto": "Sua loja ganha um link com os serviços, os preços e os horários livres. O cliente escolhe e o pedido entra na sua agenda."
+          "texto": "Sua loja ganha um link com os serviços, os preços e os horários livres. O cliente escolhe e o pedido entra na sua agenda.",
+          "midia": "loja-v1 (celular)"
         },
         {
           "titulo": "A agenda mostra as vagas.",
-          "texto": "A agenda mostra quantas vagas livres tem em cada dia e quais horários já lotaram. Dá para ver a semana inteira de uma vez."
+          "texto": "A agenda mostra quantas vagas livres tem em cada dia e quais horários já lotaram. Dá para ver a semana inteira de uma vez.",
+          "midia": "agenda-v1 (celular) + pc-agenda (computador)"
         },
         {
           "titulo": "O pátio mostra cada carro.",
-          "texto": "Na fila, no pátio ou pronto. Você vê a etapa de cada carro e avisa o cliente quando terminar, com a mensagem já escrita."
+          "texto": "Na fila, no pátio ou pronto. Você vê a etapa de cada carro e avisa o cliente quando terminar, com a mensagem já escrita.",
+          "midia": "etapa-v1 (celular) + pc-patio (computador)"
         },
         {
           "titulo": "O dia fecha com a conta feita.",
-          "texto": "O Início mostra quanto entrou hoje, o que falta receber e o que precisa de você. As comandas do dia ficam em uma lista só."
+          "texto": "O Início mostra quanto entrou hoje, o que falta receber e o que precisa de você. As comandas do dia ficam em uma lista só.",
+          "midia": "inicio-v1 (celular) + pc-inicio e pc-comandas (computador)"
         }
       ],
       "botoes": [],
-      "nota": "Telas do sistema com dados de exemplo."
+      "nota": "Telas do sistema com dados de exemplo.",
+      "alt_computador": "Tela Pátio da Forbion no computador, com os carros em três colunas."
     },
     "planos": {
       "id": "planos",
@@ -147,6 +152,7 @@ export const TEXTO = {
       "apoio": "O Essencial cuida da rotina da loja. O Pro acrescenta relatórios, vistoria com fotos, orçamentos, clube de assinatura e pós-venda.",
       "planos": [
         {
+          "nome": "Essencial",
           "preco": "R$ 79",
           "periodo": "por mês",
           "resumo": "A rotina da loja organizada.",
@@ -165,6 +171,7 @@ export const TEXTO = {
           }
         },
         {
+          "nome": "Pro",
           "selo": "Mais completo",
           "preco": "R$ 129",
           "periodo": "por mês",
@@ -186,7 +193,9 @@ export const TEXTO = {
       "so_no_pro": {
         "sobretitulo": "Só no Pro",
         "titulo": "A lista de quem sumiu.",
-        "texto": "Cliente que passou de quinze dias sem aparecer entra sozinho na lista de quem chamar. A mensagem já vem escrita e sai do seu WhatsApp."
+        "texto": "Cliente que passou de quinze dias sem aparecer entra sozinho na lista de quem chamar. A mensagem já vem escrita e sai do seu WhatsApp.",
+        "midia": "sumiu-v1 (celular)",
+        "alt": "Gravação de tela: lista de clientes a recuperar e a mensagem pronta."
       },
       "botoes": [
         {
@@ -338,6 +347,7 @@ export const TEXTO = {
   "interface": {
     "tocar": "Ver funcionando",
     "pausar": "Pausar",
-    "pular": "Pular para o conteúdo"
+    "pular": "Pular para o conteúdo",
+    "dia_rolagem": "Os quatro momentos do dia. Arraste para o lado."
   }
 } as const;
