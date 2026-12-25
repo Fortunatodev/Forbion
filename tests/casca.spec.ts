@@ -19,11 +19,13 @@ for (const rota of ROTAS) {
         expect(await nav.locator(`a[href="/${TEXTO.navbar.assinar.destino}"]`).count()).toBeGreaterThanOrEqual(1);
         expect(await nav.locator(`a[href="${TEXTO.navbar.entrar.destino}"]`).count()).toBeGreaterThanOrEqual(1);
 
-        // rodapé: quem vende (Decreto 7.962/2013, art. 2º) e os documentos
+        // rodapé: endereço, contato e os documentos. Razão social e CNPJ saíram do rodapé (ficam em «quem responde»
+        // na home e nos Termos); o teste de estrutura confere que continuam lá.
         const rodape = page.locator("footer");
         await expect(rodape).toHaveCount(1);
         const txt = await rodape.innerText();
-        for (const dado of [OFERTA.empresa.razao, OFERTA.empresa.cnpj, OFERTA.empresa.email, "CEP 01311-914", OFERTA.whatsapp.visivel]) expect(txt).toContain(dado);
+        for (const dado of [OFERTA.empresa.email, "CEP 01311-914", OFERTA.whatsapp.visivel]) expect(txt).toContain(dado);
+        for (const fora of [OFERTA.empresa.razao, OFERTA.empresa.cnpj]) expect(txt).not.toContain(fora);
         await expect(rodape.locator('a[href="/terms"]')).toHaveCount(1);
         await expect(rodape.locator('a[href="/privacy"]')).toHaveCount(1);
         await expect(rodape.locator("input, form")).toHaveCount(0); // a caixa de e-mail que não guardava nada saiu

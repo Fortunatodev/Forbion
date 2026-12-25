@@ -7,8 +7,9 @@ import { OFERTA } from "@/constants/oferta";
 const T = TEXTO.rodape;
 
 /**
- * Rodapé do site inteiro. Mostra quem vende (razão social, CNPJ, endereço e contato, como pede o
- * Decreto 7.962/2013, art. 2º), os documentos e as páginas de solução. Sem caixa de e-mail: a antiga não guardava nada.
+ * Rodapé do site inteiro: endereço, contato, documentos e páginas de solução. Razão social e CNPJ não ficam aqui;
+ * estão na seção «quem responde» da home e nos Termos (Decreto 7.962/2013, art. 2º). Sem caixa de e-mail: a antiga
+ * não guardava nada.
  */
 const Footer = () => {
     const fora = (d: string) => (d.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -19,8 +20,8 @@ const Footer = () => {
                     <Link href="/" aria-label={TEXTO.interface.inicio} className="m-rodape-logo">
                         <Icons.wordmark />
                     </Link>
+                    {/* linhas[0] é o endereço; a linha de contato vem logo abaixo, com os links */}
                     <p>{T.linhas[0]}</p>
-                    <p>{T.linhas[1]}</p>
                     <p>
                         <a href={`mailto:${OFERTA.empresa.email}`}>{OFERTA.empresa.email}</a>
                         {" · "}

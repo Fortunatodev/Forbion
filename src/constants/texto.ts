@@ -358,7 +358,6 @@ export const TEXTO = {
   },
   "rodape": {
     "linhas": [
-      "FORTUNA COMPANY LTDA · CNPJ 54.367.635/0001-50",
       "Av. Paulista, 777, 15º andar, conj. 15, sala 1084, Bela Vista, São Paulo/SP, CEP 01311-914",
       "contato@forbion.digital · WhatsApp (47) 9120-6366"
     ],
