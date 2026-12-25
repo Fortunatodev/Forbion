@@ -1,17 +1,24 @@
 import { CheckIcon, MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
-import { anton } from "@/constants/fonts";
+import { archivoTitulo } from "@/constants/fonts";
 import { BotaoAssinar } from "./BotaoAssinar";
 import { DemoVideo } from "./DemoVideo";
 import { Realce, Titulo } from "./Titulo";
-import { TRATAMENTO } from "./tratamento";
 
 const T = TEXTO.secoes.planos;
 const I = TEXTO.interface;
-const FONTE_PELO = `400 72px ${anton.style.fontFamily.split(",")[0]}`;
+// O desenho dos fios precisa da família real, sozinha, para carregar a letra antes de começar.
+const FONTE_PELO = `800 64px ${archivoTitulo.style.fontFamily.split(",")[0]}`;
+
+/** «R$ 79» com o cifrão menor que o número. O texto continua o mesmo, letra por letra. */
+function Preco({ valor }: { valor: string }) {
+    const m = valor.match(/^(R\$)(\s)(.+)$/);
+    return m ? <b><small>{m[1]}</small>{m[2]}{m[3]}</b> : <b>{valor}</b>;
+}
 
 /**
  * Planos: dois cartões, cada um com o próprio botão de assinar (link direto para o checkout conferido).
+ * O nome de cada plano leva os fios da página Pro (só aqui na página; os títulos são letra limpa).
  * Nome, preço, itens e link vêm de texto.ts/oferta.ts; o teste compara um a um.
  */
 export default function Planos() {
@@ -29,10 +36,14 @@ export default function Planos() {
                     const destaque = "destaque" in plano;
                     return (
                         <article key={plano.nome} className={destaque ? "m-plano m-plano-pro rv" : "m-plano rv"} data-plano={plano.nome}
-                            {...(TRATAMENTO === "pelo" ? { "data-felpudo-monta": `.m-nome-plano|${FONTE_PELO}|perto` } : {})}
-                            style={{ ["--d" as string]: i * 120 }}>
-                            <p className="m-nome-plano" data-titulo={TRATAMENTO} data-felpudo={destaque ? "pro" : "gelo"}><span>{plano.nome}</span></p>
-                            <p className="m-plano-preco" data-preco><b>{plano.preco}</b>{" "}<span>{plano.periodo}</span></p>
+                            data-felpudo-monta={`.m-nome-plano|${FONTE_PELO}|perto`} style={{ ["--d" as string]: i * 120 }}>
+                            {destaque ? <span className="m-facho" aria-hidden="true" /> : null}
+                            <p className="m-plano-cabeca">
+                                <span className="m-plano-etiqueta">{plano.etiqueta}</span>
+                                {"selo" in plano ? <span className="m-plano-selo">{plano.selo}</span> : null}
+                            </p>
+                            <p className="m-nome-plano m-pelo" data-felpudo={destaque ? "pro" : "gelo"}><span>{plano.nome}</span></p>
+                            <p className="m-plano-preco" data-preco><Preco valor={plano.preco} />{" "}<span>{plano.periodo}</span></p>
                             <p className="m-plano-resumo">{plano.resumo}</p>
                             <ul>
                                 {plano.itens.map((item) => (

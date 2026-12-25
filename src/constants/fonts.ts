@@ -21,14 +21,12 @@ export const archivoTitulo = localFont({
     variable: "--font-titulo",
 });
 
-// Título de venda (rodada 2, 25/12): Anton, a mesma letra da página do plano Pro. Estreita, alta, em caixa alta.
-// O arquivo já vem recortado em latim (191 glifos, 19 KB). A reserva é a Arial com o tamanho casado pelo next/font,
-// para o título não mudar de largura quando a Anton chega.
-export const anton = localFont({
-    src: "../../public/fonts/anton.woff",
-    weight: "400",
+// Rótulos e números pequenos (rodada 3, 25/12): JetBrains Mono, peso 500, recortada em latim (8 KB, licença OFL em
+// public/fonts). Sem ela o rótulo caía na mono de cada aparelho e mudava de desenho do iPhone para o Android.
+export const mono = localFont({
+    src: "../../public/fonts/jetbrains-mono.woff2",
+    weight: "500",
     style: "normal",
     display: "swap",
-    variable: "--font-anton",
-    adjustFontFallback: "Arial",
+    variable: "--font-mono",
 });

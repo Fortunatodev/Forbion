@@ -2,7 +2,6 @@ import { test, expect, type Page } from "@playwright/test";
 import { PROVA } from "../src/constants/prova";
 import { TEXTO } from "../src/constants/texto";
 import { OFERTA } from "../src/constants/oferta";
-import { TRATAMENTO } from "../src/components/home/tratamento";
 
 const S = TEXTO.secoes;
 const limpo = (s: string | null) => (s ?? "").replace(/\s+/g, " ").trim();
@@ -30,96 +29,131 @@ test("com «reduzir movimento» nada fica escondido", async ({ page }) => {
   const escondidos = await page.evaluate(() =>
     [...document.querySelectorAll(".rv, .m-tit .pv > span")].filter((e) => +getComputedStyle(e).opacity < 1 || getComputedStyle(e).transform !== "none").length);
   expect(escondidos).toBe(0);
+  // a camada do carro sujo (que uma faixa de luz limpa) não entra: fica a foto limpa
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector(".m-suja")!).display)).toBe("none");
 });
 
-test("título na letra da marca, em caixa alta, com o acento da maiúscula dentro da área pintada", async ({ page }) => {
+test("títulos na letra larga, em caixa baixa e em dois tons, com acento e perna dentro da máscara", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });   // sem a entrada: as palavras já estão no lugar
   await abre(page);
   await page.evaluate(() => document.fonts.ready);
   const r = await page.evaluate(() => {
     const ctx = document.createElement("canvas").getContext("2d")!;
-    const palavras = [...document.querySelectorAll<HTMLElement>(".m-tit .pv > span")].filter((s) => /[ÁÉÊÍÓÚÂÔÃÕ]/i.test(s.textContent ?? ""));
-    const titulos = [...document.querySelectorAll<HTMLElement>("h1.m-tit, h2.m-tit")].map((t) => getComputedStyle(t));
+    const titulos = [...document.querySelectorAll<HTMLElement>("h1.m-tit, h2.m-tit")];
+    const cs = titulos.map((t) => getComputedStyle(t));
+    const palavras = [...document.querySelectorAll<HTMLElement>("h1.m-tit .pv > span, h2.m-tit .pv > span")];
     return {
-      familias: [...new Set(titulos.map((c) => c.fontFamily.split(",")[0].replace(/["']/g, "").trim().toLowerCase()))],
-      caixas: [...new Set(titulos.map((c) => c.textTransform))],
-      carregada: document.fonts.check(`400 40px ${titulos[0].fontFamily.split(",")[0]}`),
-      acentuadas: palavras.map((s) => {
-        const cs = getComputedStyle(s);
-        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        const m = ctx.measureText((s.textContent ?? "").toUpperCase());
+      familias: [...new Set(cs.map((c) => c.fontFamily.split(",")[0].replace(/["']/g, "").trim()))],
+      caixas: [...new Set(cs.map((c) => c.textTransform))],
+      pesos: [...new Set(cs.map((c) => c.fontWeight))],
+      aperto: Math.max(...cs.map((c) => parseFloat(c.letterSpacing) / parseFloat(c.fontSize))),
+      carregada: document.fonts.check(`600 40px ${cs[0].fontFamily.split(",")[0]}`),
+      // nenhum degradê recortado na letra: a cor é chapada
+      pintura: [...new Set(palavras.map((s) => getComputedStyle(s).backgroundImage))],
+      tons: titulos.map((t) => {
+        const a = t.querySelector<HTMLElement>(":scope > .pv > span"), b = t.querySelector<HTMLElement>(".m-t2 .pv > span");
+        return { titulo: t.textContent, primeiro: a ? getComputedStyle(a).color : "", segundo: b ? getComputedStyle(b).color : "" };
+      }),
+      tinta: palavras.map((s) => {
+        const c = getComputedStyle(s);
+        ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+        (ctx as unknown as { letterSpacing: string }).letterSpacing = c.letterSpacing === "normal" ? "0px" : c.letterSpacing;
+        const m = ctx.measureText(s.textContent ?? "");
         const g = document.createRange(); g.selectNodeContents(s);
-        // topo da tinta = linha de base menos a subida real da palavra em caixa alta (com o acento)
-        const tinta = g.getBoundingClientRect().top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
-        const mascara = s.parentElement!.getBoundingClientRect().top;
-        return { palavra: s.textContent, falta: Math.max(s.getBoundingClientRect().top, mascara) - tinta };
+        const caixa = g.getBoundingClientRect(), base = caixa.top + m.fontBoundingBoxAscent;
+        const mascara = s.parentElement!.getBoundingClientRect();
+        // quanto da tinta fica fora da máscara, em cima (acento), embaixo (perna do g, do ç) e à direita (última letra)
+        return { palavra: s.textContent, cima: mascara.top - (base - m.actualBoundingBoxAscent), baixo: (base + m.actualBoundingBoxDescent) - mascara.bottom,
+          direita: (caixa.left + m.actualBoundingBoxRight) - mascara.right };
       }),
     };
   });
-  expect(r.familias).toEqual(["anton"]);
-  expect(r.caixas).toEqual(["uppercase"]);
+  expect(r.familias).toEqual(["archivoTitulo"]);
+  expect(r.caixas).toEqual(["none"]);
+  expect(r.pesos).toEqual(["600"]);
+  expect(r.aperto, "letras apertadas (em)").toBeLessThanOrEqual(-0.03);
   expect(r.carregada).toBe(true);
-  expect(r.acentuadas.length, "palavras acentuadas nos títulos").toBeGreaterThanOrEqual(4);
-  // a área pintada (e a máscara) começa acima do acento: se começar abaixo, o degradê não pinta o acento
-  for (const a of r.acentuadas) expect(a.falta, JSON.stringify(a)).toBeLessThanOrEqual(0.5);
+  expect(r.pintura).toEqual(["none"]);
+  // todo título de seção tem os dois tons, e os dois são diferentes
+  expect(r.tons.length).toBeGreaterThanOrEqual(8);
+  for (const t of r.tons) {
+    expect(t.primeiro, `primeiro tom de «${t.titulo}»`).toBe("rgb(244, 244, 241)");
+    expect(t.segundo, `segundo tom de «${t.titulo}»`).toBe("rgba(255, 255, 255, 0.58)");
+  }
+  expect(r.tinta.length, "palavras medidas").toBeGreaterThan(30);
+  expect(r.tinta.filter((t) => /[áéêíóúâôãõç]/i.test(t.palavra ?? "")).length, "palavras com acento ou cedilha").toBeGreaterThanOrEqual(4);
+  expect(r.tinta.filter((t) => /[gjpqyç]/.test(t.palavra ?? "")).length, "palavras com perna").toBeGreaterThanOrEqual(6);
+  for (const t of r.tinta) {
+    expect(t.cima, `acento cortado: ${JSON.stringify(t)}`).toBeLessThanOrEqual(0.5);
+    expect(t.baixo, `perna cortada: ${JSON.stringify(t)}`).toBeLessThanOrEqual(0.5);
+    expect(t.direita, `última letra cortada: ${JSON.stringify(t)}`).toBeLessThanOrEqual(0.5);
+  }
 });
 
-test("sem os fios: nenhum desenho por cima do título e o script do pelo nem é baixado", async ({ page }) => {
-  test.skip(TRATAMENTO !== "neon", "só no tratamento sem fios");
-  const pedidos: string[] = [];
-  page.on("request", (q) => pedidos.push(q.url()));
+test("o trecho no segundo tom é o que o texto manda, em todas as seções", async ({ page }) => {
   await abre(page);
-  await page.waitForTimeout(1500);
-  expect(await page.locator("canvas.felpudo").count()).toBe(0);
-  expect(pedidos.filter((u) => u.includes("felpudo"))).toEqual([]);
   expect(limpo(await page.locator("h1").textContent())).toBe(S.topo.titulo);
-  // o trecho em azul do título é o que o texto manda destacar
-  expect(limpo(await page.locator("h1 .m-acento").textContent())).toBe(S.topo.titulo_destaque);
-  const pintura = await page.evaluate(() => {
-    const cs = getComputedStyle(document.querySelector("h1 .pv > span")!);
-    return { fundo: cs.backgroundImage.includes("gradient"), recorte: cs.backgroundClip || cs.webkitBackgroundClip };
-  });
-  expect(pintura).toEqual({ fundo: true, recorte: "text" });
+  const pares: [string, string][] = [["#topo h1", S.topo.titulo_destaque], ["#placa h2", S.placa.titulo_destaque], ["#numeros h2", S.numeros.titulo_destaque],
+    ["#dia h2", S.dia.titulo_destaque], ["#planos h2", S.planos.titulo_destaque], ["#depois h2", S.depois.titulo_destaque],
+    ["#quem h2", S.quem.titulo_destaque], ["#perguntas h2", S.perguntas.titulo_destaque], ["#fecho h2", S.fecho.titulo_destaque]];
+  for (const [onde, trecho] of pares) {
+    const igual = (t: string) => limpo(t).replace(/\u00a0/g, " ");
+    expect(igual(await page.locator(`${onde} .m-t2`).textContent() ?? ""), onde).toBe(igual(trecho));
+    // o segundo tom fecha a frase: nada do título vem depois dele
+    expect(igual(await page.locator(onde).first().textContent() ?? "").endsWith(igual(trecho)), `${onde} termina no segundo tom`).toBe(true);
+  }
 });
 
-test("pelo sem esticar: a fonte do título no canvas mede o mesmo que no DOM", async ({ page }) => {
-  test.skip(TRATAMENTO !== "pelo", "só com os fios ligados");
+test("os fios ficam só no nome dos planos: nenhum desenho por cima de título", async ({ page }) => {
+  const pedidos: string[] = [];
+  page.on("request", (q) => pedidos.push(new URL(q.url()).pathname));
+  await abre(page);
+  await page.locator("#planos [data-plano]").first().scrollIntoViewIfNeeded();
+  await expect(page.locator("#planos canvas.felpudo.aceso").first()).toBeVisible({ timeout: 8000 });
+  expect(pedidos.filter((u) => u.includes("felpudo")).length, "script dos fios pedido").toBe(1);
+  const r = await page.evaluate(() => {
+    const todos = [...document.querySelectorAll("canvas.felpudo")];
+    return { fora: todos.filter((c) => !c.closest("#planos [data-plano]")).length,
+      porPlano: [...document.querySelectorAll("#planos [data-plano]")].map((p) => p.querySelectorAll("canvas.felpudo.aceso").length),
+      emTitulo: document.querySelectorAll("h1 canvas, h2 canvas, h1 [data-felpudo], h2 [data-felpudo], h1.m-pelo, h2.m-pelo").length };
+  });
+  expect(r.fora).toBe(0);
+  expect(r.emTitulo).toBe(0);
+  expect(r.porPlano.length).toBe(S.planos.planos.length);
+  for (const n of r.porPlano) expect(n, "desenhos acesos em cada plano").toBeGreaterThanOrEqual(1);
+  // o texto real continua por baixo do desenho
+  const nomes = await page.locator("#planos .m-nome-plano").allTextContents();
+  expect(nomes.map(limpo)).toEqual(S.planos.planos.map((p) => p.nome));
+});
+
+test("fios sem esticar: a letra do nome do plano no desenho mede o mesmo que na página", async ({ page }) => {
   await abre(page);
   await page.evaluate(() => document.fonts.ready);
   const r = await page.evaluate(() => {
-    const h1 = document.querySelector("h1")!;
-    const cs = getComputedStyle(h1);
     const ctx = document.createElement("canvas").getContext("2d")!;
-    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    (ctx as unknown as { letterSpacing: string }).letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
-    const w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
-    const difs: number[] = [];
-    for (let n = w.nextNode(); n; n = w.nextNode()) {
-      const t = n.textContent ?? "";
-      for (const m of t.matchAll(/\S+/g)) {
-        const g = document.createRange(); g.setStart(n, m.index!); g.setEnd(n, m.index! + m[0].length);
-        // a caixa alta é do CSS: o canvas tem de medir a palavra como ela aparece
-        const visto = cs.textTransform === "uppercase" ? m[0].toUpperCase() : m[0];
-        const dom = g.getBoundingClientRect().width, canvas = ctx.measureText(visto).width;
-        difs.push(Math.abs(dom - canvas) / dom);
-      }
-    }
-    const monta = document.querySelector("[data-felpudo-monta]")!.getAttribute("data-felpudo-monta")!.split("|")[1];
-    return { pior: Math.max(...difs), palavras: difs.length, familia: cs.fontFamily, peso: cs.fontWeight, estica: cs.fontStretch, monta, carregada: document.fonts.check(monta) };
+    const monta = document.querySelector("#planos [data-felpudo-monta]")!.getAttribute("data-felpudo-monta")!.split("|")[1];
+    const nomes = [...document.querySelectorAll<HTMLElement>("#planos .m-nome-plano")].map((n) => {
+      const cs = getComputedStyle(n.querySelector("span")!);   // a letra como ela aparece: a do trecho de dentro
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      (ctx as unknown as { letterSpacing: string }).letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+      const g = document.createRange(); g.selectNodeContents(n.querySelector("span")!);
+      const dom = g.getBoundingClientRect().width, canvas = ctx.measureText(n.textContent ?? "").width;
+      // o último espaço entre letras conta na medida do canvas e não na caixa do DOM: desconta
+      const ls = cs.letterSpacing === "normal" ? 0 : parseFloat(cs.letterSpacing);
+      return { nome: n.textContent, dif: Math.abs(dom - (canvas - ls)) / dom, peso: cs.fontWeight, estica: cs.fontStretch, familia: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim(), caixa: cs.textTransform };
+    });
+    return { nomes, monta, carregada: document.fonts.check(monta) };
   });
-  expect(r.palavras).toBeGreaterThan(2);
-  expect(r.pior, JSON.stringify(r)).toBeLessThanOrEqual(0.01);
-  expect(r.peso).toBe("400");
-  expect(r.estica).toBe("100%");                    // a largura está no arquivo da fonte, não no CSS
-  expect(r.monta).toContain(r.familia.split(",")[0].trim().replace(/["']/g, ""));
+  expect(r.nomes.length).toBe(S.planos.planos.length);
+  for (const n of r.nomes) {
+    expect(n.dif, JSON.stringify(n)).toBeLessThanOrEqual(0.02);
+    expect(n.peso).toBe("800");
+    expect(n.estica).toBe("100%");                  // a largura está no arquivo da fonte, não no CSS
+    expect(n.caixa).toBe("none");
+    expect(r.monta).toContain(n.familia);
+  }
+  expect(r.monta.startsWith("800 ")).toBe(true);    // o desenho usa o mesmo peso da página
   expect(r.carregada).toBe(true);
-});
-
-test("o pelo liga: canvas por cima do título e texto real por baixo", async ({ page }) => {
-  test.skip(TRATAMENTO !== "pelo", "só com os fios ligados");
-  await abre(page);
-  await expect(page.locator("canvas.felpudo.aceso").first()).toBeVisible({ timeout: 8000 });
-  expect(limpo(await page.locator("h1").textContent())).toBe(S.topo.titulo);
 });
 
 test("sem JavaScript: planos, perguntas e dados da empresa estão no HTML", async ({ browser }, info) => {
@@ -133,21 +167,24 @@ test("sem JavaScript: planos, perguntas e dados da empresa estão no HTML", asyn
   await ctx.close();
 });
 
-test("o pelo acompanha o título quando a janela muda de tamanho", async ({ page }, info) => {
-  test.skip(TRATAMENTO !== "pelo", "só com os fios ligados");
-  test.skip(info.project.name !== "computador", "no celular a largura do título muda junto e sempre redesenhou");
+test("os fios acompanham o nome do plano quando a janela muda de tamanho", async ({ page }, info) => {
+  test.skip(info.project.name !== "computador", "medida feita uma vez, mudando a janela");
   await page.setViewportSize({ width: 1430, height: 900 });
   await page.goto("/", { waitUntil: "load" });
-  const pelo = page.locator("#topo canvas.felpudo.aceso").first();
-  await expect(pelo).toHaveCount(1, { timeout: 8000 });
+  await page.locator("#planos [data-plano]").first().scrollIntoViewIfNeeded();
+  await expect(page.locator("#planos canvas.felpudo.aceso").first()).toBeVisible({ timeout: 8000 });
   const medida = () => page.evaluate(() => {
-    const h1 = document.querySelector("#topo h1")!.getBoundingClientRect();
-    const c = document.querySelector("#topo canvas.felpudo")!.getBoundingClientRect();
-    return { h1: h1.height, sobra: c.bottom - h1.bottom };
+    const n = document.querySelector("#planos .m-nome-plano span")!.getBoundingClientRect();
+    const c = document.querySelector("#planos canvas.felpudo")!.getBoundingClientRect();
+    return { nome: n.height, desenho: c.height, sobra: c.bottom - n.bottom, lado: Math.abs(c.left - n.left) };
   });
   const antes = await medida();
-  await page.setViewportSize({ width: 1100, height: 900 });
-  // a letra encolhe; o desenho tem de encolher junto (a folga do pelo abaixo do título é a mesma fração da letra)
-  await expect.poll(async () => (await medida()).h1).toBeLessThan(antes.h1 - 20);
-  await expect.poll(async () => (await medida()).sobra, { timeout: 5000 }).toBeLessThan(antes.sobra + 4);
+  await page.setViewportSize({ width: 800, height: 900 });
+  // a letra encolhe; o desenho tem de encolher junto e continuar em volta do nome
+  await expect.poll(async () => (await medida()).nome).toBeLessThan(antes.nome - 8);
+  await expect.poll(async () => (await medida()).desenho, { timeout: 5000 }).toBeLessThan(antes.desenho - 8);
+  const depois = await medida();
+  expect(depois.sobra, "folga do desenho abaixo do nome").toBeLessThan(antes.sobra + 4);
+  expect(depois.sobra).toBeGreaterThan(0);
+  expect(depois.lado, "desenho alinhado ao nome").toBeLessThan(60);
 });

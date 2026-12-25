@@ -18,7 +18,7 @@ function comToque(linha: string) {
     return (
         <>
             {antes}<a href={`mailto:${email}`}>{email}</a>
-            {resto ? <>{" · "}<a href={WHATS} target="_blank" rel="noopener noreferrer">{resto}</a></> : null}
+            {resto ? <><span className="m-sep">{" · "}</span><a href={WHATS} target="_blank" rel="noopener noreferrer">{resto}</a></> : null}
         </>
     );
 }

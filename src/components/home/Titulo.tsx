@@ -23,7 +23,7 @@ const conta = (t: string) => t.split(" ").filter(Boolean).length;
 type Props = {
     como?: "h1" | "h2" | "h3" | "p";
     texto: string;
-    /** Trecho do próprio texto que sai em azul aceso. Se não estiver no texto, o título sai inteiro na cor clara. */
+    /** Trecho do próprio texto que sai no segundo tom (cinza). Se não estiver no texto, o título sai inteiro no branco. */
     destaque?: string;
     className?: string;
     id?: string;
@@ -31,16 +31,16 @@ type Props = {
 };
 
 /**
- * Título de venda: letra da página Pro (Anton, caixa alta pelo CSS), degradê branco para gelo em cada palavra e um
- * trecho em azul aceso. O texto do HTML continua igual ao de texto.ts, letra por letra (o teste compara).
+ * Título de venda: letra larga em caixa baixa, em dois tons. O começo sai no branco e o trecho `destaque` no cinza.
+ * O texto do HTML continua igual ao de texto.ts, letra por letra (o teste compara).
  */
 export function Titulo({ como: Tag = "h2", texto, destaque = "", className, id, atraso }: Props) {
     const [a, d, z] = emVolta(texto, destaque);
     const na = conta(a), nd = conta(d);
     return (
-        <Tag id={id} data-felpudo="gelo" className={["m-tit", className].filter(Boolean).join(" ")} style={atraso ? ({ "--d": atraso } as CSSProperties) : undefined}>
+        <Tag id={id} className={["m-tit", className].filter(Boolean).join(" ")} style={atraso ? ({ "--d": atraso } as CSSProperties) : undefined}>
             {palavras(a, 0)}
-            {d ? <>{a.endsWith(" ") ? " " : null}<span className="m-acento" data-felpudo="azul">{palavras(d, na)}</span>{z.startsWith(" ") ? " " : null}</> : null}
+            {d ? <>{a.endsWith(" ") ? " " : null}<span className="m-t2">{palavras(d, na)}</span>{z.startsWith(" ") ? " " : null}</> : null}
             {palavras(z, na + nd)}
         </Tag>
     );

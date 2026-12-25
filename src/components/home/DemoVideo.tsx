@@ -101,6 +101,7 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
             className={botaoFora ? "m-video-botao m-video-botao-fora" : "m-video-botao"}
             aria-label={`${tocando ? rotuloPausar : rotuloTocar}: ${alt}`}
             data-video-botao
+            {...(tocando ? { "data-tocando": "" } : {})}
             style={ligado ? undefined : { visibility: "hidden" }}
             onClick={() => {
                 const v = ref.current;
@@ -114,7 +115,7 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
             }}
         >
             <span className={tocando ? "m-ico-pausa" : "m-ico-toca"} aria-hidden="true" />
-            {tocando ? rotuloPausar : rotuloTocar}
+            {tocando ? null : rotuloTocar}
         </button>
     );
     const aparelho = (

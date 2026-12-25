@@ -26,7 +26,7 @@ export default function Dia() {
                 <div className="m-dia-pc rv" style={{ ["--d" as string]: 120 }}>
                     <Janela>
                         <Image src="/m/pc-patio-v1.webp" alt={T.alt_computador} width={1600} height={1000}
-                            sizes="(max-width: 1023px) 92vw, 560px" loading="lazy" />
+                            sizes="(max-width: 1023px) 200vw, 1360px" loading="lazy" />
                     </Janela>
                 </div>
             </div>

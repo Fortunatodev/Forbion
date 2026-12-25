@@ -96,7 +96,7 @@ export const TEXTO = {
         6.9,
         11
       ],
-      "titulo_destaque": "Digite a placa",
+      "titulo_destaque": "e a ficha dele aparece.",
       "apoio_destaque": [
         "nome, carro e telefone preenchidos"
       ]
@@ -120,7 +120,7 @@ export const TEXTO = {
       "nota_titulo": "Como contamos",
       "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Cerca de um terço das comandas dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste. O nome fica guardado porque o dado é do cliente.",
       "botoes": [],
-      "titulo_destaque": "já registrou"
+      "titulo_destaque": "na Forbion."
     },
     "dia": {
       "id": "dia",
@@ -182,7 +182,8 @@ export const TEXTO = {
           "botao": {
             "rotulo": "Assinar o Essencial",
             "destino": "https://pay.cakto.com.br/3b4vdqb"
-          }
+          },
+          "etiqueta": "Plano mensal"
         },
         {
           "nome": "Pro",
@@ -200,7 +201,9 @@ export const TEXTO = {
             "rotulo": "Assinar o Pro",
             "destino": "https://pay.cakto.com.br/3c23rs8_764829"
           },
-          "destaque": true
+          "destaque": true,
+          "etiqueta": "Plano mensal",
+          "selo": "Mais completo"
         }
       ],
       "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa.",
@@ -350,7 +353,7 @@ export const TEXTO = {
         }
       ],
       "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa.",
-      "titulo_destaque": "R$ 79 por mês.",
+      "titulo_destaque": "com R$ 79 por mês.",
       "apoio_destaque": [
         "recebe o login por e-mail"
       ]
