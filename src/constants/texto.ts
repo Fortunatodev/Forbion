@@ -1,4 +1,4 @@
-// GERADO por scripts/gerar-conteudo.mjs a partir de entrega/texto.json (versão v1 · 25/12/2026 · aguardando aprovação do dono). Não editar à mão: mude a fonte e gere de novo.
+// GERADO por scripts/gerar-conteudo.mjs a partir de entrega/texto.json (versão v1 · 25/12/2026). Não editar à mão: mude a fonte e gere de novo.
 export const TEXTO = {
   "metadados": {
     "title": "Forbion | Sistema de Gestão para Estética Automotiva",
@@ -21,7 +21,7 @@ export const TEXTO = {
     ],
     "entrar": {
       "rotulo": "Entrar",
-      "destino": "https://app.forbion.digital"
+      "destino": "https://app.forbion.digital/auth/login"
     },
     "assinar": {
       "rotulo": "Assinar",
@@ -29,7 +29,7 @@ export const TEXTO = {
     }
   },
   "barraFixa": {
-    "preco": "A partir de R$ 79/mês",
+    "preco": "A partir de R$ 79/mês",
     "botao": {
       "rotulo": "Assinar",
       "destino": "#planos"
@@ -52,7 +52,7 @@ export const TEXTO = {
       "sobretitulo": "Sistema para estética automotiva",
       "titulo": "Sua estética inteira no celular.",
       "apoio": "Agenda com vagas, pátio, comandas e um link para o cliente agendar sozinho. A Forbion abre no celular e no computador, com a mesma conta.",
-      "preco": "A partir de R$ 79 por mês",
+      "preco": "A partir de R$ 79 por mês",
       "botoes": [
         {
           "rotulo": "Assinar",
@@ -153,7 +153,7 @@ export const TEXTO = {
       "planos": [
         {
           "nome": "Essencial",
-          "preco": "R$ 79",
+          "preco": "R$ 79",
           "periodo": "por mês",
           "resumo": "Para tocar o dia da loja.",
           "itens": [
@@ -174,7 +174,7 @@ export const TEXTO = {
         },
         {
           "nome": "Pro",
-          "preco": "R$ 129",
+          "preco": "R$ 129",
           "periodo": "por mês",
           "resumo": "Tudo do Essencial, mais:",
           "itens": [
@@ -268,7 +268,11 @@ export const TEXTO = {
           "resposta": "Não tem fidelidade. Você cancela pelo WhatsApp (47) 9120-6366, a qualquer momento e sem multa. A próxima mensalidade não é cobrada e o acesso continua até o fim do mês já pago."
         },
         {
-          "pergunta": "Tenho planilha. Preciso digitar tudo de novo?",
+          "pergunta": "Posso mudar para o Pro depois?",
+          "resposta": "Pode. Chame no WhatsApp (47) 9120-6366 antes de assinar de novo, para não ficar com duas cobranças."
+        },
+        {
+          "pergunta": "Tenho planilha. Preciso digitar tudo?",
           "resposta": "Não precisa. Você cadastra os serviços uma vez e os clientes entram aos poucos, conforme cada carro chega: placa, nome e telefone. Na volta dele, é só digitar a placa."
         },
         {
@@ -277,7 +281,7 @@ export const TEXTO = {
         },
         {
           "pergunta": "Como recebo o acesso?",
-          "resposta": "Depois que o pagamento é aprovado, a loja é criada e o login chega no e-mail que você digitou no pagamento. Se você já tem conta com esse e-mail, entre com a mesma senha. Não chegou? Chame no WhatsApp (47) 9120-6366."
+          "resposta": "Depois que o pagamento é aprovado, a loja é criada e o login chega no e-mail que você digitou no pagamento. Se você já usa a Forbion, pague com o mesmo e-mail da sua conta e entre como sempre entrou, por senha ou pelo Google. Não chegou? Chame no WhatsApp (47) 9120-6366."
         },
         {
           "pergunta": "Funciona no celular e no computador?",
@@ -292,7 +296,7 @@ export const TEXTO = {
           "resposta": "Não. A placa serve para achar rápido quem já é cliente. Carro novo você cadastra uma vez, com ou sem placa."
         },
         {
-          "pergunta": "Os meus dados ficam com quem?",
+          "pergunta": "Meus dados ficam com quem?",
           "resposta": "Com você. Se cancelar, você pode pedir uma cópia ou a exclusão dos dados pelo e-mail contato@forbion.digital."
         }
       ],
@@ -302,7 +306,7 @@ export const TEXTO = {
     "fecho": {
       "id": "fecho",
       "sobretitulo": "",
-      "titulo": "Comece hoje com R$ 79 por mês.",
+      "titulo": "Comece hoje com R$ 79 por mês.",
       "apoio": "Você assina, recebe o login por e-mail e começa a agendar.",
       "itens": [],
       "botoes": [
@@ -312,7 +316,7 @@ export const TEXTO = {
           "tipo": "principal"
         },
         {
-          "rotulo": "Assinar o Pro por R$ 129",
+          "rotulo": "Assinar o Pro por R$ 129",
           "destino": "https://pay.cakto.com.br/3c23rs8_764829",
           "tipo": "secundario"
         },
@@ -346,7 +350,7 @@ export const TEXTO = {
       },
       {
         "rotulo": "Entrar",
-        "destino": "https://app.forbion.digital"
+        "destino": "https://app.forbion.digital/auth/login"
       }
     ],
     "colunas": {

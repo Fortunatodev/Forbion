@@ -6,7 +6,7 @@ export const metadata = generateMetadata({
     path: "/privacy",
 });
 
-const LAST_UPDATED = "24 de outubro de 2026";
+const LAST_UPDATED = "25 de dezembro de 2026";
 
 export default function PrivacyPage() {
     return (

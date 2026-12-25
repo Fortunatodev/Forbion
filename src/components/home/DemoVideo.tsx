@@ -32,6 +32,9 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
     const pausadoPelaPessoa = useRef(false);
     const [tocando, setTocando] = useState(false);
     const [visivel, setVisivel] = useState(false);
+    // O botão só aparece depois que o JavaScript liga: sem ele, o botão não faria nada.
+    const [ligado, setLigado] = useState(false);
+    useEffect(() => { setLigado(true); }, []);
 
     function tocar() {
         const v = ref.current;
@@ -98,6 +101,7 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
             className={botaoFora ? "m-video-botao m-video-botao-fora" : "m-video-botao"}
             aria-label={`${tocando ? rotuloPausar : rotuloTocar}: ${alt}`}
             data-video-botao
+            style={ligado ? undefined : { visibility: "hidden" }}
             onClick={() => {
                 const v = ref.current;
                 if (tocando) { pausadoPelaPessoa.current = true; if (v) v.dataset.pausado = "1"; v?.pause(); }

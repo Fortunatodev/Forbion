@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { OFERTA } from "../src/constants/oferta";
 import { TEXTO } from "../src/constants/texto";
 
-// A casca (menu, rodapé, botões) é a mesma em todas as páginas; o conteúdo indexado é conferido por tests/diff-texto.mjs.
+// A casca (menu, rodapé, botões) é a mesma em todas as páginas; o conteúdo indexado é conferido à parte, fora deste repositório.
 const ROTAS = ["/", "/software-para-estetica-automotiva", "/blog", "/blog/como-calcular-margem-de-lucro-real-estetica-automotiva", "/terms", "/privacy"];
 
 for (const rota of ROTAS) {

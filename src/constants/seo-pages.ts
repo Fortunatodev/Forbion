@@ -762,10 +762,10 @@ export const SEO_PAGES: SeoPage[] = [
             }],
         faq: [
             { q: "Afinal, quanto custa um sistema para estética automotiva?", a: "No mercado, a maioria fica entre R$50 e R$300 por mês, conforme o que está incluso. No Forbion são dois planos com preço aberto: Essencial a R$79/mês e Pro a R$129/mês (o recomendado), sem fidelidade." },
-            { q: "Tem taxa de instalação, fidelidade ou custo escondido?", a: "Não. O preço publicado é o preço — sem taxa de implantação e sem fidelidade. Não tem fidelidade: se quiser, cancela quando precisar." },
+            { q: "Tem taxa de instalação, fidelidade ou custo escondido?", a: "Não. O preço publicado é o preço — sem taxa de implantação e sem fidelidade. Se quiser, cancela quando precisar." },
             { q: "Vale a pena pra uma estética pequena, no começo?", a: "Vale justamente pra organizar antes de crescer. O Essencial a R$79 já coloca agenda, loja de agendamento online e cadastro no lugar. Evitar uma ou duas faltas por mês com o lembrete por e-mail já costuma cobrir esse valor." },
             { q: "Por que alguns concorrentes não mostram o preço?", a: "Muitos trabalham com 'preço sob consulta', então o valor só aparece depois de falar com vendedor e pode variar conforme o tamanho da sua loja. A gente prefere publicar: você compara com calma e decide sozinho." },
-            { q: "Qual plano escolher?", a: "Se você só quer sair da bagunça do caderno e do WhatsApp, comece no Essencial. Se quer receita previsível com clube de assinatura, recall, vistoria com fotos e relatórios, vá de Pro (o recomendado). Dá pra começar no Essencial e subir de plano depois." }],
+            { q: "Qual plano escolher?", a: "Se você só quer sair da bagunça do caderno e do WhatsApp, comece no Essencial. Se quer receita previsível com clube de assinatura, recall, vistoria com fotos e relatórios, vá de Pro (o recomendado). Dá pra começar no Essencial e subir de plano depois: chame no WhatsApp antes de assinar de novo, para não ficar com duas cobranças." }],
         related: ["software-para-estetica-automotiva", "clube-de-assinatura-estetica-automotiva", "reduzir-no-show-faltas-whatsapp-estetica-automotiva"],
     },
     {

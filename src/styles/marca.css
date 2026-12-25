@@ -585,3 +585,13 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
   .m .m-cta-acoes { grid-template-columns: minmax(0, 260px) max-content; align-items: center; gap: 14px; }
   .m .m-cta-acoes .m-whats { width: auto; }
 }
+
+/* Tela de 320 px (aparelhos pequenos e antigos): o nome do plano cabe no cartão com folga */
+@media (max-width: 339px) { .m .m-nome-plano { font-size: 40px; } }
+
+/* Impressão e PDF: sai o que é de navegação, a página mantém as cores e nada fica esperando a rolagem */
+@media print {
+  .m.m-nav, .m .m-barra, .m-pular, .m .m-video-botao { display: none !important; }
+  .m, .m * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.js-ok .m .rv { opacity: 1 !important; transform: none !important; }
+}

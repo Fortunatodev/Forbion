@@ -24,7 +24,7 @@ export default function TermsPage() {
                     <p>
                         Estes Termos de Serviço (&ldquo;Termos&rdquo;) regem o uso da plataforma{" "}
                         <strong>Forbion</strong>, operada por <strong>FORTUNA COMPANY LTDA</strong>, inscrita no
-                        CNPJ sob o nº <strong>54.367.635/0001-50</strong>, com sede em <strong>Av. Paulista, 777, 15º andar, conj. 15, sala 1084, Bela Vista, São Paulo/SP, CEP 01311-914</strong>
+                        CNPJ sob o nº <strong>54.367.635/0001-50</strong>, com sede em <strong>Av. Paulista, 777, 15º andar, conj. 15, sala 1084, Bela Vista, São Paulo/SP, CEP 01311-914</strong>{" "}
                         (&ldquo;Forbion&rdquo;, &ldquo;nós&rdquo; ou &ldquo;nosso&rdquo;).
                     </p>
                     <p>

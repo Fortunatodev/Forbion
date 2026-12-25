@@ -41,7 +41,8 @@ const FORA = new Set(["nome", "telas", "duvida", "prova", "midia", "titulo_alter
 const SO_PROVA = /^@prova:([a-z_]+)$/;
 
 function anda(o, chave, topo = false) {
-  if (typeof o === "string") return chave === "destino" ? destino(o) : frase(o);
+  // «R$ 79» nunca parte em duas linhas: espaço que não quebra entre o cifrão e o número
+  if (typeof o === "string") return chave === "destino" ? destino(o) : frase(o).replace(/R\$ (?=\d)/g, "R$\u00a0");
   if (Array.isArray(o)) {
     // lista feita só de referências de prova vira lista de chaves: o componente monta número + frase com data-prova
     if (o.length && o.every((x) => typeof x === "string" && SO_PROVA.test(x) && x !== "@prova:como_contamos" && x !== "@prova:data"))

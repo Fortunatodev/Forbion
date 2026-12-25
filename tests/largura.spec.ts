@@ -39,6 +39,28 @@ test("a barra fixa do celular não passa de 72 px e só aparece depois do topo",
   await expect(barra).not.toBeInViewport();          // perto dos planos ela sai: os botões de assinar já estão na tela
 });
 
+test("em celular pequeno (320 e 360 px) nada vaza para o lado, o nome do plano cabe e o preço não parte", async ({ page }, info) => {
+  test.skip(info.project.name !== "celular", "medida feita uma vez, mudando a janela");
+  for (const largura of [320, 360]) {
+    await page.setViewportSize({ width: largura, height: 640 });
+    await abre(page);
+    const m = await page.evaluate(() => {
+      return {
+        rola: document.documentElement.scrollWidth - innerWidth,
+        nomes: [...document.querySelectorAll<HTMLElement>("#planos [data-plano]")].map((c) => {
+          const cr = c.getBoundingClientRect(), pad = parseFloat(getComputedStyle(c).paddingRight);
+          return Math.round(c.querySelector(".m-nome-plano span")!.getBoundingClientRect().right - (cr.right - pad));
+        }),
+        precos: [document.querySelector("[data-barra] p")?.textContent ?? "", document.querySelector("#fecho h2")?.textContent ?? ""],
+      };
+    });
+    expect(m.rola, `${largura}px: rolagem lateral`).toBeLessThanOrEqual(0);
+    for (const n of m.nomes) expect(n, `${largura}px: nome do plano passa do miolo do cartão`).toBeLessThanOrEqual(0);
+    // o cifrão e o número ficam presos por um espaço que não quebra: «R$» numa linha e «79» na outra não acontece
+    for (const p of m.precos) expect(p, `${largura}px: preço sem o espaço que não quebra`).toMatch(/R\$\u00a0\d/);
+  }
+});
+
 test("em larguras de tablete o cartão de plano não corta o nome nem o botão", async ({ page }, info) => {
   test.skip(info.project.name !== "computador", "medida feita uma vez, mudando a janela");
   for (const largura of [768, 800, 820, 1024]) {

@@ -15,7 +15,16 @@ const useEfeitoDeTela = typeof window === "undefined" ? useEffect : useLayoutEff
  * para a home por um link do site (ou pelo botão voltar) encontrava a classe `js-ok` presa no <html>, nenhum
  * observador ligado e a página toda transparente. O efeito roda a cada montagem e desfaz tudo ao sair.
  */
+// Âncoras do site anterior que ainda circulam em links já enviados: cada uma leva à seção que a substituiu.
+const ANCORAS_ANTIGAS: Record<string, string> = {
+    "#faq": "#perguntas", "#funcionalidades": "#dia", "#como-funciona": "#placa", "#antes-depois": "#dia", "#para-quem": "#numeros",
+};
+
 export default function Entradas() {
+    useEffect(() => {
+        const nova = ANCORAS_ANTIGAS[window.location.hash];
+        if (nova) window.location.replace(nova);
+    }, []);
     useEfeitoDeTela(() => {
         if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const raiz = document.documentElement;

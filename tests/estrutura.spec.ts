@@ -15,7 +15,7 @@ test("as 9 seções existem na ordem do ADR-008, cada uma com o título do texto
   await expect(page.locator("h1")).toHaveCount(1);
   for (const id of TEXTO.ordem.filter((i) => i !== "topo")) {
     const h2 = page.locator(`#${id} h2`).first();
-    expect(limpo(await h2.textContent()), id).toBe(S[id].titulo);
+    expect(limpo(await h2.textContent()), id).toBe(limpo(S[id].titulo));
   }
 });
 

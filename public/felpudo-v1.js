@@ -1,8 +1,6 @@
-/* Pelo («felpudo») da LP Pro, trazido sem mudar nada.
-   Fonte: ~/Documentos/lp-arrasta-vsl-pro/_next/static/chunks/2c6babd83c3d01a5.js, módulo 37737.
-   O NÚCLEO abaixo (paletas o, funções r i s n l c) e a leitura de linhas (lerLinhas) são cópia byte a byte
-   do compilado; ver original/nucleo.js e original/linhas.js. Só a ligação no fim (montar) foi transcrita do
-   componente React d({alvo,fonte,perto}) para JS puro, com a mesma lógica.
+/* Pelo dos títulos («felpudo»): desenha fios em canvas por cima do texto real.
+   O núcleo (paletas o, funções r i s n l c) e a leitura de linhas (lerLinhas) vêm prontos de outra página da Forbion
+   e não devem ser editados à mão; a ligação no fim (montar) é o que este site escreve.
    Uso: <div data-felpudo-monta="h1|400 56px Anton|perto"> … <h1 data-felpudo="gelo">…</h1> … </div>
    (o pai precisa de position:relative; a paleta vem do data-felpudo mais próximo de cada texto). */
 (() => {

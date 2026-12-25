@@ -18,7 +18,7 @@ test("preço e «Assinar» cabem na primeira tela", async ({ page }) => {
     expect(c!.y, alvo).toBeGreaterThanOrEqual(0);
     expect(c!.y + c!.height, alvo).toBeLessThanOrEqual(V);
   }
-  expect(limpo(await page.locator("[data-teste=preco-topo]").textContent())).toBe(S.topo.preco);
+  expect(limpo(await page.locator("[data-teste=preco-topo]").textContent())).toBe(limpo(S.topo.preco));
   expect(limpo(await page.locator("[data-teste=assinar-topo]").textContent())).toBe("Assinar");
   await expect(page.locator("[data-teste=assinar-topo]")).toHaveAttribute("href", "#planos");
   await expect(page.locator("[data-teste=whats-topo]")).toHaveAttribute("href", new RegExp(`wa\\.me/${OFERTA.whatsapp.digitos}`));
@@ -39,7 +39,7 @@ test("cartões de plano: nome, preço e botão de cada plano vêm do texto e apo
   for (const [i, plano] of S.planos.planos.entries()) {
     const c = cartoes.nth(i);
     expect(limpo(await c.locator(".m-nome-plano").textContent())).toBe(plano.nome);
-    expect(limpo(await c.locator("[data-preco]").textContent())).toBe(`${plano.preco} ${plano.periodo}`);
+    expect(limpo(await c.locator("[data-preco]").textContent())).toBe(limpo(`${plano.preco} ${plano.periodo}`));
     const b = c.locator("a.m-assinar");
     expect(limpo(await b.textContent())).toBe(plano.botao.rotulo);
     await expect(b).toHaveAttribute("href", plano.botao.destino);
@@ -47,8 +47,8 @@ test("cartões de plano: nome, preço e botão de cada plano vêm do texto e apo
   }
   expect(S.planos.planos[0].botao.destino).toBe(OFERTA.essencial.link);
   expect(S.planos.planos[1].botao.destino).toBe(OFERTA.pro.link);
-  expect(S.planos.planos[0].preco).toBe(`R$ ${OFERTA.essencial.preco}`);
-  expect(S.planos.planos[1].preco).toBe(`R$ ${OFERTA.pro.preco}`);
+  expect(limpo(S.planos.planos[0].preco)).toBe(`R$ ${OFERTA.essencial.preco}`);
+  expect(limpo(S.planos.planos[1].preco)).toBe(`R$ ${OFERTA.pro.preco}`);
 });
 
 test("todo «Assinar» da página leva a #planos ou a um checkout; nenhum promete o que não existe", async ({ page }) => {
@@ -58,6 +58,17 @@ test("todo «Assinar» da página leva a #planos ou a um checkout; nenhum promet
   for (const [rotulo, href] of botoes) expect(["#planos", "/#planos", ...CAKTO], `${rotulo} → ${href}`).toContain(href);
   const texto = (await page.locator("body").innerText()).toLowerCase();
   for (const proibido of ["grátis", "gratuito", "anual", "escane", "premium", "nota fiscal", "movimentad", "em breve", "—"]) expect(texto.includes(proibido), proibido).toBe(false);
+});
+
+test("todo botão de pagamento diz o plano e leva ao checkout desse plano, do topo ao fecho", async ({ page }) => {
+  await abre(page);
+  const botoes = await page.locator('a[href*="cakto"]').evaluateAll((els) => els.map((e) => ({ rotulo: (e.textContent ?? "").replace(/\s+/g, " ").trim(), href: e.getAttribute("href")!, onde: e.closest("section")?.id ?? "fora" })));
+  expect(botoes.some((b) => b.onde === "fecho"), "o fecho tem botão de pagamento").toBe(true);
+  for (const b of botoes) {
+    const essencial = /essencial/i.test(b.rotulo), pro = /\bpro\b/i.test(b.rotulo);
+    expect(essencial !== pro, `«${b.rotulo}» em #${b.onde} precisa dizer um plano, e só um`).toBe(true);
+    expect(b.href, `«${b.rotulo}» em #${b.onde}`).toBe(essencial ? OFERTA.essencial.link : OFERTA.pro.link);
+  }
 });
 
 test("o WhatsApp é sempre o número de vendas conferido", async ({ page }) => {
