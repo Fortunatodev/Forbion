@@ -42,7 +42,7 @@ export const SEO_PAGES: SeoPage[] = [
                     "Agenda e agendamento online com a sua loja pública",
                     "Cadastro de clientes, veículos e histórico de serviços",
                     "Catálogo de serviços com preço por porte de veículo",
-                    "Pátio do dia e estoque. Orçamentos no Pro",
+                    "Pátio do dia e estoque. No Pro: vistoria com fotos, orçamentos, clube, recall de garantia e relatórios",
                     "Lembrete por e-mail e confirmação pelo WhatsApp em um toque"],
             },
             {

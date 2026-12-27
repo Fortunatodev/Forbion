@@ -13,6 +13,9 @@ export function generateStaticParams() {
     return BLOG_SLUGS.map((slug) => ({ slug }));
 }
 
+/** O « | Forbion» do fim é da aba do navegador; nos links e nos dados estruturados sai só o título do artigo. */
+const semMarca = (t: string) => t.replace(/\s*\|\s*Forbion$/, "");
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = getBlogPost(slug);
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function relatedHref(slug: string): { href: string; label: string } | null {
     const post = getBlogPost(slug);
-    if (post) return { href: `/blog/${slug}`, label: post.title };
+    if (post) return { href: `/blog/${slug}`, label: semMarca(post.title) };
     const page = getSeoPage(slug);
     if (page) return { href: `/${slug}`, label: page.h1 };
     return null;
@@ -44,7 +47,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         "@graph": [
             {
                 "@type": "BlogPosting",
-                headline: post.title,
+                headline: semMarca(post.title),
                 description: post.description,
                 datePublished: post.datePublished,
                 dateModified: post.datePublished,
@@ -76,7 +79,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     const related = post.related.map(relatedHref).filter(Boolean) as { href: string; label: string }[];
 
     return (
-        <article className="w-full pt-28 lg:pt-36 pb-20">
+        <article className="p-interna w-full pt-28 lg:pt-36 pb-20">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Wrapper className="max-w-3xl">
                 <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6 min-w-0" aria-label="Trilha">

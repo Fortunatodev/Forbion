@@ -11,7 +11,7 @@ const LAST_UPDATED = "25 de dezembro de 2026";
 
 export default function TermsPage() {
     return (
-        <div className="pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+        <div className="p-interna"><div className="pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
             <header className="mb-12">
                 <h1 className="t-marca mb-3">
                     Termos de Serviço
@@ -234,6 +234,6 @@ export default function TermsPage() {
                     </ul>
                 </section>
             </article>
-        </div>
+        </div></div>
     );
 }

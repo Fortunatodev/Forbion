@@ -49,7 +49,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
     };
 
     return (
-        <article className="w-full pt-28 lg:pt-36 pb-20">
+        <article className="p-interna w-full pt-28 lg:pt-36 pb-20">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Wrapper className="max-w-3xl">
                 <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6 min-w-0" aria-label="Trilha">
@@ -95,7 +95,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 )}
 
                 {/* CTA */}
-                <CtaConteudo titulo="Pronto pra organizar sua estética?" frase="Planos a partir de R$79/mês, sem fidelidade." />
+                <CtaConteudo titulo="Pronto pra organizar sua estética?" frase="Planos a partir de R$ 79 por mês, sem fidelidade." />
 
                 {/* Páginas relacionadas (internal linking) */}
                 {page.related.length > 0 && (
