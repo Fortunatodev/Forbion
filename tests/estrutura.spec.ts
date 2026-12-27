@@ -37,7 +37,7 @@ test("o dia na loja: 4 momentos com título, texto e gravação", async ({ page 
 
 test("depois de assinar: os passos, na ordem, e o WhatsApp à vista", async ({ page }) => {
   await abre(page);
-  expect((await page.locator("#depois ol li").allTextContents()).map(limpo)).toEqual([...S.depois.itens]);
+  expect((await page.locator("#depois ol [data-passo-texto]").allTextContents()).map(limpo)).toEqual([...S.depois.itens]);
   await expect(page.locator("#depois")).toContainText(S.depois.nota);
 });
 

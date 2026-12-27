@@ -46,6 +46,13 @@ export function Titulo({ como: Tag = "h2", texto, destaque = "", className, id, 
     );
 }
 
+// «e-mail», telefone, CEP e CNPJ não partem em duas linhas (a fonte não tem o hífen que não quebra, então é por estilo).
+const JUNTO = /(e-mail|\(\d\d\) \d{4,5}-\d{4}|CEP \d{5}-\d{3}|CNPJ [\d./-]+)/;
+export function inteira(texto: string): ReactNode {
+    const partes = texto.split(JUNTO);
+    return partes.length === 1 ? texto : partes.map((p, i) => (i % 2 ? <span key={i} className="m-junto">{p}</span> : p));
+}
+
 /** Texto de apoio com um ou mais trechos realçados (branco, mais peso). Trecho que não está no texto é ignorado. */
 export function Realce({ texto, trechos = [] }: { texto: string; trechos?: readonly string[] }) {
     let resto: ReactNode[] = [texto];
@@ -53,8 +60,8 @@ export function Realce({ texto, trechos = [] }: { texto: string; trechos?: reado
         resto = resto.flatMap<ReactNode>((parte) => {
             if (typeof parte !== "string") return [parte];
             const [a, d, z] = emVolta(parte, t);
-            return d ? [a, <b key={k} className="m-realce">{d}</b>, z] : [parte];
+            return d ? [a, <b key={k} className="m-realce">{inteira(d)}</b>, z] : [parte];
         });
     });
-    return <>{resto}</>;
+    return <>{resto.map((r, i) => (typeof r === "string" ? <Fragment key={`t${i}`}>{inteira(r)}</Fragment> : r))}</>;
 }

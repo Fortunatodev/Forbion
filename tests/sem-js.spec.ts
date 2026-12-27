@@ -78,7 +78,8 @@ test("títulos na letra larga, em caixa baixa e em dois tons, com acento e perna
   expect(r.tons.length).toBeGreaterThanOrEqual(8);
   for (const t of r.tons) {
     expect(t.primeiro, `primeiro tom de «${t.titulo}»`).toBe("rgb(244, 244, 241)");
-    expect(t.segundo, `segundo tom de «${t.titulo}»`).toBe("rgba(255, 255, 255, 0.58)");
+    // no topo a letra fica sobre a luz e o segundo tom leva mais branco
+    expect(t.segundo, `segundo tom de «${t.titulo}»`).toBe(t.titulo === S.topo.titulo ? "rgba(255, 255, 255, 0.72)" : "rgba(255, 255, 255, 0.58)");
   }
   expect(r.tinta.length, "palavras medidas").toBeGreaterThan(30);
   expect(r.tinta.filter((t) => /[áéêíóúâôãõç]/i.test(t.palavra ?? "")).length, "palavras com acento ou cedilha").toBeGreaterThanOrEqual(4);
@@ -99,7 +100,8 @@ test("o trecho no segundo tom é o que o texto manda, em todas as seções", asy
   for (const [onde, trecho] of pares) {
     const igual = (t: string) => limpo(t).replace(/\u00a0/g, " ");
     expect(igual(await page.locator(`${onde} .m-t2`).textContent() ?? ""), onde).toBe(igual(trecho));
-    // o segundo tom fecha a frase: nada do título vem depois dele
+    // o segundo tom fecha a frase; no fecho ele abre, para o preço sair no branco
+    if (onde === "#fecho h2") { expect(igual(await page.locator(onde).textContent() ?? "").startsWith(igual(trecho))).toBe(true); continue; }
     expect(igual(await page.locator(onde).first().textContent() ?? "").endsWith(igual(trecho)), `${onde} termina no segundo tom`).toBe(true);
   }
 });

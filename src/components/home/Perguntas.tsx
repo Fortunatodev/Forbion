@@ -1,5 +1,6 @@
 import { TEXTO } from "@/constants/texto";
-import { Titulo } from "./Titulo";
+import { MessageCircleIcon } from "lucide-react";
+import { Titulo, inteira } from "./Titulo";
 
 const T = TEXTO.secoes.perguntas;
 
@@ -12,17 +13,25 @@ const FAQ = {
 
 /** Perguntas: `details` nativo. As respostas estão no HTML (abre sem JavaScript, o robô lê). */
 export default function Perguntas() {
+    const whats = T.botoes[0];
     return (
         <section id="perguntas" className="m-secao m-perguntas">
             <header className="m-cabeca">
                 <p className="m-rotulo rv">{T.sobretitulo}</p>
                 <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
+                <div className="m-outra rv" style={{ ["--d" as string]: 160 }}>
+                    <p>{T.nota}</p>
+                    <a className="m-whats" href={whats.destino} target="_blank" rel="noopener noreferrer">
+                        <MessageCircleIcon size={18} strokeWidth={2} aria-hidden="true" />
+                        {whats.rotulo}
+                    </a>
+                </div>
             </header>
             <div className="m-lista-perguntas rv" style={{ ["--d" as string]: 120 }}>
                 {T.itens.map((item) => (
                     <details key={item.pergunta}>
                         <summary>{item.pergunta}</summary>
-                        <p className="m-resposta">{item.resposta}</p>
+                        <p className="m-resposta">{inteira(item.resposta)}</p>
                     </details>
                 ))}
             </div>

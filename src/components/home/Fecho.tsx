@@ -15,9 +15,9 @@ export default function Fecho() {
         <section id="fecho" className="m-fecho">
             <div className="m-fecho-caixa">
                 <div className="m-fecho-cena rv" aria-hidden="true">
-                    <Image src="/m/arte-carro-limpo-1080-v1.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 1376px" loading="lazy" />
+                    <Image src="/m/arte-carro-limpo-1080-v1.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 700px" loading="lazy" />
                     {/* o mesmo carro, sujo, por cima: some para a direita quando a cena chega na tela */}
-                    <span className="m-suja"><span><Image src="/m/arte-carro-sujo-720-v1.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 720px" loading="lazy" /></span></span>
+                    <span className="m-suja"><span><Image src="/m/arte-carro-sujo-1080-v1.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 700px" loading="lazy" /></span></span>
                 </div>
                 <div className="m-fecho-texto">
                     <Titulo className="rv" texto={T.titulo} destaque={T.titulo_destaque} />

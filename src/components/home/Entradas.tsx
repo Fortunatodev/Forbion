@@ -48,6 +48,15 @@ export default function Entradas() {
         const nova = ANCORAS_ANTIGAS[window.location.hash];
         if (nova) window.location.replace(nova);
     }, []);
+    // A fila de momentos só é parada do teclado enquanto rola para o lado; no computador os quatro cabem na linha.
+    useEffect(() => {
+        const trilho = document.querySelector<HTMLElement>("[data-trilho]");
+        if (!trilho) return;
+        const ajusta = () => { if (trilho.scrollWidth > trilho.clientWidth + 1) trilho.tabIndex = 0; else trilho.removeAttribute("tabindex"); };
+        const ro = new ResizeObserver(ajusta);
+        ro.observe(trilho);
+        return () => ro.disconnect();
+    }, []);
     useEfeitoDeTela(() => {
         if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const raiz = document.documentElement;

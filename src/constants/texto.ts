@@ -1,4 +1,4 @@
-// GERADO por scripts/gerar-conteudo.mjs a partir de entrega/texto.json (versão v2 · 25/12/2026 (rodada 2: destaques de título)). Não editar à mão: mude a fonte e gere de novo.
+// GERADO por scripts/gerar-conteudo.mjs a partir de entrega/texto.json (versão v3 · 26/12/2026 (rodada 3: vistoria com antes e depois, ressalva da planilha ao lado do número, menos repetição)). Não editar à mão: mude a fonte e gere de novo.
 export const TEXTO = {
   "metadados": {
     "title": "Forbion | Sistema de Gestão para Estética Automotiva",
@@ -92,9 +92,9 @@ export const TEXTO = {
       "alt": "Gravação de tela: agendamento criado a partir da placa do carro.",
       "marcos_s": [
         0,
-        3.8,
-        6.9,
-        11
+        4.9,
+        7.1,
+        11.5
       ],
       "titulo_destaque": "e a ficha dele aparece.",
       "apoio_destaque": [
@@ -105,7 +105,7 @@ export const TEXTO = {
       "id": "numeros",
       "sobretitulo": "Uma estética de verdade, sem o nome",
       "titulo": "O que uma estética já registrou na Forbion.",
-      "apoio": "O nome fica guardado porque o dado é dela.",
+      "apoio": "O nome fica guardado porque o dado é dela. A conta inclui as comandas que ela trouxe da planilha antiga.",
       "itens": [
         "comandas_uma_loja",
         "ritmo_mensal",
@@ -118,7 +118,7 @@ export const TEXTO = {
       ],
       "data": "Números de 25/12/2026.",
       "nota_titulo": "Como contamos",
-      "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Cerca de um terço das comandas dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste. O nome fica guardado porque o dado é do cliente.",
+      "nota": "Lemos esses números no próprio sistema em 25/12/2026. Entram as quatro estéticas de clientes que têm comanda registrada, e uma delas responde por quase tudo. Cerca de um terço das comandas dessa loja veio da planilha que ela usava antes. Ficaram de fora a loja do dono da Forbion, a de demonstração e as que estão em teste.",
       "botoes": [],
       "titulo_destaque": "na Forbion."
     },
@@ -130,23 +130,23 @@ export const TEXTO = {
       "itens": [
         {
           "titulo": "O cliente agenda sozinho.",
-          "texto": "Sua loja ganha um link com os serviços, os preços e os horários livres. O cliente escolhe e o pedido entra na sua agenda.",
-          "midia": "loja-v1 (celular)"
+          "texto": "Sua loja ganha um link com serviços, preços e horários livres. O pedido entra na sua agenda.",
+          "midia": "loja-v2 (celular)"
         },
         {
           "titulo": "A agenda mostra as vagas.",
-          "texto": "Você vê quantas vagas livres tem em cada dia. Na hora de marcar, você vê quais horários já lotaram. Dá para ver a semana inteira de uma vez.",
-          "midia": "agenda-v1 (celular) + pc-agenda (computador)"
+          "texto": "Você vê quantas vagas livres tem em cada dia da semana e quais horários já lotaram.",
+          "midia": "agenda-v2 (celular) + pc-agenda (computador)"
         },
         {
           "titulo": "O pátio mostra cada carro.",
-          "texto": "Na fila, no pátio ou pronto. Você vê a etapa de cada carro e avisa o cliente quando terminar, com a mensagem já escrita.",
-          "midia": "etapa-v1 (celular) + pc-patio (computador)"
+          "texto": "Na fila, no pátio ou pronto. Quando termina, você avisa o cliente com a mensagem já escrita.",
+          "midia": "etapa-v2 (celular) + pc-patio (computador)"
         },
         {
           "titulo": "O dia fecha com a conta feita.",
-          "texto": "O Início mostra quanto entrou hoje, o que falta receber e o que precisa de você. As comandas do dia ficam em uma lista só.",
-          "midia": "inicio-v1 (celular) + pc-inicio e pc-comandas (computador)"
+          "texto": "O Início mostra quanto entrou hoje, o que falta receber e o que precisa de você.",
+          "midia": "inicio-v2 (celular) + pc-inicio e pc-comandas (computador)"
         }
       ],
       "botoes": [],
@@ -161,7 +161,7 @@ export const TEXTO = {
       "id": "planos",
       "sobretitulo": "Planos",
       "titulo": "Dois planos mensais, sem fidelidade.",
-      "apoio": "O Pro acrescenta relatórios, vistoria, orçamentos, plano mensal para o seu cliente e a lista de quem chamar de volta.",
+      "apoio": "O Pro acrescenta relatórios, vistoria, orçamentos, mensalidade para o seu cliente e a lista de quem chamar de volta.",
       "planos": [
         {
           "nome": "Essencial",
@@ -194,7 +194,7 @@ export const TEXTO = {
             "Relatórios de faturamento, serviços e horários de pico",
             "Vistoria com fotos na entrada e na saída",
             "Orçamentos enviados pelo WhatsApp",
-            "Plano mensal para o seu cliente, com a conta dos usos e o seu link de pagamento",
+            "Mensalidade para o seu cliente, com a conta dos usos e o seu link de pagamento",
             "Lista de quem chamar de volta: retorno, garantia e quem sumiu"
           ],
           "botao": {
@@ -206,12 +206,12 @@ export const TEXTO = {
           "selo": "Mais completo"
         }
       ],
-      "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa.",
+      "nota": "Você cancela pelo WhatsApp quando quiser, sem multa.",
       "so_no_pro": {
         "sobretitulo": "Só no Pro",
         "titulo": "A lista de quem sumiu.",
-        "texto": "Cliente atendido nos últimos seis meses que passa de quinze dias sem voltar entra sozinho na lista de quem chamar. A mensagem já vem escrita e você envia do seu WhatsApp.",
-        "midia": "sumiu-v1 (celular)",
+        "texto": "Quem foi atendido nos últimos seis meses e passa de quinze dias sem voltar entra sozinho na lista. A mensagem já vem escrita e você envia do seu WhatsApp.",
+        "midia": "sumiu-v2 (celular)",
         "alt": "Gravação de tela: lista de clientes a recuperar e a mensagem pronta.",
         "titulo_destaque": "quem sumiu."
       },
@@ -226,7 +226,18 @@ export const TEXTO = {
       "titulo_destaque": "sem fidelidade.",
       "apoio_destaque": [
         "relatórios, vistoria, orçamentos"
-      ]
+      ],
+      "vistoria": {
+        "sobretitulo": "Também no Pro",
+        "titulo": "Vistoria com foto na entrada e na saída.",
+        "titulo_destaque": "na entrada e na saída.",
+        "texto": "Você registra como o carro chegou e como saiu.",
+        "antes": "Entrada",
+        "depois": "Saída",
+        "controle": "Arraste para comparar o carro na entrada e na saída",
+        "alt": "O mesmo carro azul em um estúdio: coberto de barro na entrada, limpo e brilhando na saída.",
+        "nota": "Imagem ilustrativa."
+      }
     },
     "depois": {
       "id": "depois",
@@ -245,8 +256,15 @@ export const TEXTO = {
           "tipo": "secundario"
         }
       ],
-      "nota": "Travou em algum passo? Chame no WhatsApp (47) 9120-6366.",
-      "titulo_destaque": "depois que você assina."
+      "nota": "Travou em algum passo?",
+      "titulo_destaque": "depois que você assina.",
+      "cenas": {
+        "plano": "Essencial",
+        "preco": "R$ 79",
+        "pago": "Pagamento aprovado",
+        "de": "Forbion",
+        "assunto": "Seu login chegou"
+      }
     },
     "quem": {
       "id": "quem",
@@ -325,8 +343,14 @@ export const TEXTO = {
           "resposta": "Com você. Se cancelar, você pode pedir uma cópia ou a exclusão dos dados pelo e-mail contato@forbion.digital."
         }
       ],
-      "botoes": [],
-      "nota": "",
+      "botoes": [
+        {
+          "rotulo": "Perguntar no WhatsApp",
+          "destino": "https://wa.me/554791206366?text=Vi%20o%20site%20da%20Forbion%20e%20quero%20tirar%20uma%20d%C3%BAvida.",
+          "tipo": "secundario"
+        }
+      ],
+      "nota": "Ficou com outra dúvida?",
       "titulo_destaque": "antes de assinar."
     },
     "fecho": {
@@ -352,8 +376,8 @@ export const TEXTO = {
           "tipo": "link"
         }
       ],
-      "nota": "Mensal, sem fidelidade. Você cancela pelo WhatsApp quando quiser, sem multa.",
-      "titulo_destaque": "com R$ 79 por mês.",
+      "nota": "Mensal, sem fidelidade.",
+      "titulo_destaque": "Comece hoje com",
       "apoio_destaque": [
         "recebe o login por e-mail"
       ]

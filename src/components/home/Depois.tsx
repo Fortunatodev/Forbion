@@ -1,15 +1,20 @@
-import { MessageCircleIcon } from "lucide-react";
+import Image from "next/image";
+import { BadgeCheckIcon, MailIcon, MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
-import { Titulo } from "./Titulo";
+import { Titulo, inteira } from "./Titulo";
 
 const T = TEXTO.secoes.depois;
+const C = T.cenas;
 
-/** «e-mail» não parte em duas linhas no hífen (a fonte não tem o hífen que não quebra, então é por estilo). */
-function inteira(texto: string) {
-    const partes = texto.split("e-mail");
-    return partes.map((parte, i) => (
-        <span key={i} style={{ display: "contents" }}>{parte}{i < partes.length - 1 ? <span style={{ whiteSpace: "nowrap" }}>e-mail</span> : null}</span>
-    ));
+/** Uma cena pequena por passo (pagamento, e-mail, sistema aberto). É ilustração: o texto do passo diz tudo sozinho. */
+function Cena({ i }: { i: number }) {
+    if (i === 0) return (
+        <span className="m-cena-bilhete"><small>{C.plano}</small><b>{C.preco}</b><em><BadgeCheckIcon size={16} strokeWidth={2.2} />{C.pago}</em></span>
+    );
+    if (i === 1) return (
+        <span className="m-cena-email"><i><MailIcon size={18} strokeWidth={2} /></i><span><small>{C.de}</small><b>{C.assunto}</b></span></span>
+    );
+    return <span className="m-cena-tela"><Image src="/m/inicio-v2.webp" alt="" fill sizes="240px" loading="lazy" /></span>;
 }
 
 /** Depois de assinar: três passos reais, na ordem (por isso são numerados), e o WhatsApp para quem travar. */
@@ -22,7 +27,12 @@ export default function Depois() {
                 <Titulo className="rv" atraso={60} texto={T.titulo} destaque={T.titulo_destaque} />
             </header>
             <ol className="m-trilha">
-                {T.itens.map((passo, i) => <li key={passo} className="rv" style={{ ["--d" as string]: i * 110 }}><span>{inteira(passo)}</span></li>)}
+                {T.itens.map((passo, i) => (
+                    <li key={passo} className="rv" style={{ ["--d" as string]: i * 110 }}>
+                        <span className="m-cena" aria-hidden="true"><Cena i={i} /></span>
+                        <span data-passo-texto>{inteira(passo)}</span>
+                    </li>
+                ))}
             </ol>
             <div className="m-depois-pe rv">
                 <p className="m-apoio">{T.nota}</p>

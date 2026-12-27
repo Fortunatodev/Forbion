@@ -23,7 +23,7 @@ export default function Placa() {
                 <p className="m-apoio rv" style={{ ["--d" as string]: 180 }}><Realce texto={T.apoio} trechos={T.apoio_destaque} /></p>
             </div>
             <div className="m-placa-palco rv" style={{ ["--d" as string]: 120 }}>
-                <DemoVideo src="/m/placa-v1.mp4" poster="/m/placa-v1.webp" alt={T.alt}
+                <DemoVideo src="/m/placa-v2.mp4" poster="/m/placa-v2.webp" alt={T.alt}
                     rotuloTocar={I.tocar} rotuloPausar={I.pausar} marcos={T.marcos_s} tamanhos="(max-width: 1023px) 62vw, 300px" />
             </div>
             <ol className="m-passos rv" style={{ ["--d" as string]: 200 }}>

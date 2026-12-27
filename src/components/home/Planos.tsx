@@ -2,6 +2,7 @@ import { CheckIcon, MessageCircleIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { archivoTitulo } from "@/constants/fonts";
 import { BotaoAssinar } from "./BotaoAssinar";
+import { Comparador } from "./Comparador";
 import { DemoVideo } from "./DemoVideo";
 import { Realce, Titulo } from "./Titulo";
 
@@ -13,7 +14,7 @@ const FONTE_PELO = `800 64px ${archivoTitulo.style.fontFamily.split(",")[0]}`;
 /** «R$ 79» com o cifrão menor que o número. O texto continua o mesmo, letra por letra. */
 function Preco({ valor }: { valor: string }) {
     const m = valor.match(/^(R\$)(\s)(.+)$/);
-    return m ? <b><small>{m[1]}</small>{m[2]}{m[3]}</b> : <b>{valor}</b>;
+    return m ? <b><small>{m[1]}{m[2]}</small>{m[3]}</b> : <b>{valor}</b>;
 }
 
 /**
@@ -24,6 +25,7 @@ function Preco({ valor }: { valor: string }) {
 export default function Planos() {
     const ajuda = T.botoes[0];
     const pro = T.so_no_pro;
+    const vis = T.vistoria;
     return (
         <section id="planos" className="m-secao m-planos">
             <header className="m-cabeca">
@@ -62,6 +64,7 @@ export default function Planos() {
                     {ajuda.rotulo}
                 </a>
             </div>
+            <div className="m-pro-grade">
             <div className="m-so-pro rv">
                 <div className="m-so-pro-texto">
                     <p className="m-rotulo">{pro.sobretitulo}</p>
@@ -69,9 +72,22 @@ export default function Planos() {
                     <p className="m-apoio">{pro.texto}</p>
                 </div>
                 <div className="m-so-pro-palco">
-                    <DemoVideo botaoFora src="/m/sumiu-v1.mp4" poster="/m/sumiu-v1.webp" alt={pro.alt}
-                        rotuloTocar={I.tocar} rotuloPausar={I.pausar} tamanhos="(max-width: 1023px) 232px, 230px" />
+                    <DemoVideo botaoFora src="/m/sumiu-v2.mp4" poster="/m/sumiu-v2.webp" alt={pro.alt}
+                        rotuloTocar={I.tocar} rotuloPausar={I.pausar} tamanhos="(max-width: 1023px) 232px, 260px" />
                 </div>
+            </div>
+            <div className="m-so-pro m-vistoria rv" style={{ ["--d" as string]: 120 }}>
+                <div className="m-so-pro-texto">
+                    <p className="m-rotulo">{vis.sobretitulo}</p>
+                    <Titulo como="h3" texto={vis.titulo} destaque={vis.titulo_destaque} />
+                    <p className="m-apoio">{vis.texto}</p>
+                </div>
+                <div className="m-vistoria-palco">
+                    <Comparador antes="/m/arte-vistoria-entrada-v1.webp" depois="/m/arte-vistoria-saida-v1.webp"
+                        rotuloAntes={vis.antes} rotuloDepois={vis.depois} controle={vis.controle} alt={vis.alt} />
+                    <p className="m-nota">{vis.nota}</p>
+                </div>
+            </div>
             </div>
         </section>
     );

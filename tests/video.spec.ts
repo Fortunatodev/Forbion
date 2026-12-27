@@ -14,9 +14,9 @@ test("o vídeo só pede o arquivo quando entra na tela", async ({ page }) => {
   const video = page.locator("#placa video");
   await expect(video).toHaveCount(1);
   expect(await video.getAttribute("src")).toBeNull();
-  expect(pedidos.filter((p) => p.includes("placa-v1"))).toEqual([]);
+  expect(pedidos.filter((p) => p.includes("placa-v2"))).toEqual([]);
   await video.scrollIntoViewIfNeeded();
-  await expect(video).toHaveAttribute("src", /placa-v1\.mp4$/);
+  await expect(video).toHaveAttribute("src", /placa-v2\.mp4$/);
   await expect(video).toHaveJSProperty("muted", true);
   expect(await video.getAttribute("playsinline")).not.toBeNull();
 });
@@ -31,7 +31,8 @@ test("nenhum vídeo tem áudio nem autoplay no HTML, e todo vídeo tem um botão
     const b = botoes.nth(i);
     // no meio da tela, longe do menu e da barra fixa (que são fixos e cobririam a borda)
     await b.evaluate((el) => el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" }));
-    await page.waitForTimeout(250);
+    // a medida é do botão parado: espera a entrada do bloco terminar (com a máquina cheia ela começa atrasada)
+    await expect.poll(() => b.evaluate((el) => { const c = el.closest(".rv"); return !c || (c.classList.contains("visto") && c.getAnimations().length === 0); })).toBe(true);
     await expect(b, `botão do vídeo ${i + 1}`).toBeVisible();
     // «visível» não basta: o botão pode estar atrás de um corte. O ponto do meio tem de ser o próprio botão.
     const alcanca = await b.evaluate((el) => {
@@ -39,9 +40,9 @@ test("nenhum vídeo tem áudio nem autoplay no HTML, e todo vídeo tem um botão
       const alvo = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       let o = 1;
       for (let e: Element | null = el; e; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
-      return { noPonto: !!alvo && (alvo === el || el.contains(alvo)), opacidade: o, altura: (el as HTMLElement).offsetHeight };   // altura de layout: a entrada do bloco usa escala
+      return { quem: alvo ? `${alvo.tagName}.${alvo.className}` : "nada", ponto: [r.left, r.top, innerHeight], noPonto: !!alvo && (alvo === el || el.contains(alvo)), opacidade: o, altura: (el as HTMLElement).offsetHeight };   // altura de layout: a entrada do bloco usa escala
     });
-    expect(alcanca.noPonto, `botão do vídeo ${i + 1} no ponto do meio`).toBe(true);
+    expect(alcanca.noPonto, `botão do vídeo ${i + 1} no ponto do meio (${alcanca.quem} em ${alcanca.ponto})`).toBe(true);
     expect(alcanca.altura, `altura do botão ${i + 1}`).toBeGreaterThanOrEqual(44);
   }
   // o nome de cada botão diz qual vídeo ele toca
