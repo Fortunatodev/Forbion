@@ -1,9 +1,10 @@
 import { Metadata } from "next";
+import { TEXTO } from "@/constants/texto";
 
 export const generateMetadata = ({
     title = `Forbion | Sistema de Gestão para Estética Automotiva`,
-    description = `Agenda online, planos de assinatura e relatórios para donos de estética automotiva e lavação. Organize sua operação e crie receita recorrente com o Forbion.`,
-    image = "https://www.forbion.digital/images/og-image.png",
+    description = TEXTO.metadados.description,
+    image = "/og-home-v1.png",
     icons = [
         {
             rel: "apple-touch-icon",
@@ -50,7 +51,7 @@ export const generateMetadata = ({
         siteName: "Forbion",
         locale: "pt_BR",
         type: "website",
-        images: image ? [{ url: image, width: 1200, height: 630, alt: "Forbion — gestão para estética automotiva" }] : undefined,
+        images: image ? [{ url: image, width: 1200, height: 630, alt: "Forbion, sistema para estética automotiva" }] : undefined,
     },
 
     twitter: {

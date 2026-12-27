@@ -5,7 +5,7 @@ import Wrapper from "../global/wrapper";
 // template + claim de que "estéticas em todo o Brasil já usam"). Sem inventar
 // cliente: selos de confiança VERDADEIROS, renderizados na hora (sem animação tardia).
 const TRUST = [
-    { icon: CalendarCheck, title: "7 dias grátis", desc: "Teste na sua operação antes de pagar." },
+    { icon: CalendarCheck, title: "Agenda pelo seu link", desc: "O cliente marca sozinho na sua loja online." },
     { icon: ShieldCheck, title: "Sem fidelidade", desc: "Cancele quando quiser, sem multa." },
     { icon: MessageCircle, title: "Suporte por WhatsApp", desc: "Gente de verdade pra te ajudar." },
     { icon: Car, title: "Feito pra estética automotiva", desc: "Não é sistema genérico adaptado." },

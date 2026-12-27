@@ -89,7 +89,7 @@ const Cta = () => {
                                 transition={{ duration: 0.6, delay: 0.4 }}
                                 className="text-base md:text-lg text-muted-foreground mt-6 max-w-2xl"
                             >
-                                Configure em menos de 15 minutos. <br /> Sem cartão de crédito para começar.
+                                Configure em menos de 15 minutos.
                             </motion.p>
 
                             <motion.div
@@ -100,13 +100,9 @@ const Cta = () => {
                                 whileHover={{ scale: 1.05 }}
                                 className="mt-6 flex flex-col sm:flex-row items-center gap-3"
                             >
-                                <Link
-                                    href={Routes.AppLogin}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
+                                <Link href="#planos">
                                     <Button size="lg" className="text-base w-full sm:w-auto">
-                                        Começar meu teste grátis
+                                        Assinar
                                     </Button>
                                 </Link>
                                 <Link

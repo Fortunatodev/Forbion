@@ -7,7 +7,6 @@ import {
     CalendarDays, Users, LayoutDashboard, Repeat, Tag, Settings, Bell,
     CircleDollarSign, Calendar, Crown, TrendingUp, UserPlus, Star, BarChart3
 } from 'lucide-react';
-import { Routes } from '@/constants';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { cn } from '@/utils';
@@ -138,8 +137,8 @@ const Hero = () => {
                     </p>
 
                     <div className={cn("flex items-center gap-4 flex-wrap justify-center mt-8")}>
-                        <Link href={Routes.AppLogin} target="_blank" rel="noopener noreferrer">
-                            <Button size="lg">Começar 7 dias grátis</Button>
+                        <Link href="#planos">
+                            <Button size="lg">Assinar</Button>
                         </Link>
                         <Link href="#como-funciona">
                             <Button size="lg" variant="outline">Como funciona?</Button>

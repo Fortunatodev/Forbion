@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import { generateMetadata } from "@/utils";
 
-export const metadata: Metadata = {
+export const metadata = generateMetadata({
     title: "Política de Privacidade · Forbion",
     description: "Política de Privacidade da plataforma Forbion para gestão de estéticas automotivas.",
-};
+    path: "/privacy",
+});
 
-const LAST_UPDATED = "24 de outubro de 2026";
+const LAST_UPDATED = "25 de dezembro de 2026";
 
 export default function PrivacyPage() {
     return (
         <div className="pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
             <header className="mb-12">
-                <h1 className="text-3xl md:text-5xl font-semibold tracking-tight font-heading mb-3">
+                <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading mb-3">
                     Política de Privacidade
                 </h1>
                 <p className="text-sm text-foreground/60">Última atualização: {LAST_UPDATED}</p>
@@ -91,8 +92,8 @@ export default function PrivacyPage() {
                                 myaccount.google.com/permissions
                             </a>
                             {" "}ou diretamente no botão &ldquo;Desconectar&rdquo; dentro da Plataforma.</li>
-                        <li><strong>CactoPay:</strong> dados de pagamento são processados diretamente pela
-                            CactoPay. A Forbion recebe apenas a confirmação de pagamento (sem dados de
+                        <li><strong>Cakto:</strong> dados de pagamento são processados diretamente pela
+                            Cakto. A Forbion recebe apenas a confirmação de pagamento (sem dados de
                             cartão).</li>
                         <li><strong>Resend:</strong> usamos para envio de e-mails transacionais
                             (lembretes, confirmações). Endereços de e-mail são compartilhados apenas para
@@ -118,7 +119,7 @@ export default function PrivacyPage() {
                             agendamentos, enviar notificações, gerar relatórios.</li>
                         <li><strong>Integração com Google Calendar:</strong> criar e gerenciar eventos no
                             seu calendário pessoal (apenas com sua autorização explícita).</li>
-                        <li><strong>Cobrança:</strong> processar assinaturas e pagamentos via CactoPay.</li>
+                        <li><strong>Cobrança:</strong> processar assinaturas e pagamentos via Cakto.</li>
                         <li><strong>Comunicação:</strong> enviar e-mails de confirmação, lembretes de
                             agendamento, atualizações da Plataforma.</li>
                         <li><strong>Suporte:</strong> responder dúvidas e resolver problemas técnicos.</li>
@@ -149,7 +150,7 @@ export default function PrivacyPage() {
                         <li><strong>Provedores de infraestrutura:</strong> Railway (hospedagem da API), Neon
                             (banco de dados PostgreSQL), Vercel (hospedagem do site).</li>
                         <li><strong>Provedores de integrações:</strong> Google (OAuth e Calendar API),
-                            CactoPay (pagamentos), Resend (e-mails), UploadThing (imagens), Meta Platforms
+                            Cakto (pagamentos), Resend (e-mails), UploadThing (imagens), Meta Platforms
                             (WhatsApp Business Platform).</li>
                         <li><strong>Provedores de inteligência artificial:</strong> processam o texto das
                             conversas de WhatsApp apenas para gerar a resposta do atendimento.</li>

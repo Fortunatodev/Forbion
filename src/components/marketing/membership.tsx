@@ -8,13 +8,9 @@ import { cn } from '@/utils';
 import NumberFlow from '@number-flow/react';
 import { ArrowRight, Check } from 'lucide-react';
 import { motion } from 'motion/react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
 
 const Membership = () => {
-  const [billingCycle, setBillingCycle] = useState<'mensal' | 'anual'>('mensal');
-
   return (
     <section id="planos" className="w-full py-16 lg:py-24 relative">
       <div className="hidden lg:block absolute -z-10 top-0 -left-1/4 size-1/3 bg-primary/10 rounded-full blur-[8rem]" />
@@ -42,66 +38,9 @@ const Membership = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Sem contrato longo. Cancele quando quiser. 7 dias grátis em qualquer plano.
+            Sem contrato longo. Cancele quando quiser.
           </motion.p>
 
-          <motion.div
-            className="flex items-center gap-3 mt-8 lg:mt-20 relative"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <span
-              role="button"
-              onClick={() => setBillingCycle('mensal')}
-              className={cn(
-                "text-sm font-medium transition-colors cursor-pointer",
-                billingCycle === 'mensal' ? 'text-primary' : 'text-muted-foreground'
-              )}
-            >
-              Mensal
-            </span>
-
-            <button
-              onClick={() => setBillingCycle(billingCycle === 'mensal' ? 'anual' : 'mensal')}
-              className={cn(
-                "relative w-10 h-6 rounded-full transition-colors cursor-pointer group",
-                "bg-foreground/10",
-              )}
-            >
-              <div
-                className={cn(
-                  "absolute top-0.5 left-0.5 size-5 rounded-full scale-90 shadow-[0_0_10px_rgba(0,85,255,0.8)] group-hover:scale-80 transition-all duration-300 bg-primary",
-                  billingCycle === 'anual' ? 'translate-x-4' : 'translate-x-0'
-                )}
-              />
-            </button>
-
-            <span
-              role="button"
-              onClick={() => setBillingCycle('anual')}
-              className={cn(
-                "text-sm font-medium transition-colors cursor-pointer",
-                billingCycle === 'anual' ? 'text-primary' : 'text-muted-foreground'
-              )}
-            >
-              Anual
-            </span>
-
-            <div className="hidden lg:flex absolute -top-18 -right-3/4 flex-col gap-2">
-              <span className="text-base text-muted-foreground font-handwriting">
-                7 dias grátis em qualquer plano
-              </span>
-              <Image
-                src="/icons/curved-arrow.svg"
-                alt="arrow"
-                width={50}
-                height={20}
-                className="w-10 h-auto opacity-70"
-              />
-            </div>
-          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12 max-w-5xl mx-auto">
@@ -150,19 +89,18 @@ const Membership = () => {
                   <div className="flex items-baseline w-full mt-4">
                     <span className="text-5xl font-semibold">R$</span>
                     <NumberFlow
-                      value={plan.price[billingCycle]}
+                      value={plan.price.mensal}
                       className="text-5xl font-semibold tracking-tight"
                       format={{ notation: 'standard' }}
                     />
                     <motion.span
-                      key={billingCycle}
                       initial={{ y: 20, opacity: 0, filter: 'blur(10px)' }}
                       animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                       exit={{ y: -20, opacity: 0, filter: 'blur(10px)' }}
                       transition={{ duration: 0.5, ease: 'easeOut' }}
                       className="text-muted-foreground text-sm ml-1"
                     >
-                      {billingCycle === 'mensal' ? '/mês' : '/ano'}
+                      /mês
                     </motion.span>
                   </div>
 

@@ -3,8 +3,7 @@ export const pricingPlans = [
     id: 1,
     name: "Essencial",
     price: {
-      mensal: 79,
-      anual: 790
+      mensal: 79
     },
     tagline: "Para tirar a oficina do caderno",
     description:
@@ -14,11 +13,11 @@ export const pricingPlans = [
       { text: "Loja pública de agendamento (seu link próprio)", highlighted: false },
       { text: "Cadastro de clientes e veículos", highlighted: false },
       { text: "Serviços com preço por porte de veículo", highlighted: false },
-      { text: "Pátio, estoque e orçamentos", highlighted: false },
+      { text: "Pátio e estoque", highlighted: false },
       { text: "Lembrete e confirmação por WhatsApp", highlighted: false },
     ],
     cta: {
-      text: "Começar 7 dias grátis",
+      text: "Assinar",
       href: "https://pay.cakto.com.br/3b4vdqb"
     },
     popular: false
@@ -27,8 +26,7 @@ export const pricingPlans = [
     id: 2,
     name: "Pro",
     price: {
-      mensal: 129,
-      anual: 1290
+      mensal: 129
     },
     tagline: "Para crescer com recorrência, dados e equipe",
     description:
@@ -42,19 +40,17 @@ export const pricingPlans = [
       { text: "Equipe com permissões + repasses/comissão", highlighted: true },
     ],
     cta: {
-      text: "Começar 7 dias grátis",
+      text: "Assinar",
       href: "https://pay.cakto.com.br/3c23rs8_764829"
     },
     popular: true,
-    badge: "MAIS ESCOLHIDO",
-    anualDiscount: "2 meses grátis no plano anual"
+    badge: "MAIS ESCOLHIDO"
   },
   {
     id: 3,
     name: "Premium",
     price: {
-      mensal: 179,
-      anual: 1790
+      mensal: 179
     },
     tagline: "Nota fiscal e nível premium — em breve",
     description:
@@ -87,7 +83,7 @@ export const agencyServices = [
     ],
     cta: {
       text: "Solicitar proposta",
-      href: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+quero+uma+landing+page+para+minha+est%C3%A9tica+automotiva."
+      href: "https://wa.me/554791206366?text=Ol%C3%A1%2C+quero+uma+landing+page+para+minha+est%C3%A9tica+automotiva."
     }
   },
   {
@@ -102,7 +98,7 @@ export const agencyServices = [
     ],
     cta: {
       text: "Solicitar proposta",
-      href: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+quero+um+site+completo+com+SEO+para+minha+est%C3%A9tica+automotiva."
+      href: "https://wa.me/554791206366?text=Ol%C3%A1%2C+quero+um+site+completo+com+SEO+para+minha+est%C3%A9tica+automotiva."
     }
   }
 ];
@@ -113,6 +109,6 @@ export const trustedCompanies = {
     "Além do sistema de gestão, criamos sites e landing pages com SEO para que sua estética seja encontrada no Google e converta visitantes em clientes.",
   cta: {
     text: "Falar com a Forbion sobre presença digital",
-    href: "https://wa.me/5547920025084?text=Ol%C3%A1%2C+quero+saber+sobre+sites+e+landing+pages+para+minha+est%C3%A9tica."
+    href: "https://wa.me/554791206366?text=Ol%C3%A1%2C+quero+saber+sobre+sites+e+landing+pages+para+minha+est%C3%A9tica."
   }
 };

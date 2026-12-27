@@ -1,41 +1,45 @@
-import Background from "@/components/global/background";
-import Difference from "@/components/marketing/difference";
-import Hero from "@/components/marketing/hero";
-import Socials from "@/components/marketing/socials";
-import ParaQuem from "@/components/marketing/para-quem";
-import Workflow from "@/components/marketing/workflow";
-import Capibilities from "@/components/marketing/capibilities";
-import RecorrenciaDestaque from "@/components/marketing/recorrencia-destaque";
-import Membership from "@/components/marketing/membership";
-import Faq from "@/components/marketing/faq";
-import Cta from "@/components/marketing/cta";
+import { archivo, archivoTitulo, mono } from "@/constants/fonts";
+import { TEXTO } from "@/constants/texto";
+import { generateMetadata } from "@/utils";
+import BarraFixa from "@/components/home/BarraFixa";
+import Depois from "@/components/home/Depois";
+import Dia from "@/components/home/Dia";
+import Entradas from "@/components/home/Entradas";
+import Fecho from "@/components/home/Fecho";
+import Felpudo from "@/components/home/Felpudo";
+import Numeros from "@/components/home/Numeros";
+import Perguntas from "@/components/home/Perguntas";
+import Placa from "@/components/home/Placa";
+import Planos from "@/components/home/Planos";
+import Quem from "@/components/home/Quem";
+import Topo from "@/components/home/Topo";
 
+export const metadata = generateMetadata({
+    title: TEXTO.metadados.title,
+    description: TEXTO.metadados.description,
+    image: "/og-home-v1.png",
+    path: "/",
+});
+
+// Home nova. A ordem das nove seções é a do ADR-008 e o teste tests/estrutura.spec.ts a confere contra texto.ts.
 const HomePage = () => {
     return (
-        <div className="w-full min-h-dvh pt-18">
-            <Background />
-            {/* 1. Hero */}
-            <Hero />
-            {/* 2. Social proof */}
-            <Socials />
-            {/* 3. Para Quem É */}
-            <ParaQuem />
-            {/* 4. Antes x Depois */}
-            <Difference />
-            {/* 5. Como Funciona */}
-            <Workflow />
-            {/* 6. Funcionalidades */}
-            <Capibilities />
-            {/* 7. Destaque Recorrência PRO */}
-            <RecorrenciaDestaque />
-            {/* 8. Planos */}
-            <Membership />
-            {/* 9. FAQ */}
-            <Faq />
-            {/* 11. CTA Final */}
-            <Cta />
+        <div className={`m m-home ${archivo.variable} ${archivoTitulo.variable} ${mono.variable}`}>
+            <Topo />
+            <Placa />
+            <Numeros />
+            <Dia />
+            <Planos />
+            <Depois />
+            <Quem />
+            <Perguntas />
+            <Fecho />
+            <BarraFixa />
+            {/* os fios do nome dos planos */}
+            <Felpudo />
+            <Entradas />
         </div>
-    )
+    );
 };
 
-export default HomePage
+export default HomePage;

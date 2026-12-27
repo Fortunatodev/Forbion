@@ -6,9 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-base: var(--font-base);
-  --font-heading: var(--font-heading);
-  --font-handwriting: var(--font-handwriting);
+  --font-base: var(--font-archivo), "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-titulo), var(--font-archivo), "Inter", system-ui, sans-serif;
+  --font-handwriting: var(--font-archivo), system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -113,13 +113,13 @@
  */
 
 .dark {
-  --background: #010104;
+  --background: #05060a; /* a noite do app (marca.css --m-noite) */
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #0055FF;
+  --primary: #1f6bff; /* o azul do app (marca.css --m-azul) */
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -132,7 +132,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: #0055FF;
+  --ring: #4a93ff;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -147,7 +147,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --radius: 0.625rem;
-  --cardbox: #111112;
+  --cardbox: #0e1118; /* o bloco do app (marca.css --m-bloco) */
 }
 
 ::-webkit-scrollbar {
@@ -157,8 +157,14 @@
 html,
 body {
   overscroll-behavior: none;
-  scroll-behavior: smooth;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* o menu é fixo: a seção chamada por âncora para abaixo dele */
+html { scroll-padding-top: 88px; }
 
 .button__flair {
   pointer-events: none;
