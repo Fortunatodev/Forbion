@@ -41,12 +41,24 @@ test("depois de assinar: os passos, na ordem, e o WhatsApp à vista", async ({ p
   await expect(page.locator("#depois")).toContainText(S.depois.nota);
 });
 
-test("quem está por trás: razão social, CNPJ, endereço, e-mail e os dois links legais", async ({ page }) => {
+test("quem está por trás: endereço, contato e os dois links legais; razão social e CNPJ ficam nos documentos", async ({ page }) => {
   await abre(page);
   const q = page.locator("#quem");
-  for (const dado of [OFERTA.empresa.razao, OFERTA.empresa.cnpj, OFERTA.empresa.email, OFERTA.empresa.endereco, OFERTA.whatsapp.visivel]) await expect(q).toContainText(dado);
+  for (const dado of [OFERTA.empresa.email, OFERTA.empresa.endereco, OFERTA.whatsapp.visivel]) await expect(q).toContainText(dado);
   await expect(q.locator('a[href="/terms"]')).toHaveCount(1);
   await expect(q.locator('a[href="/privacy"]')).toHaveCount(1);
+  await expect(q.locator("li")).toHaveCount(S.quem.itens.length);
+  await expect(q.locator("li svg")).toHaveCount(S.quem.itens.length);
+  // o HTML inteiro da home, com metadados e dados estruturados
+  const home = await page.content();
+  expect(home).not.toMatch(/fortuna company/i);
+  expect(home).not.toContain(OFERTA.empresa.cnpj);
+  for (const doc of ["/terms", "/privacy"]) {
+    await page.goto(doc);
+    const txt = await page.locator("main").innerText();
+    expect(txt).toContain(OFERTA.empresa.razao);
+    expect(txt).toContain(OFERTA.empresa.cnpj);
+  }
 });
 
 test("perguntas: todas no HTML, com a resposta, e os dados estruturados batem com elas", async ({ page }) => {

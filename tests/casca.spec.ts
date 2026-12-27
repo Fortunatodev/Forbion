@@ -19,8 +19,8 @@ for (const rota of ROTAS) {
         expect(await nav.locator(`a[href="/${TEXTO.navbar.assinar.destino}"]`).count()).toBeGreaterThanOrEqual(1);
         expect(await nav.locator(`a[href="${TEXTO.navbar.entrar.destino}"]`).count()).toBeGreaterThanOrEqual(1);
 
-        // rodapé: endereço, contato e os documentos. Razão social e CNPJ saíram do rodapé (ficam em «quem responde»
-        // na home e nos Termos); o teste de estrutura confere que continuam lá.
+        // rodapé: endereço, contato e os documentos. Razão social e CNPJ ficam nos Termos e na Privacidade;
+        // o teste de estrutura confere que continuam lá.
         const rodape = page.locator("footer");
         await expect(rodape).toHaveCount(1);
         const txt = await rodape.innerText();

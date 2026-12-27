@@ -165,7 +165,7 @@ test("sem JavaScript: planos, perguntas e dados da empresa estão no HTML", asyn
   await expect(page.locator(`#planos a[href="${OFERTA.essencial.link}"]`)).toBeVisible();
   await expect(page.locator(`#planos a[href="${OFERTA.pro.link}"]`)).toBeVisible();
   await expect(page.locator("#perguntas details")).toHaveCount(S.perguntas.itens.length);
-  await expect(page.locator("#quem")).toContainText(OFERTA.empresa.cnpj);
+  await expect(page.locator("#quem")).toContainText(OFERTA.empresa.email);
   await ctx.close();
 });
 

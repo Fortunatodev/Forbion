@@ -270,9 +270,8 @@ export const TEXTO = {
       "id": "quem",
       "sobretitulo": "Quem está por trás",
       "titulo": "Quem responde pela Forbion.",
-      "apoio": "A Forbion é um sistema da Fortuna Company, feito para estética automotiva.",
+      "apoio": "A Forbion é um sistema feito para estética automotiva.",
       "itens": [
-        "FORTUNA COMPANY LTDA · CNPJ 54.367.635/0001-50",
         "Av. Paulista, 777, 15º andar, conj. 15, sala 1084, Bela Vista, São Paulo/SP, CEP 01311-914",
         "contato@forbion.digital · WhatsApp (47) 9120-6366",
         "Suporte por WhatsApp e e-mail em dias úteis.",

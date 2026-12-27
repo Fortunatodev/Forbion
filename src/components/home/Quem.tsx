@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2Icon, HeadsetIcon, LockIcon, MailIcon, MapPinIcon } from "lucide-react";
+import { HeadsetIcon, LockIcon, MailIcon, MapPinIcon } from "lucide-react";
 import { TEXTO } from "@/constants/texto";
 import { OFERTA } from "@/constants/oferta";
 import { Realce, Titulo, inteira } from "./Titulo";
@@ -7,8 +7,8 @@ import Icons from "../global/icons";
 
 const T = TEXTO.secoes.quem;
 const WHATS = TEXTO.rodape.whatsapp.destino;
-// Um ícone por linha, na ordem do texto: empresa, endereço, contato, suporte, dados.
-const ICONES = [Building2Icon, MapPinIcon, MailIcon, HeadsetIcon, LockIcon];
+// Um ícone por linha, na ordem do texto: endereço, contato, suporte, dados.
+const ICONES = [MapPinIcon, MailIcon, HeadsetIcon, LockIcon];
 
 /** A linha de contato abre ao toque: o e-mail no programa de e-mail, o número no WhatsApp. As outras linhas ficam como texto. */
 function comToque(linha: string) {
@@ -24,7 +24,7 @@ function comToque(linha: string) {
     );
 }
 
-/** Quem está por trás: razão social, CNPJ, endereço e contato em texto (o robô lê, o cliente copia). */
+/** Quem está por trás: endereço e contato em texto (o robô lê, o cliente copia). Razão social e CNPJ ficam nos Termos e na Privacidade. */
 export default function Quem() {
     return (
         <section id="quem" className="m-secao m-quem">
@@ -37,7 +37,7 @@ export default function Quem() {
             <div className="m-ficha rv" style={{ ["--d" as string]: 120 }}>
                 <ul>
                     {T.itens.map((linha, i) => {
-                        const Icone = ICONES[i] ?? Building2Icon;
+                        const Icone = ICONES[i] ?? MapPinIcon;
                         return <li key={linha}><span className="m-circ" aria-hidden="true"><Icone size={18} strokeWidth={2} /></span><span>{comToque(linha)}</span></li>;
                     })}
                 </ul>
