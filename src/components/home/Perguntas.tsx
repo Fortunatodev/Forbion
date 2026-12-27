@@ -1,5 +1,6 @@
 import { TEXTO } from "@/constants/texto";
 import { MessageCircleIcon } from "lucide-react";
+import Image from "next/image";
 import { Titulo, inteira } from "./Titulo";
 
 const T = TEXTO.secoes.perguntas;
@@ -25,6 +26,9 @@ export default function Perguntas() {
                         <MessageCircleIcon size={18} strokeWidth={2} aria-hidden="true" />
                         {whats.rotulo}
                     </a>
+                    <div className="m-outra-aparelho" aria-hidden="true">
+                        <div className="m-aparelho"><div className="m-aparelho-tela"><Image src="/m/agenda-v2.webp" alt="" fill sizes="260px" /></div></div>
+                    </div>
                 </div>
             </header>
             <div className="m-lista-perguntas rv" style={{ ["--d" as string]: 120 }}>

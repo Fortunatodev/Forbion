@@ -102,6 +102,10 @@
 .m .m-pelo { position: relative; }
 canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;position:absolute}canvas.felpudo.aceso{opacity:1}@media (prefers-reduced-motion:no-preference){canvas.felpudo-vivo.aceso{animation:3.4s ease-in-out 1.2s infinite alternate cintila}}@keyframes cintila{0%{opacity:.1}to{opacity:1}}@media screen{.felpudo-ligado,.felpudo-ligado *{color:#0000!important;text-shadow:none!important}}@media print{canvas.felpudo{display:none}}
 
+/* a 16 px a letra apertada engolia o espaço entre as palavras (tela comum, 1×) */
+.m .m-assinar, .m .m-whats, .m .m-outra p, .m summary, .m .m-resposta { word-spacing: .12em; }
+.m .m-ficha, .m.m-rodape { word-spacing: .08em; }
+
 /* ── botão de compra (página Pro, .assinar; topo #146cff: contraste 4,55 com branco) ── */
 .m .m-assinar {
   position: relative; isolation: isolate;
@@ -236,7 +240,7 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 .m .m-so-computador { display: none; }
 /* celular: o aparelho sobe da base da caixa e aparece cortado, chamando a rolagem.
    O corte é do aparelho, não do palco: assim o botão de pausar, que é irmão dele, fica inteiro na parte já apagada. */
-.m .m-topo-palco { position: relative; display: flex; justify-content: center; height: 300px; margin-top: 22px; overflow: hidden; }
+.m .m-topo-palco { position: relative; display: flex; justify-content: center; height: 300px; margin-top: 22px; clip-path: inset(0 -120px); }   /* corta só embaixo: dos lados a luz se apaga sozinha */
 .m .m-topo-palco::before { content: ""; position: absolute; left: 50%; top: 8%; width: 130%; height: 120%; transform: translateX(-50%); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, #2f74ff73, #1f6bff26 55%, transparent 100%); }
 .m .m-topo-palco .m-aparelho {
   width: min(70vw, 280px); flex: none; align-self: flex-start;
@@ -440,7 +444,7 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 .m .m-registro { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .m .m-registro li { padding: 16px 16px 18px; color: var(--m-corpo); font-size: 14px; line-height: 1.4; overflow: hidden; }
 .m .m-registro .m-num-antes { display: block; color: var(--m-apagado); }
-.m .m-registro .m-num { display: block; margin: 8px 0 6px; font: 600 clamp(22px, 6.67vw, 26px)/1 var(--m-titulo); letter-spacing: -.05em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m .m-registro .m-num { display: block; margin: 8px 0 6px; font: 600 clamp(19px, 6.4vw, 26px)/1 var(--m-titulo); letter-spacing: -.05em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* cor com função: dinheiro registrado é verde, gente é azul */
 .m .m-reg-ico { width: 34px; height: 34px; margin-bottom: 14px; border-radius: 12px; display: grid; place-items: center; background: #ffffff0d; color: #a9c8ff; box-shadow: inset 0 0 0 1px #ffffff1f; }
 .m .m-registro li:has([data-prova="servicos_registrados"]) .m-reg-ico { background: #3ddc971f; color: var(--m-verde); box-shadow: inset 0 0 0 1px #3ddc9759; }
@@ -572,17 +576,22 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 /* vistoria: o mesmo carro na entrada e na saída, com a divisória que se arrasta */
 .m .m-vistoria { padding-bottom: 18px; align-content: space-between; background: radial-gradient(80% 60% at 0% 100%, #1f6bff40, transparent 70%), var(--m-cartao); }
 .m .m-vistoria-palco { width: 100%; display: grid; gap: 10px; }
-.m .m-comparador { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #0a0b0f; box-shadow: 0 0 0 1px #ffffff26, 0 30px 70px -34px #1f6bff; touch-action: pan-y; }
+.m .m-comparador { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #0a0b0f; box-shadow: 0 0 0 1px #ffffff26, 0 30px 70px -34px #1f6bff; touch-action: pan-y; cursor: ew-resize; user-select: none; }
 .m .m-comparador img { object-fit: cover; }
 .m .m-comp-antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
 .m .m-comp-selo { position: absolute; left: 12px; top: 12px; padding: 7px 12px; border-radius: 999px; background: #07080ccc; color: #fff; font: 600 13px/1 var(--m-texto); box-shadow: inset 0 0 0 1px #ffffff2e; pointer-events: none; }
+.m .m-comp-selo { transition: opacity .2s; }
+.m .m-comp-selo[data-some] { opacity: 0; }   /* o lado do selo já saiu da moldura */
 .m .m-comp-selo-fim { left: auto; right: 12px; background: #0058e0; box-shadow: inset 0 1px 0 #ffffff47; }
-.m .m-comp-linha { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 18px 2px #4a93ff; pointer-events: none; }
-.m .m-comp-linha i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 99px; display: grid; place-items: center; background: #fff; color: #0058e0; box-shadow: 0 0 0 5px #ffffff33, 0 10px 30px -6px #000; }
-.m .m-comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+/* a divisória é uma camada do tamanho da foto que desliza por transform: andar por `left` refazia o layout a cada quadro */
+.m .m-comp-linha { position: absolute; inset: 0; transform: translate3d(var(--p, 50%), 0, 0); pointer-events: none; }
+.m .m-comp-linha::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #fff; box-shadow: 0 0 18px 2px #4a93ff; }
+.m .m-comp-linha i { position: absolute; left: clamp(28px - var(--p, 50%), 0px, 100% - 28px - var(--p, 50%)); top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 99px; display: grid; place-items: center; background: #fff; color: #0058e0; box-shadow: 0 0 0 5px #ffffff33, 0 10px 30px -6px #000; }
+.m .m-comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .m .m-comparador:has(input:focus-visible) { outline: 2px solid var(--m-neon); outline-offset: 3px; }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .m .m-so-pro:not(.m-vistoria) { grid-template-columns: minmax(0, 1fr) 244px; gap: 32px; padding-inline: 30px; }
+  .m .m-so-pro:not(.m-vistoria) { grid-template-columns: minmax(0, 1fr) 244px; gap: 32px; padding-inline: 30px; align-items: center; }
+  .m .m-quem .m-cabeca { max-width: none; }
   .m .m-vistoria { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 30px; align-items: center; }
 }
 @media (min-width: 1024px) {
@@ -590,6 +599,10 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
   .m .m-planos-grade { max-width: none; }
   .m .m-so-pro { padding: 34px 36px 0; gap: 28px; }
   .m .m-so-pro.m-vistoria { padding-bottom: 24px; }
+  /* a foto ocupa o que sobra do cartão, que tem a altura do vizinho */
+  .m .m-vistoria { grid-template-rows: auto 1fr; align-items: stretch; }
+  .m .m-vistoria-palco { grid-template-rows: 1fr auto; }
+  .m .m-comparador { aspect-ratio: auto; height: 100%; min-height: 400px; }
   .m .m-so-pro-texto { gap: 14px; }
   .m .m-so-pro .m-apoio { font-size: 16px; max-width: 32em; }
   .m .m-so-pro-palco { width: 260px; height: 450px; }
@@ -619,6 +632,7 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 .m .m-cena-email small { display: block; font: 500 13px/1.3 var(--m-texto); color: #4b5563; }
 .m .m-cena-email b { font: 600 16px/1.3 var(--m-texto); }
 .m .m-cena-tela { position: absolute; left: 50%; top: 22px; width: 236px; height: 420px; margin-left: -118px; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 6px #1b1e26, 0 0 0 7px #ffffff2e, 0 20px 60px -10px #1f6bff; }
+@media (max-width: 767px) { .m .m-trilha li:last-child .m-cena { height: 212px; } }   /* até o valor de «Recebido hoje» */
 .m .m-cena-tela img { object-fit: cover; object-position: 0 0; }
 .m .m-depois-pe { margin-top: 22px; display: grid; gap: 14px; justify-items: start; }
 @media (min-width: 768px) {
@@ -668,11 +682,16 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 .m .m-lista-perguntas details[open] summary::after { transform: rotate(45deg); background-color: var(--m-azul); }
 .m .m-resposta { padding: 0 52px 20px 20px; color: var(--m-corpo); font-size: 15px; line-height: 1.6; max-width: 46em; }
 @media (min-width: 1024px) {
-  .m .m-perguntas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 72px; align-items: start; }
+  .m .m-perguntas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 72px; align-items: stretch; }
   .m .m-perguntas h2 { font-size: clamp(36px, 3vw, 42px); }
-  .m .m-lista-perguntas { margin-top: 0; }
-  .m .m-outra { display: grid; gap: 18px; justify-items: start; margin-top: 20px; padding: 28px; border-radius: 22px; background: radial-gradient(90% 100% at 100% 100%, #1f6bff59, transparent 70%), radial-gradient(#ffffff17 1px, transparent 1.4px) 0 0 / 20px 20px, var(--m-cartao); box-shadow: inset 0 0 0 1px #4a93ff40, inset 0 1px 0 #cfe1ff40; }
+  .m .m-lista-perguntas { margin-top: 0; align-content: start; }
+  .m .m-perguntas .m-cabeca { display: flex; flex-direction: column; }
+  .m .m-outra { position: relative; overflow: hidden; flex: 1; min-height: 340px; max-height: 500px; display: grid; gap: 18px; justify-items: start; align-content: start; margin-top: 28px; padding: 28px; border-radius: 22px; background: radial-gradient(90% 100% at 100% 100%, #1f6bff59, transparent 70%), radial-gradient(#ffffff17 1px, transparent 1.4px) 0 0 / 20px 20px, var(--m-cartao); box-shadow: inset 0 0 0 1px #4a93ff40, inset 0 1px 0 #cfe1ff40; }
   .m .m-outra p { font: 600 22px/1.2 var(--m-titulo); letter-spacing: -.03em; color: var(--m-t1); }
+  /* a agenda da loja sai do pé do cartão: ocupa a altura da lista ao lado */
+  .m .m-outra-aparelho { position: absolute; right: 50px; top: 150px; width: 232px; transform: rotate(-5deg); transform-origin: 50% 0; }
+  .m .m-outra-aparelho::before { content: ""; position: absolute; inset: 0 -70% 0; background: radial-gradient(closest-side, #1f6bff73, transparent); }
+  .m .m-outra-aparelho .m-aparelho { position: relative; width: 100%; }
 }
 
 /* ═════════════ FECHO ═════════════
@@ -845,6 +864,13 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
   html.js-ok .m .rv, html.js-ok .m .rv .pv > span, html.js-ok .m .rv .m-dez i { opacity: 1 !important; transform: none !important; }
   .m .m-suja { display: none !important; }
 }
+
+/* ── fundo das páginas internas: a luz e a malha do topo da home, atrás do título ── */
+.p-interna { position: relative; isolation: isolate; overflow-x: clip; }
+.p-interna::before, .p-interna::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 620px; z-index: -1; pointer-events: none; }
+.p-interna::before { background: radial-gradient(60% 70% at 50% 0%, #2f74ff80, #1f6bff2e 46%, transparent 76%), radial-gradient(30% 46% at 78% 6%, #9cc2ff33, transparent 72%); }
+.p-interna::after { opacity: .7; background: url("/m/malha-v1.svg") 50% 0 / 640px auto; -webkit-mask-image: radial-gradient(70% 90% at 50% 0%, #000, transparent 90%); mask-image: radial-gradient(70% 90% at 50% 0%, #000, transparent 90%); }
+@media print { .p-interna::before, .p-interna::after { display: none; } }
 
 /* ── título principal das páginas internas (SEO, blog, termos) ──
    A mesma letra dos títulos da home, para o site inteiro ter uma letra de título só. Fica fora do «.m» porque essas

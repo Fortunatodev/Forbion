@@ -92,9 +92,9 @@ export const TEXTO = {
       "alt": "Gravação de tela: agendamento criado a partir da placa do carro.",
       "marcos_s": [
         0,
-        4.9,
-        7.1,
-        11.5
+        4.7,
+        6.9,
+        11.3
       ],
       "titulo_destaque": "e a ficha dele aparece.",
       "apoio_destaque": [
@@ -125,7 +125,7 @@ export const TEXTO = {
     "dia": {
       "id": "dia",
       "sobretitulo": "No celular e no computador",
-      "titulo": "Um dia de loja, do agendamento ao pagamento.",
+      "titulo": "Um dia de loja, do agendamento ao caixa.",
       "apoio": "Agenda, link da loja, pátio e comandas estão no plano Essencial.",
       "itens": [
         {
@@ -144,7 +144,7 @@ export const TEXTO = {
           "midia": "etapa-v2 (celular) + pc-patio (computador)"
         },
         {
-          "titulo": "O dia fecha com a conta feita.",
+          "titulo": "A conta do dia fica à vista.",
           "texto": "O Início mostra quanto entrou hoje, o que falta receber e o que precisa de você.",
           "midia": "inicio-v2 (celular) + pc-inicio e pc-comandas (computador)"
         }
@@ -152,7 +152,7 @@ export const TEXTO = {
       "botoes": [],
       "nota": "Telas com dados de exemplo, em uma loja com o plano Pro. Vistoria, orçamentos e relatórios são do Pro.",
       "alt_computador": "Tela Pátio da Forbion no computador, com os carros em três colunas.",
-      "titulo_destaque": "do agendamento ao pagamento.",
+      "titulo_destaque": "do agendamento ao caixa.",
       "apoio_destaque": [
         "plano Essencial"
       ]
@@ -280,7 +280,7 @@ export const TEXTO = {
       ],
       "botoes": [
         {
-          "rotulo": "Termos de Uso",
+          "rotulo": "Termos de Serviço",
           "destino": "/terms",
           "tipo": "link"
         },
@@ -390,7 +390,7 @@ export const TEXTO = {
     ],
     "links": [
       {
-        "rotulo": "Termos de Uso",
+        "rotulo": "Termos de Serviço",
         "destino": "/terms"
       },
       {

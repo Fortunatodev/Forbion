@@ -73,6 +73,7 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
         if (!v) return;
         // Com «reduzir movimento» nada toca sozinho, mas o observador existe: vídeo tocado pelo botão pausa ao sair da tela.
         const sozinho = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let espera = 0;
         const aoReceberAVez = () => { if (sozinho && !pausadoPelaPessoa.current) { v.currentTime = 0; tocar(); } };
         v.addEventListener("m-toca", aoReceberAVez);
         const io = new IntersectionObserver(
@@ -85,13 +86,20 @@ export function DemoVideo({ src, poster, alt, rotuloTocar, rotuloPausar, marcos,
                     return;
                 }
                 v.dataset.naTela = "1";
-                const outroTocando = osDaFila().some((o) => o !== v && !o.paused && !o.ended);
-                if (sozinho && !pausadoPelaPessoa.current && !outroTocando) tocar();
+                if (!sozinho) return;
+                if (!fila) { if (!pausadoPelaPessoa.current) tocar(); return; }
+                // espera os vizinhos chegarem e dá a vez ao primeiro da fila que está na tela
+                window.clearTimeout(espera);
+                espera = window.setTimeout(() => {
+                    const todos = osDaFila();
+                    if (todos.some((o) => !o.paused && !o.ended)) return;
+                    todos.find((o) => o.dataset.naTela === "1" && o.dataset.pausado !== "1")?.dispatchEvent(new Event("m-toca"));
+                }, 450);
             },
             { threshold: 0.35 },
         );
         io.observe(v);
-        return () => { io.disconnect(); v.removeEventListener("m-toca", aoReceberAVez); };
+        return () => { io.disconnect(); window.clearTimeout(espera); v.removeEventListener("m-toca", aoReceberAVez); };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [src]);
 

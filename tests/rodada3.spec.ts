@@ -75,3 +75,37 @@ test("a divisória da vistoria anda com o teclado e com o ponteiro", async ({ pa
   await page.mouse.click(c.x + c.width * 0.8, c.y + c.height / 2);
   await expect.poll(corte).toBeGreaterThan(70);
 });
+
+test("rolar a página com o dedo sobre a vistoria não mexe na divisória; arrastar para o lado mexe", async ({ page, context }, info) => {
+  test.skip(info.project.name !== "celular", "gesto de toque");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await abre(page);
+  const caixa = page.locator(".m-comparador");
+  const corte = () => caixa.evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue("--p")));
+  await caixa.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  const cdp = await context.newCDPSession(page);
+  const arrasta = async (dx: number, dy: number) => {
+    const c = (await caixa.boundingBox())!, x = c.x + c.width * 0.75, y = c.y + c.height * 0.6;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 12; i++) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + (dx * i) / 12, y: y + (dy * i) / 12 }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(300);
+  };
+  const antes = await page.evaluate(() => scrollY);
+  await arrasta(8, -140);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(antes + 60);   // a página rolou mesmo
+  expect(await corte()).toBe(50);
+  await arrasta(-160, 4);
+  expect(await corte()).toBeLessThan(45);
+});
+
+test("no computador a fila do dia começa pelo primeiro vídeo", async ({ page }, info) => {
+  test.skip(info.project.name !== "computador", "no celular a fila mostra um por vez");
+  await abre(page);
+  await page.locator("[data-trilho]").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  const tocando = () => page.$$eval('video[data-fila="dia"]', (v) => v.map((x) => !(x as HTMLVideoElement).paused).indexOf(true));
+  await expect.poll(tocando, { timeout: 8000 }).toBe(0);
+});
