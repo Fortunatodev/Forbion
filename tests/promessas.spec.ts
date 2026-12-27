@@ -1,13 +1,19 @@
 import { test, expect } from "@playwright/test";
+import { TEXTO } from "../src/constants/texto";
 
 // Nenhuma das páginas do sitemap promete o que a Forbion não vende: teste grátis, plano anual ou Premium,
 // leitura de placa por câmera, coisa «em breve». O teste da home olha só a home; este olha todas.
+// Exceção: o teste por pedido, liberado pelo dono em 27/12. Só as frases exatas dele, e só na home, saem da conta.
 // Os padrões são de oferta, e não palavras soltas: os artigos falam de «reajuste anual» e «detailing premium».
 const PROMESSAS = [
   /gr[áa]tis/i, /sem cart[ãa]o/i, /179/, /em breve/i, /escane/i,
   /plano (anual|premium)/i, /premium a r\$/i, /teste (de )?\d+ dias/i, /\d+ dias de teste/i,
 ];
-const texto = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const DO_TESTE: string[] = [
+  ...Object.values(TEXTO.secoes.planos.teste),
+  TEXTO.secoes.perguntas.itens.find((i) => i.pergunta === "Posso testar antes de assinar?")!.resposta,
+];
+const texto = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/ ([:.,?!])/g, "$1");
 
 test("nenhuma página do sitemap traz promessa que a oferta não cumpre", async ({ request }, info) => {
   test.skip(info.project.name !== "computador", "o HTML é o mesmo nos dois tamanhos");
@@ -19,7 +25,8 @@ test("nenhuma página do sitemap traz promessa que a oferta não cumpre", async 
   for (const r of rotas) {
     const resposta = await request.get(r);
     expect(resposta.status(), r).toBe(200);
-    const t = texto(await resposta.text());
+    let t = texto(await resposta.text());
+    if (r === "/") for (const f of DO_TESTE) t = t.replace(f, " ");
     for (const p of PROMESSAS) {
       const m = t.match(p);
       if (m) achados.push(`${r}: «${t.slice(Math.max(0, m.index! - 50), m.index! + 50)}»`);

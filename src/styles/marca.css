@@ -556,6 +556,32 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 .m .m-plano-pro li svg { color: #fff; background: var(--m-azul); box-shadow: 0 0 12px #1f6bffb3; }
 .m .m-plano .m-assinar { align-self: end; }
 .m .m-planos-pe { margin: 20px auto 0; display: grid; gap: 12px; justify-items: center; text-align: center; max-width: 940px; }
+/* pedido de teste: faixa com luz própria logo abaixo dos dois planos */
+.m .m-teste { position: relative; margin: 26px auto 0; max-width: 940px; display: grid; gap: 20px; padding: 26px 22px 22px; border-radius: 22px; overflow: hidden; scroll-margin-top: 96px;
+  background: radial-gradient(90% 120% at 0% 0%, #1f6bff47, transparent 62%), radial-gradient(70% 90% at 100% 100%, #0066ff2e, transparent 70%), var(--m-cartao); box-shadow: inset 0 0 0 1px var(--m-fio); }
+.m .m-teste > * { position: relative; min-width: 0; }
+.m .m-teste > .m-facho { position: absolute; }
+.m .m-teste-texto { display: grid; gap: 10px; align-content: start; }
+.m .m-teste-texto .m-apoio { font-size: 15px; }
+/* aqui a oferta está no fim da frase: os dois tons trocam de lugar */
+.m .m-teste h3 { color: var(--m-t2); }
+.m .m-teste h3 .m-t2 { color: var(--m-t1); }
+.m .m-teste-form { display: grid; gap: 14px; }
+.m .m-campo { display: grid; gap: 7px; }
+.m .m-campo label { color: var(--m-t1); font-size: 14px; font-weight: 500; line-height: 1.3; }
+.m .m-campo input { width: 100%; min-height: 52px; padding: 0 16px; border: 0; border-radius: 12px; background: #05060ab3; color: var(--m-t1); font: 500 16px/1.2 var(--m-texto); box-shadow: inset 0 0 0 1px #ffffff40; transition: box-shadow .2s; }
+.m .m-campo input::placeholder { color: var(--m-apagado); opacity: 1; font-weight: 400; }
+.m .m-campo input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--m-neon), 0 0 22px -4px #1f6bffb3; }
+.m .m-campo input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff7b7b; }
+.m .m-campo-erro { color: #ff9c9c; font-size: 14px; line-height: 1.4; }
+.m .m-isca { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.m .m-teste-form .m-assinar:disabled { opacity: .7; cursor: progress; }
+.m .m-teste-form .m-nota a { color: #9cc0ff; text-decoration: underline; text-underline-offset: 3px; }
+.m .m-teste-recebido { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; align-self: center; color: var(--m-corpo); font-size: 16px; line-height: 1.55; outline: none; }
+.m .m-teste-recebido b { color: var(--m-t1); font-weight: 600; overflow-wrap: anywhere; }
+.m .m-teste-recebido strong { display: block; color: var(--m-t1); font-size: 18px; }
+.m .m-teste-ok { width: 52px; height: 52px; border-radius: 99px; display: grid; place-items: center; background: var(--m-azul); color: #fff; box-shadow: 0 0 30px #1f6bffb3; }
+@media (min-width: 900px) { .m .m-teste { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 34px 36px; } }
 /* só no Pro: cartão largo com o texto de um lado e a gravação do outro */
 .m .m-pro-grade { margin: 14px auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 940px; }
 .m .m-so-pro { display: grid; gap: 22px; align-items: start; justify-items: start; padding: 26px 22px 0; overflow: hidden; border-radius: 22px;
@@ -596,7 +622,7 @@ canvas.felpudo{z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s;p
 }
 @media (min-width: 1024px) {
   .m .m-pro-grade { margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: none; }
-  .m .m-planos-grade { max-width: none; }
+  .m .m-planos-grade, .m .m-teste { max-width: none; }
   .m .m-so-pro { padding: 34px 36px 0; gap: 28px; }
   .m .m-so-pro.m-vistoria { padding-bottom: 24px; }
   /* a foto ocupa o que sobra do cartão, que tem a altura do vizinho */

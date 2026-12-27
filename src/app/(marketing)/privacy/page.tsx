@@ -69,6 +69,8 @@ export default function PrivacyPage() {
                         <li><strong>Cadastro de Cliente Final:</strong> nome, telefone, e-mail (opcional),
                             dados do veículo (placa, modelo, marca, cor).</li>
                         <li><strong>Funcionários:</strong> nome e e-mail (cadastrados pelo Dono).</li>
+                        <li><strong>Pedido de teste no site:</strong> nome do estabelecimento e e-mail, para
+                            responder ao pedido.</li>
                     </ul>
 
                     <h3 className="text-lg font-semibold mt-6 mb-2">2.2. Dados gerados pelo uso</h3>

@@ -4,6 +4,7 @@ import { archivoTitulo } from "@/constants/fonts";
 import { BotaoAssinar } from "./BotaoAssinar";
 import { Comparador } from "./Comparador";
 import { DemoVideo } from "./DemoVideo";
+import { PedirTeste } from "./PedirTeste";
 import { Realce, Titulo } from "./Titulo";
 
 const T = TEXTO.secoes.planos;
@@ -63,6 +64,15 @@ export default function Planos() {
                     <MessageCircleIcon size={18} strokeWidth={2} aria-hidden="true" />
                     {ajuda.rotulo}
                 </a>
+            </div>
+            <div id="teste" className="m-teste rv">
+                <span className="m-facho" aria-hidden="true" />
+                <div className="m-teste-texto">
+                    <p className="m-rotulo">{T.teste.sobretitulo}</p>
+                    <Titulo como="h3" texto={T.teste.titulo} destaque={T.teste.titulo_destaque} />
+                    <p className="m-apoio">{T.teste.texto}</p>
+                </div>
+                <PedirTeste />
             </div>
             <div className="m-pro-grade">
             <div className="m-so-pro rv">

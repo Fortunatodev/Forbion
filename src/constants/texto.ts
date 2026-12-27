@@ -237,6 +237,25 @@ export const TEXTO = {
         "controle": "Arraste para comparar o carro na entrada e na saída",
         "alt": "O mesmo carro azul em um estúdio: coberto de barro na entrada, limpo e brilhando na saída.",
         "nota": "Imagem ilustrativa."
+      },
+      "teste": {
+        "sobretitulo": "Quer testar antes?",
+        "titulo": "Peça 7 dias grátis.",
+        "titulo_destaque": "7 dias grátis.",
+        "texto": "Deixe o nome da estética e o e-mail. A gente olha cada pedido e, quando libera, o acesso chega no seu e-mail. Sem cartão.",
+        "campo_estetica": "Nome da estética",
+        "campo_email": "E-mail da sua conta Google",
+        "exemplo_estetica": "Ex.: Brilho Car",
+        "exemplo_email": "voce@gmail.com",
+        "enviar": "Pedir meu teste",
+        "enviando": "Enviando",
+        "privacidade": "Usamos seu e-mail só para responder a este pedido.",
+        "ok_titulo": "Pedido recebido.",
+        "ok_texto": "Se o seu teste for liberado, o acesso chega em {email}. Olhe também a caixa de spam.",
+        "erro_estetica": "Escreva o nome da sua estética.",
+        "erro_email": "Confira o e-mail digitado.",
+        "erro_envio": "O pedido não foi enviado. Tente de novo ou chame no WhatsApp.",
+        "erro_limite": "Muitos pedidos deste aparelho. Tente de novo em uma hora ou chame no WhatsApp."
       }
     },
     "depois": {
@@ -304,6 +323,10 @@ export const TEXTO = {
         {
           "pergunta": "É cobrado hoje?",
           "resposta": "Sim. A cobrança é mensal e a primeira acontece no dia em que você assina."
+        },
+        {
+          "pergunta": "Posso testar antes de assinar?",
+          "resposta": "Pode pedir. Deixe o nome da estética e o e-mail logo abaixo dos planos. A gente olha cada pedido e, quando libera, você recebe o acesso por e-mail: 7 dias grátis, sem cartão."
         },
         {
           "pergunta": "Tem fidelidade? Como eu cancelo?",
