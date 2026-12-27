@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { MenuIcon, XIcon } from "lucide-react";
 import Icons from "../global/icons";
 import { BotaoAssinar } from "../home/BotaoAssinar";
@@ -14,11 +14,17 @@ const naHome = (d: string) => (d.startsWith("#") ? `/${d}` : d);
 
 /**
  * Menu do site inteiro (home, páginas de SEO, blog, termos). No computador os links ficam à vista;
- * no celular abrem num <details>, que funciona sem JavaScript. O script só fecha o painel ao escolher um link ou apertar Esc.
+ * no celular abrem num <details>, que funciona sem JavaScript. O script só fecha o painel ao escolher um link, tocar fora ou apertar Esc.
  */
 const Navbar = () => {
     const menu = useRef<HTMLDetailsElement>(null);
     const fecha = () => { if (menu.current) menu.current.open = false; };
+    // tocar fora do painel também fecha
+    useEffect(() => {
+        const fora = (e: PointerEvent) => { if (menu.current?.open && !menu.current.contains(e.target as Node)) menu.current.open = false; };
+        document.addEventListener("pointerdown", fora);
+        return () => document.removeEventListener("pointerdown", fora);
+    }, []);
 
     return (
         <header className="m m-nav" data-nav>
